@@ -98,3 +98,16 @@
   rail.appendChild(copie);
   rail.style.setProperty("--duree", (liste.children.length * 7) + "s");
 })();
+
+/* Chat Brevo Conversations (gratuit), en bas à droite sur toutes les pages.
+   Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget) entre les guillemets. */
+(function (d, w, c) {
+  var ID = "";
+  if (!ID) return;
+  w.BrevoConversationsID = ID;
+  w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
+  var s = d.createElement("script");
+  s.async = true;
+  s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
+  if (d.head) d.head.appendChild(s);
+})(document, window, "BrevoConversations");

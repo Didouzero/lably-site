@@ -214,7 +214,7 @@
   .palette span { height: var(--h); transition: none; }
   .repere, .epreuve-cadre::before, .canaux li, .coupon { opacity: 1; transform: none; transition: none; }
   .contenant .c-fini { transition: none; }
-  .offre-vedette, .offre-signature h3 { animation: none; }
+  .offre-vedette, .offre-signature h3, .offre-places span { animation: none; }
   .c-scan { display: none; }
   .ticket.visible .coupon-fin, .etagere .contenant { animation: none; }
   .precis-etiquette, .pe { transition: none; }
@@ -287,6 +287,17 @@
 .offre .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .offre .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .btn-signature .fleche { background: rgba(27,22,16,.12); }
+/* Sous les boutons : garantie (et rareté pour Signature) */
+.offre-garantie, .offre-places { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; font-size: 13px; line-height: 20px; color: var(--gris); }
+/* Sur ordi, les boutons des 3 cartes restent alignés malgré la ligne de rareté de Signature */
+@media (min-width: 961px) { .offre:not(.offre-signature) .offre-garantie { margin-bottom: 28px; } }
+.offre-garantie svg { color: #3F8F5A; flex: none; }
+.offre-places { margin-top: 14px; font-weight: 600; color: var(--fond); }
+.offre-places span { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); box-shadow: 0 0 0 3px rgba(226,83,58,.25); animation: pulse-places 2s ease-in-out infinite; }
+.offre-places + .offre-garantie { margin-top: 6px; }
+@keyframes pulse-places { 50% { box-shadow: 0 0 0 6px rgba(226,83,58,0); } }
+.offre-signature .offre-garantie { color: #A9A49C; }
+.offre-signature .offre-garantie svg { color: #E7CC96; }
 
 /* Inclus dans toutes les offres */
 .inclus { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; max-width: none; margin: -16px auto 32px; }

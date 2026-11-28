@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v=202611281425">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611282100">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611282320">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611281800">
   <script type="importmap">
     { "imports": {
@@ -504,11 +504,11 @@
 </section>
 
 <!-- =================== CONTENANTS (objection « pas encore de contenant ») =================== -->
-<section class="section" id="contenants">
+<section class="section section-encre" id="contenants">
   <div class="wrap">
     <div class="entete-section centre revele">
       <h2>Pas de flacon, pas de gabarit&nbsp;? <span class="accent">On part d'un standard<span class="point-final">.</span></span></h2>
-      <p class="chapo">Les contenants les plus courants, faciles à commander. Touchez-en un.</p>
+      <p class="chapo">Les contenants les plus courants, gabarit déjà prêt. Touchez-en un.</p>
     </div>
 
     <div class="contenants revele">
@@ -518,83 +518,103 @@
         <button type="button" role="tab" id="ong-3" aria-controls="etagere-3" aria-selected="false" tabindex="-1">Épicerie</button>
       </div>
 
-      <!-- Chaque contenant : silhouette SVG + étiquette (.etq) qui se colle comme un sticker -->
+      <!-- Chaque contenant : photo du contenant vierge + gabarit d'étiquette (SVG) qui se trace à l'apparition et au clic -->
       <div class="etagere" id="etagere-1" role="tabpanel" aria-labelledby="ong-1">
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <rect class="bouchon" x="36" y="26" width="48" height="30" rx="4"/><path class="stries" d="M44 30v22M52 30v22M60 30v22M68 30v22M76 30v22"/>
-            <path class="corps" d="M30 56h60a10 10 0 0 1 10 10v104a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V66a10 10 0 0 1 10-10z"/>
-            <g class="etq"><rect x="20" y="88" width="80" height="66" rx="2"/><circle cx="34" cy="102" r="4"/><path d="M32 126h44M32 136h30"/></g>
+          <img src="assets/img/contenants/pilulier.webp" width="680" height="1020" alt="" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M335 505 L674 505 L674 895 L335 895 Z"/>
+            <path class="g-trait" pathLength="1" d="M335 505 L674 505 L674 895 L335 895 Z"/>
+            <path class="g-marques" d="M303 495h22M325 473v22 M684 495h22M684 473v22 M303 905h22M325 905v22 M684 905h22M684 905v22"/>
           </svg>
-          <strong>Pilulier 60 gélules</strong><span>Le standard des compléments&nbsp;: 1 mois de cure.</span>
+          <span class="g-cote">Étiquette 146 × 57 mm</span>
+          <span class="contenant-texte"><strong>Pilulier 60 gélules</strong><span>Le standard des compléments&nbsp;: 1 mois de cure.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <path class="corps" d="M26 22h68l-2 20c6 40 8 90 6 140H22c-2-50 0-100 6-140z"/><path class="zip" d="M30 40h60"/><path class="soufflet" d="M24 168c12 8 60 8 72 0"/>
-            <g class="etq"><rect x="32" y="62" width="56" height="84" rx="4"/><circle cx="44" cy="76" r="4"/><path d="M42 104h36M42 114h24"/></g>
+          <img src="assets/img/contenants/doypack.webp" width="680" height="1020" alt="" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M369 468 L688 468 L688 945 L369 945 Z"/>
+            <path class="g-trait" pathLength="1" d="M369 468 L688 468 L688 945 L369 945 Z"/>
+            <path class="g-marques" d="M337 458h22M359 436v22 M698 458h22M698 436v22 M337 955h22M359 955v22 M698 955h22M698 955v22"/>
           </svg>
-          <strong>Doypack 250 g</strong><span>Gummies, poudres, infusions. Refermable.</span>
+          <span class="g-cote">Étiquette 100 × 140 mm</span>
+          <span class="contenant-texte"><strong>Doypack 250 g</strong><span>Gummies, poudres, infusions. Refermable.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <rect class="bouchon" x="10" y="58" width="100" height="24" rx="5"/>
-            <rect class="corps" x="14" y="80" width="92" height="104" rx="10"/>
-            <g class="etq"><rect x="14" y="98" width="92" height="66" rx="2"/><circle cx="28" cy="112" r="4"/><path d="M26 134h56M26 144h38"/></g>
+          <img src="assets/img/contenants/pot-poudre.webp" width="680" height="1020" alt="" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M302 505 L730 505 L730 1083 L302 1083 Z"/>
+            <path class="g-trait" pathLength="1" d="M302 505 L730 505 L730 1083 L302 1083 Z"/>
+            <path class="g-marques" d="M270 495h22M292 473v22 M740 495h22M740 473v22 M270 1093h22M292 1093v22 M740 1093h22M740 1093v22"/>
           </svg>
-          <strong>Pot de poudre 500 g</strong><span>Le classique de la nutrition sportive.</span>
+          <span class="g-cote">Étiquette 260 × 110 mm</span>
+          <span class="contenant-texte"><strong>Pot de poudre 500 g</strong><span>Le classique de la nutrition sportive.</span></span>
         </button>
       </div>
 
       <div class="etagere" id="etagere-2" role="tabpanel" aria-labelledby="ong-2" hidden>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <path class="bouchon" d="M57 50h6v24h-6zM52 42h34a3 3 0 0 1 0 8H52z"/><rect class="bouchon" x="46" y="72" width="28" height="16" rx="3"/>
-            <rect class="corps" x="34" y="88" width="52" height="96" rx="12"/>
-            <g class="etq"><rect x="34" y="112" width="52" height="54" rx="2"/><circle cx="45" cy="124" r="3.5"/><path d="M43 144h30M43 153h20"/></g>
+          <img src="assets/img/contenants/pompe.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M407 610 L599 610 L599 1045 L407 1045 Z"/>
+            <path class="g-trait" pathLength="1" d="M407 610 L599 610 L599 1045 L407 1045 Z"/>
+            <path class="g-marques" d="M375 600h22M397 578v22 M609 600h22M609 578v22 M375 1055h22M397 1055v22 M609 1055h22M609 1055v22"/>
           </svg>
-          <strong>Flacon pompe 50 ml</strong><span>Crèmes, gels, sérums fluides.</span>
+          <span class="g-cote">Étiquette 95 × 70 mm</span>
+          <span class="contenant-texte"><strong>Flacon pompe 50 ml</strong><span>Crèmes, gels, sérums fluides.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <ellipse class="bouchon" cx="60" cy="46" rx="11" ry="20"/><rect class="bouchon" x="46" y="64" width="28" height="22" rx="3"/>
-            <rect class="corps" x="38" y="86" width="44" height="98" rx="9"/>
-            <g class="etq"><rect x="38" y="112" width="44" height="54" rx="2"/><circle cx="48" cy="124" r="3.5"/><path d="M46 144h26M46 153h16"/></g>
+          <img src="assets/img/contenants/compte-gouttes.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M412 697 L607 697 L607 930 L412 930 Z"/>
+            <path class="g-trait" pathLength="1" d="M412 697 L607 697 L607 930 L412 930 Z"/>
+            <path class="g-marques" d="M380 687h22M402 665v22 M617 687h22M617 665v22 M380 940h22M402 940v22 M617 940h22M617 940v22"/>
           </svg>
-          <strong>Flacon compte-gouttes 30 ml</strong><span>L'incontournable des sérums et des huiles.</span>
+          <span class="g-cote">Étiquette 90 × 38 mm</span>
+          <span class="contenant-texte"><strong>Flacon compte-gouttes 30 ml</strong><span>L'incontournable des sérums et des huiles.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <path class="corps" d="M28 30h64l-14 132H42z"/><path class="zip" d="M28 38h64"/>
-            <rect class="bouchon" x="40" y="162" width="40" height="22" rx="4"/>
-            <g class="etq"><path d="M33 64h54l-7 70H40z"/><circle cx="46" cy="78" r="3.5"/><path d="M44 98h30M46 108h20"/></g>
+          <img src="assets/img/contenants/tube.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M372 343 L659 343 L605 917 L422 917 Z"/>
+            <path class="g-trait" pathLength="1" d="M372 343 L659 343 L605 917 L422 917 Z"/>
+            <path class="g-marques" d="M340 333h22M362 311v22 M669 333h22M669 311v22 M340 927h22M362 927v22 M669 927h22M669 927v22"/>
           </svg>
-          <strong>Tube 100 ml</strong><span>Soins du visage, des mains, du corps.</span>
+          <span class="g-cote">Impression directe · 120 × 150 mm</span>
+          <span class="contenant-texte"><strong>Tube 100 ml</strong><span>Soins du visage, des mains, du corps.</span></span>
         </button>
       </div>
 
       <div class="etagere" id="etagere-3" role="tabpanel" aria-labelledby="ong-3" hidden>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <path class="corps" d="M28 24h64v160H28z"/><path class="zip" d="M28 44h64"/><circle class="valve" cx="60" cy="62" r="6"/>
-            <g class="etq"><rect x="28" y="84" width="64" height="74" rx="2"/><circle cx="40" cy="98" r="4"/><path d="M38 120h40M38 130h26"/></g>
+          <img src="assets/img/contenants/sachet-valve.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M422 625 L632 625 L632 1060 L422 1060 Z"/>
+            <path class="g-trait" pathLength="1" d="M422 625 L632 625 L632 1060 L422 1060 Z"/>
+            <path class="g-marques" d="M390 615h22M412 593v22 M642 615h22M642 593v22 M390 1070h22M412 1070v22 M642 1070h22M642 1070v22"/>
           </svg>
-          <strong>Sachet à valve 250 g</strong><span>Le format du café en grains ou moulu.</span>
+          <span class="g-cote">Étiquette 70 × 110 mm</span>
+          <span class="contenant-texte"><strong>Sachet à valve 250 g</strong><span>Le format du café en grains ou moulu.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <rect class="bouchon" x="20" y="54" width="80" height="28" rx="4"/>
-            <rect class="corps" x="24" y="80" width="72" height="104" rx="5"/>
-            <g class="etq"><rect x="24" y="98" width="72" height="66" rx="2"/><circle cx="36" cy="112" r="4"/><path d="M34 134h44M34 144h30"/></g>
+          <img src="assets/img/contenants/boite-metal.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M297 577 L737 577 L737 988 L297 988 Z"/>
+            <path class="g-trait" pathLength="1" d="M297 577 L737 577 L737 988 L297 988 Z"/>
+            <path class="g-marques" d="M265 567h22M287 545v22 M747 567h22M747 545v22 M265 998h22M287 998v22 M747 998h22M747 998v22"/>
           </svg>
-          <strong>Boîte métal 100 g</strong><span>Thés et infusions, l'arôme bien gardé.</span>
+          <span class="g-cote">Étiquette 235 × 75 mm</span>
+          <span class="contenant-texte"><strong>Boîte métal 100 g</strong><span>Thés et infusions, l'arôme bien gardé.</span></span>
         </button>
         <button type="button" class="contenant">
-          <svg viewBox="0 0 120 200" aria-hidden="true">
-            <rect class="bouchon" x="48" y="26" width="24" height="22" rx="3"/>
-            <path class="corps" d="M52 48h16v30c14 6 18 14 18 26v66a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14v-66c0-12 4-20 18-26z"/>
-            <g class="etq"><rect x="34" y="114" width="52" height="54" rx="2"/><circle cx="45" cy="126" r="3.5"/><path d="M43 146h30M43 155h20"/></g>
+          <img src="assets/img/contenants/bouteille.webp" width="680" height="1020" alt="" loading="lazy" decoding="async">
+          <svg class="gabarit" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="g-zone" d="M429 647 L599 647 L599 872 L429 872 Z"/>
+            <path class="g-trait" pathLength="1" d="M429 647 L599 647 L599 872 L429 872 Z"/>
+            <path class="g-marques" d="M397 637h22M419 615v22 M609 637h22M609 615v22 M397 882h22M419 882v22 M609 882h22M609 882v22"/>
           </svg>
-          <strong>Bouteille 15 cl</strong><span>Sauces, sirops, huiles.</span>
+          <span class="g-cote">Étiquette 85 × 55 mm</span>
+          <span class="contenant-texte"><strong>Bouteille 15 cl</strong><span>Sauces, sirops, huiles.</span></span>
         </button>
       </div>
 
@@ -816,7 +836,7 @@
 
 <script src="assets/js/site.js?v=202611272230"></script>
 <script src="assets/js/precision.js?v=202611281510"></script>
-<script src="assets/js/benefices.js?v=202611272230"></script>
+<script src="assets/js/benefices.js?v=202611282300"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611281230"></script>
 </body>
 </html>

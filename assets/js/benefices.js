@@ -38,8 +38,8 @@
   }, { threshold: 0.4 }).observe(tuile);
 })();
 
-/* Section « Pas encore de contenant ? » : onglets par catégorie,
-   les étiquettes se collent une à une, et se recollent au clic. */
+/* Section contenants : onglets par catégorie ; le gabarit d'étiquette se trace
+   sur chaque contenant à l'apparition, et se retrace au clic. */
 (() => {
   const bloc = document.querySelector(".contenants");
   if (!bloc) return;
@@ -48,11 +48,11 @@
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let vu = false;
 
-  const coller = (c) => { c.classList.remove("colle"); void c.offsetWidth; c.classList.add("colle"); };
+  const coller = (c) => { c.classList.remove("trace"); void c.getBoundingClientRect(); requestAnimationFrame(() => c.classList.add("trace")); };
   const collerTout = (etagere) => {
     const items = [...etagere.querySelectorAll(".contenant")];
-    items.forEach((c) => c.classList.remove("colle"));
-    items.forEach((c, i) => setTimeout(() => coller(c), calme ? 0 : 350 + i * 260));
+    items.forEach((c) => c.classList.remove("trace"));
+    items.forEach((c, i) => setTimeout(() => coller(c), calme ? 0 : 300 + i * 320));
   };
 
   const choisir = (onglet, focus) => {

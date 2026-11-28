@@ -274,7 +274,7 @@
 .btn-signature:hover { background-position: 100% 0; }
 
 .offre h3 { font-size: 24px; }
-.offre .pour { font-size: 15px; color: var(--gris); margin: 6px 0 20px; min-height: 46px; }
+.offre .pour { font-size: 15px; line-height: 1.55; color: var(--gris); margin: 6px 0 20px; min-height: 3.1em; }
 .prix { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .prix strong { font-size: 52px; font-weight: 600; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; line-height: 1; }
 .prix span { font-size: 20px; font-weight: 600; }
@@ -298,6 +298,7 @@
 .offre-liste ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .offre-liste li { position: relative; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; font-size: 15px; color: var(--encre-2); }
 .offre-liste li strong { font-weight: 700; color: var(--encre); }
+.offre-liste li em { font-style: normal; font-size: 13.5px; color: var(--gris); }
 .offre-liste li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; background: currentColor; color: var(--encre);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -315,15 +316,6 @@
 .offre-signature .offre-liste li strong { color: #fff; }
 .offre-signature .offre-liste li::before { background: #E7CC96; }
 
-/* Inclus dans toutes les offres */
-.inclus { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; max-width: none; margin: -16px auto 32px; }
-.inclus-titre { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
-.inclus-piste { display: flex; }
-.inclus-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
-.inclus-liste li { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.inclus-liste li::before { content: "✓"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 9px; font-weight: 700; background: var(--corail); color: #fff; }
-.inclus-double { display: none; }
-@keyframes defile-inclus { to { transform: translateX(-50%); } }
 
 
 /* Petites bulles d'aide « ? » */
@@ -335,11 +327,9 @@
   font-size: 13px; font-weight: 400; line-height: 1.45; text-align: left; letter-spacing: 0; text-transform: none;
   opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease, visibility .2s;
 }
-.inclus .bulle-aide { left: 50%; right: auto; width: 290px; max-width: calc(100vw - 32px); white-space: normal; transform: translate(-50%, 4px); bottom: calc(100% + 6px); }
 .aide:hover .bulle-aide, .aide:focus .bulle-aide { opacity: 1; visibility: visible; transform: none; }
 .bulle-aide.avec-image { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 8px 14px 8px 8px; }
 .bulle-aide.avec-image img { display: block; width: 96px; height: 96px; border-radius: 8px; object-fit: cover; }
-.inclus .aide:hover .bulle-aide, .inclus .aide:focus .bulle-aide { transform: translate(-50%, 0); }
 
 /* ---------- Contenants standards : gabarit pleine couverture + packaging fini qui s'imprime par-dessus ---------- */
 .contenants { max-width: 1080px; margin: 0 auto; }
@@ -597,14 +587,6 @@
   #offres .chapo { margin-top: 12px; font-size: 16px; text-wrap: balance; }
   #contenants .chapo { font-size: 16px; text-wrap: balance; }
   /* Inclus : une seule ligne qui défile doucement (bandeau) */
-  .inclus { display: block; margin: -8px calc(-1 * var(--gouttiere)) 20px; text-align: center; }
-  .inclus-titre { margin-bottom: 8px; font-size: 11px; }
-  .inclus-piste { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .inclus-piste > * { flex: none; animation: defile-inclus 26s linear infinite; }
-  .inclus-liste { flex-wrap: nowrap; gap: 0; }
-  .inclus-liste li { font-size: 13.5px; margin-right: 22px; }
-  .inclus-double { display: flex; }
-  .inclus-liste .aide { display: none; }
   .offre { padding: 28px 22px 24px; }
   .offre-vedette { margin-top: 0; padding: 26px 20px 22px; }
   .offres-grille { gap: 18px; }
@@ -667,4 +649,3 @@
 .realisations-cta { display: flex; justify-content: center; margin-top: 20px; }
 .realisations-cta .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .realisations-cta .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
-@media (prefers-reduced-motion: reduce) { .inclus-piste > * { animation: none; } .inclus-double { display: none !important; } .inclus-piste { overflow-x: auto; } }

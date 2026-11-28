@@ -267,8 +267,10 @@
   font-size: 13px; font-weight: 400; line-height: 1.45; text-align: left; letter-spacing: 0; text-transform: none;
   opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease, visibility .2s;
 }
-.inclus .bulle-aide { left: 50%; right: auto; width: min(340px, 100%); transform: translate(-50%, 4px); bottom: calc(100% + 6px); }
+.inclus .bulle-aide { left: 50%; right: auto; width: 290px; max-width: calc(100vw - 32px); white-space: normal; transform: translate(-50%, 4px); bottom: calc(100% + 6px); }
 .aide:hover .bulle-aide, .aide:focus .bulle-aide { opacity: 1; visibility: visible; transform: none; }
+.bulle-aide.avec-image { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 8px 14px 8px 8px; }
+.bulle-aide.avec-image img { display: block; width: 96px; height: 96px; border-radius: 8px; object-fit: cover; }
 .inclus .aide:hover .bulle-aide, .inclus .aide:focus .bulle-aide { transform: translate(-50%, 0); }
 
 /* ---------- Contenants standards (étagère interactive) ---------- */

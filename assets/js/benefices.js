@@ -82,6 +82,50 @@
   }, { threshold: 0.35 }).observe(bloc);
 })();
 
+/* FAQ : chaque réponse s'ouvre et se referme en douceur (hauteur + fondu),
+   et une seule question reste ouverte à la fois. */
+(() => {
+  const items = [...document.querySelectorAll(".faq details")];
+  if (!items.length) return;
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(.2,.7,.2,1)";
+  const enCours = new Map();
+
+  const animer = (d, ouvrir) => {
+    const s = d.querySelector("summary");
+    const r = d.querySelector(".reponse");
+    const depart = d.getBoundingClientRect().height;
+    (enCours.get(d) || []).forEach((a) => a.cancel());
+    enCours.delete(d);
+    d.classList.toggle("ferme", !ouvrir);
+    if (ouvrir) d.open = true;
+    if (calme) { if (!ouvrir) { d.open = false; d.classList.remove("ferme"); } return; }
+    const fin = ouvrir ? s.offsetHeight + r.offsetHeight : s.offsetHeight;
+    d.style.overflow = "hidden";
+    const h = d.animate({ height: [depart + "px", fin + "px"] }, { duration: ouvrir ? 520 : 380, easing: EASE });
+    const f = r.animate(
+      ouvrir ? { opacity: [0, 1], transform: ["translateY(-8px)", "none"] } : { opacity: [1, 0], transform: ["none", "translateY(-4px)"] },
+      { duration: ouvrir ? 420 : 220, delay: ouvrir ? 90 : 0, easing: EASE, fill: "both" }
+    );
+    enCours.set(d, [h, f]);
+    h.onfinish = () => {
+      if (!ouvrir) { d.open = false; d.classList.remove("ferme"); }
+      d.style.overflow = "";
+      f.cancel();
+      enCours.delete(d);
+    };
+  };
+
+  items.forEach((d) => {
+    d.querySelector("summary").addEventListener("click", (e) => {
+      e.preventDefault();
+      const ouvrir = !d.open || d.classList.contains("ferme");
+      if (ouvrir) items.forEach((x) => { if (x !== d && x.open && !x.classList.contains("ferme")) animer(x, false); });
+      animer(d, ouvrir);
+    });
+  });
+})();
+
 /* En attendant le paiement en ligne : les boutons « Choisir … » mènent à la liste d'attente. */
 (() => {
   const form = document.getElementById("liste-attente");

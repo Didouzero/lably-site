@@ -284,6 +284,9 @@
 .prix span { font-size: 20px; font-weight: 600; }
 .offre .unique { font-size: 13.5px; color: var(--gris); margin-bottom: 18px; }
 .offre .btn { width: 100%; margin-top: auto; }
+.offre .btn { padding: 8px 8px 8px 24px; gap: 14px; }
+.offre .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
+.btn-signature .fleche { background: rgba(27,22,16,.12); }
 
 /* Inclus dans toutes les offres */
 .inclus { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; max-width: none; margin: -16px auto 32px; }

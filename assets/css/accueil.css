@@ -366,10 +366,7 @@
 .contenant-texte { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 56px 22px 20px; background: linear-gradient(to top, rgba(12,12,12,.92) 30%, rgba(12,12,12,0)); }
 .contenant-texte strong { font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--fond); }
 .contenant-texte span { font-size: 13.5px; color: #A9A49C; }
-.contenants-plus { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 15px; color: var(--encre-2); }
-.contenants-plus li { display: flex; align-items: baseline; gap: 8px; }
-.contenants-plus li::before { content: ""; flex: none; width: 14px; height: 2px; border-radius: 2px; background: var(--corail); align-self: flex-start; margin-top: .7em; }
-.contenants-plus strong { font-weight: 600; color: var(--encre); }
+.contenants-plus { margin: 32px auto 0; text-align: center; font-size: 15px; color: var(--gris); text-wrap: balance; }
 
 /* ---------- Process : une étiquette perforée, un coupon par étape ---------- */
 .ticket { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 156px; background: var(--blanc); border-radius: var(--rayon); box-shadow: var(--ombre); }
@@ -566,7 +563,7 @@
   .contenant img { object-position: 50% 62%; }
   .contenant-texte { padding: 48px 18px 16px; }
   .onglets { margin-bottom: 24px; }
-  .contenants-plus { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .contenants-plus { margin-top: 24px; font-size: 14.5px; }
   .onglets { width: 100%; }
   .coupon { display: grid; grid-template-columns: 26px 1fr; column-gap: 12px; padding: 16px 20px; }
   .coupon-n { grid-row: span 3; padding-top: 3px; }

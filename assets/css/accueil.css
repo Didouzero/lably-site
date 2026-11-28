@@ -268,10 +268,6 @@
 .offre-signature h3 { background: var(--or); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflet-or 7s ease-in-out infinite; }
 @keyframes reflet-or { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 .offre-signature .pour, .offre-signature .unique { color: #A9A49C; }
-.offre-signature .specs { border-top-color: rgba(255,255,255,.1); }
-.offre-signature .specs > div { border-bottom-color: rgba(255,255,255,.1); }
-.offre-signature .specs dt { color: #CFCBC4; }
-.offre-signature .specs dd.corail { color: #E7CC96; }
 .offre-signature .aide { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); color: #CFCBC4; }
 .offre-signature .bulle-aide { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 .btn-signature { background: var(--or); background-size: 200% 100%; color: #1B1610; box-shadow: 0 12px 28px -14px rgba(198,160,102,.8); transition: background-position .7s ease, transform .2s ease; }
@@ -283,14 +279,12 @@
 .prix strong { font-size: 52px; font-weight: 600; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; line-height: 1; }
 .prix span { font-size: 20px; font-weight: 600; }
 .offre .unique { font-size: 13.5px; color: var(--gris); margin-bottom: 18px; }
-.offre .btn { width: 100%; margin-top: auto; }
+.offre .btn { width: 100%; margin-top: 4px; }
 .offre .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .offre .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .btn-signature .fleche { background: rgba(27,22,16,.12); }
 /* Sous les boutons : garantie (et rareté pour Signature) */
 .offre-garantie, .offre-places { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; font-size: 13px; line-height: 20px; color: var(--gris); }
-/* Sur ordi, les boutons des 3 cartes restent alignés malgré la ligne de rareté de Signature */
-@media (min-width: 961px) { .offre:not(.offre-signature) .offre-garantie { margin-bottom: 28px; } }
 .offre-garantie svg { color: #3F8F5A; flex: none; }
 .offre-places { margin-top: 14px; font-weight: 600; color: var(--fond); }
 .offre-places span { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); box-shadow: 0 0 0 3px rgba(226,83,58,.25); animation: pulse-places 2s ease-in-out infinite; }
@@ -298,6 +292,28 @@
 @keyframes pulse-places { 50% { box-shadow: 0 0 0 6px rgba(226,83,58,0); } }
 .offre-signature .offre-garantie { color: #A9A49C; }
 .offre-signature .offre-garantie svg { color: #E7CC96; }
+/* Ce qui est compris : liste à coches ; les éléments non inclus restent visibles, grisés */
+.offre-liste { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--pierre); }
+.liste-titre { margin: 0 0 14px; font: 600 11.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.offre-liste ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.offre-liste li { position: relative; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; font-size: 15px; color: var(--encre-2); }
+.offre-liste li strong { font-weight: 700; color: var(--encre); }
+.offre-liste li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; background: currentColor; color: var(--encre);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.offre-liste li.non { color: var(--gris-clair); }
+.offre-liste li.non::before { opacity: .35; }
+.offre-vedette .offre-liste { border-top-color: rgba(226,83,58,.18); }
+.offre-vedette .offre-liste li:not(.non)::before { background: var(--corail); }
+/* Option payante en note de bas de carte */
+.offre-option { margin: auto 0 0; padding-top: 22px; font-size: 13px; line-height: 1.5; color: var(--gris); }
+.offre-option strong { color: var(--encre-2); font-weight: 600; }
+/* Signature sur fond noir */
+.offre-signature .offre-liste { border-top-color: rgba(255,255,255,.1); }
+.offre-signature .liste-titre { color: #B9A27A; }
+.offre-signature .offre-liste li { color: #CFCBC4; }
+.offre-signature .offre-liste li strong { color: #fff; }
+.offre-signature .offre-liste li::before { background: #E7CC96; }
 
 /* Inclus dans toutes les offres */
 .inclus { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; max-width: none; margin: -16px auto 32px; }
@@ -309,15 +325,6 @@
 .inclus-double { display: none; }
 @keyframes defile-inclus { to { transform: translateX(-50%); } }
 
-/* Lignes comparables d'une carte à l'autre */
-.specs { margin: 0 0 24px; border-top: 1px solid var(--pierre); }
-.specs > div { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--pierre); }
-.specs dt { display: flex; align-items: center; gap: 7px; font-size: 14.5px; color: var(--encre-2); }
-.specs dd { margin: 0; text-align: right; white-space: nowrap; font-size: 15px; }
-.specs dd.fort { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
-.specs dd.corail { color: var(--corail); }
-.specs dd.option { font-size: 13.5px; font-weight: 500; color: var(--gris); }
-.specs dd.non { color: var(--gris-clair); }
 
 /* Petites bulles d'aide « ? » */
 .aide { display: inline-grid; place-items: center; flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--fond); box-shadow: inset 0 0 0 1px var(--pierre-2); font-size: 10.5px; font-weight: 700; color: var(--gris); cursor: help; outline: none; }
@@ -603,8 +610,6 @@
   .offres-grille { gap: 18px; }
   .offre .pour { margin: 4px 0 16px; }
   .offre .unique { margin-bottom: 14px; }
-  .specs { margin-bottom: 20px; }
-  .specs > div { padding: 10px 0; }
   /* Réalisations : les 4 projets défilent au doigt au lieu de s'empiler */
   .realisations-grille.etiquettes { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gouttiere); margin: 0 calc(-1 * var(--gouttiere)); padding: 4px var(--gouttiere) 18px; scrollbar-width: none; }
   .realisations-grille.etiquettes::-webkit-scrollbar { display: none; }

@@ -581,6 +581,7 @@
   #offres h2 { font-size: min(28px, 7.3vw); }
   #offres .entete-section { margin-bottom: 24px; }
   #offres .chapo { margin-top: 12px; font-size: 16px; text-wrap: balance; }
+  #contenants .chapo { font-size: 16px; text-wrap: balance; }
   /* Inclus : une seule ligne qui défile doucement (bandeau) */
   .inclus { display: block; margin: -8px calc(-1 * var(--gouttiere)) 20px; text-align: center; }
   .inclus-titre { margin-bottom: 8px; font-size: 11px; }

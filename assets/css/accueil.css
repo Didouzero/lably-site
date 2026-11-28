@@ -276,17 +276,17 @@
 
 /* ---------- Contenants standards : gabarit pleine couverture + packaging fini qui s'imprime par-dessus ---------- */
 .contenants { max-width: 1080px; margin: 0 auto; }
-.onglets { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 36px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); overflow-x: auto; }
-.onglets button { border: 0; background: none; cursor: pointer; white-space: nowrap; font: 600 14.5px Inter, sans-serif; color: #A9A49C; padding: 10px 18px; border-radius: 999px; transition: background .25s ease, color .25s ease; }
-.onglets button:hover { color: var(--fond); }
-.onglets button[aria-selected="true"] { background: var(--fond); color: var(--encre); }
+.onglets { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 36px; padding: 5px; border-radius: 999px; background: var(--blanc); box-shadow: var(--ombre-douce); overflow-x: auto; }
+.onglets button { border: 0; background: none; cursor: pointer; white-space: nowrap; font: 600 14.5px Inter, sans-serif; color: var(--gris); padding: 10px 18px; border-radius: 999px; transition: background .25s ease, color .25s ease; }
+.onglets button:hover { color: var(--encre); }
+.onglets button[aria-selected="true"] { background: var(--encre); color: var(--fond); }
 .etagere { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .etagere[hidden] { display: none; }
 .contenant {
   position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; padding: 0;
   border: 0; cursor: pointer; font: inherit; color: var(--fond); text-align: left;
   background: #141414; border-radius: var(--rayon);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.8);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 28px 50px -24px rgba(17,17,17,.45), 0 4px 10px -4px rgba(17,17,17,.12);
   transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
 }
 .contenant img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; }
@@ -304,7 +304,7 @@
 }
 .contenant.imprime.voir-gabarit .c-fini { clip-path: inset(0 0 100% 0); }
 .contenant.imprime.voir-gabarit .c-scan { animation-name: balaye-retour; }
-.contenant:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(226,83,58,.35), 0 40px 70px -30px rgba(0,0,0,.9); }
+.contenant:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(226,83,58,.35), 0 40px 64px -26px rgba(17,17,17,.55), 0 6px 14px -6px rgba(17,17,17,.15); }
 .contenant:focus-visible { outline: 2px solid var(--corail); outline-offset: 3px; }
 .etagere:not([hidden]) .contenant { animation: monte .6s cubic-bezier(.2,.7,.2,1) both; }
 .etagere .contenant:nth-child(2) { animation-delay: .08s; } .etagere .contenant:nth-child(3) { animation-delay: .16s; }
@@ -314,10 +314,10 @@
 .contenant-texte { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 56px 22px 20px; background: linear-gradient(to top, rgba(12,12,12,.92) 30%, rgba(12,12,12,0)); }
 .contenant-texte strong { font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--fond); }
 .contenant-texte span { font-size: 13.5px; color: #A9A49C; }
-.contenants-plus { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 15px; color: #CFCBC4; }
+.contenants-plus { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 15px; color: var(--encre-2); }
 .contenants-plus li { display: flex; align-items: baseline; gap: 8px; }
 .contenants-plus li::before { content: ""; flex: none; width: 14px; height: 2px; border-radius: 2px; background: var(--corail); align-self: flex-start; margin-top: .7em; }
-.contenants-plus strong { font-weight: 600; color: var(--fond); }
+.contenants-plus strong { font-weight: 600; color: var(--encre); }
 
 /* ---------- Process : une étiquette perforée, un coupon par étape ---------- */
 .ticket { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 156px; background: var(--blanc); border-radius: var(--rayon); box-shadow: var(--ombre); }
@@ -505,7 +505,7 @@
   .benefices h2 .accent { display: inline; }
   .studio-engagements, .realisations-grille { grid-template-columns: 1fr; }
   /* Contenants : les 3 cartes défilent au doigt, la suivante dépasse */
-  .etagere { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gouttiere); margin: 0 calc(-1 * var(--gouttiere)); padding: 0 var(--gouttiere) 6px; scrollbar-width: none; }
+  .etagere { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gouttiere); margin: -10px calc(-1 * var(--gouttiere)) -24px; padding: 10px var(--gouttiere) 34px; scrollbar-width: none; }
   .etagere::-webkit-scrollbar { display: none; }
   .contenant { flex: 0 0 78%; scroll-snap-align: start; }
   .contenant img { object-position: 50% 62%; }

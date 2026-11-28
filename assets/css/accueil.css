@@ -214,6 +214,7 @@
   .palette span { height: var(--h); transition: none; }
   .repere, .epreuve-cadre::before, .canaux li, .coupon { opacity: 1; transform: none; transition: none; }
   .contenant .c-fini { transition: none; }
+  .offre-vedette, .offre-signature h3 { animation: none; }
   .c-scan { display: none; }
   .ticket.visible .coupon-fin, .etagere .contenant { animation: none; }
   .precis-etiquette, .pe { transition: none; }
@@ -223,16 +224,67 @@
 .studio-grille h2, .faq-grille h2 { font-size: clamp(32px, 3.6vw, 46px); }
 
 /* ---------- Offres ---------- */
-.offres-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-.offre { display: flex; flex-direction: column; background: var(--blanc); border-radius: var(--rayon); padding: 34px 30px; box-shadow: var(--ombre-douce); position: relative; }
-.offre-vedette { box-shadow: 0 0 0 2px var(--encre), var(--ombre); }
-.offre .pastille-vedette {
-  position: absolute; top: -13px; left: 30px;
-  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  background: var(--encre); color: var(--fond); padding: 6px 12px; border-radius: 999px;
+.offres-grille {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; padding-top: 16px;
+  /* Grain de papier très fin (bruit SVG), clair et foncé */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-clair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%);
 }
+.offre { display: flex; flex-direction: column; isolation: isolate; background: var(--blanc); border-radius: var(--rayon); padding: 34px 30px; box-shadow: var(--ombre-douce); position: relative; }
+/* Chaque offre est une étiquette : un œillet en haut à droite (le trou laisse voir le fond de la page) */
+.offre::after { content: ""; position: absolute; top: 26px; right: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond); box-shadow: inset 0 1.5px 2.5px rgba(17,17,17,.3), 0 0 0 4px rgba(17,17,17,.04); }
+
+/* Lancement : papier mat, grain fin, l'essentiel */
+.offre-lancement { background: var(--grain), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%); box-shadow: inset 0 0 0 1px var(--pierre-2), 0 18px 36px -26px rgba(17,17,17,.28); }
+
+/* Gamme : la carte mise en avant (bord corail vivant, papier millimétré, halo) */
+@property --tour { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.offre-vedette {
+  margin-top: -18px; padding: 50px 28px 32px; border: 2px solid transparent;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(226,83,58,.10), transparent 62%) padding-box,
+    linear-gradient(to bottom, rgba(255,255,255,0) 0%, #fff 58%) padding-box,
+    linear-gradient(rgba(226,83,58,.075) 1px, transparent 1px) 0 0 / 14px 14px padding-box,
+    linear-gradient(90deg, rgba(226,83,58,.075) 1px, transparent 1px) 0 0 / 14px 14px padding-box,
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--tour), var(--corail), #F8C3B6 25%, var(--corail) 50%, #F8C3B6 75%, var(--corail)) border-box;
+  box-shadow: 0 36px 70px -34px rgba(226,83,58,.55), 0 12px 26px -16px rgba(17,17,17,.2);
+  animation: tour-bord 7s linear infinite;
+}
+@keyframes tour-bord { to { --tour: 360deg; } }
+.offre-vedette::after { top: 24px; right: 24px; background: radial-gradient(circle, var(--corail) 0 3px, var(--fond) 3.6px); }
+.offre .pastille-vedette {
+  position: absolute; top: -14px; left: 28px;
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--corail); color: #fff; padding: 6px 12px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(226,83,58,.75);
+}
+
+/* Signature : carte noire, grain, dorure à chaud, reflet au survol */
+.offre-signature {
+  color: var(--fond);
+  background: var(--grain-clair), radial-gradient(130% 90% at 100% 0%, #2B2723 0%, #151413 55%, #0D0D0C 100%);
+  box-shadow: inset 0 0 0 1px rgba(233,211,163,.26), 0 36px 70px -30px rgba(17,17,17,.55);
+}
+.offre-signature::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(241,221,176,.14) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; transition: background-position 1.4s cubic-bezier(.2,.7,.2,1); }
+.offre-signature:hover::before { background-position: -30% 0; }
+.offre-signature::after { background: var(--fond); box-shadow: 0 0 0 3px #C6A066, 0 0 0 4px rgba(0,0,0,.35), inset 0 1.5px 2.5px rgba(0,0,0,.45); }
+.offre-signature h3 { background: var(--or); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflet-or 7s ease-in-out infinite; }
+@keyframes reflet-or { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.offre-signature .pour, .offre-signature .unique { color: #A9A49C; }
+.offre-signature .valeur { display: block; margin-top: 3px; font-size: 12.5px; color: #B9A27A; }
+.offre-signature .valeur s { color: #8E8678; text-decoration-thickness: 1px; }
+.offre-signature .specs { border-top-color: rgba(255,255,255,.1); }
+.offre-signature .specs > div { border-bottom-color: rgba(255,255,255,.1); }
+.offre-signature .specs dt { color: #CFCBC4; }
+.offre-signature .specs dd.corail { color: #E7CC96; }
+.offre-signature .aide { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); color: #CFCBC4; }
+.offre-signature .bulle-aide { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.btn-signature { background: var(--or); background-size: 200% 100%; color: #1B1610; box-shadow: 0 12px 28px -14px rgba(198,160,102,.8); transition: background-position .7s ease, transform .2s ease; }
+.btn-signature:hover { background-position: 100% 0; }
+
 .offre h3 { font-size: 24px; }
-.offre .pour { font-size: 15px; color: var(--gris); margin: 6px 0 20px; min-height: 46px; }
+.offre .pour { font-size: 15px; color: var(--gris); margin: 6px 0 20px; min-height: 46px; padding-right: 22px; }
 .prix { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .prix strong { font-size: 52px; font-weight: 600; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; line-height: 1; }
 .prix span { font-size: 20px; font-weight: 600; }
@@ -467,6 +519,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .offres-grille { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .offre-vedette { margin-top: 0; padding-top: 32px; }
   .offre .pour { min-height: 0; }
 }
 @media (max-width: 960px) {
@@ -539,6 +592,8 @@
   .inclus-liste .aide { display: none; }
   .realisations-cta .btn { width: 100%; }
   .offre { padding: 28px 22px 24px; }
+  .offre-vedette { margin-top: 0; padding: 26px 20px 22px; }
+  .offres-grille { gap: 18px; }
   .offre .pour { margin: 4px 0 16px; }
   .offre .unique { margin-bottom: 14px; }
   .specs { margin-bottom: 20px; }

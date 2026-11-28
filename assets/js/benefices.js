@@ -38,8 +38,8 @@
   }, { threshold: 0.4 }).observe(tuile);
 })();
 
-/* Section contenants : onglets par catégorie ; le gabarit d'étiquette se trace
-   sur chaque contenant à l'apparition, et se retrace au clic. */
+/* Section contenants : onglets par catégorie ; sur chaque contenant, le packaging
+   fini s'imprime par-dessus son gabarit à l'apparition (survol ou toucher = gabarit). */
 (() => {
   const bloc = document.querySelector(".contenants");
   if (!bloc) return;
@@ -48,10 +48,10 @@
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let vu = false;
 
-  const coller = (c) => { c.classList.remove("trace"); void c.getBoundingClientRect(); requestAnimationFrame(() => c.classList.add("trace")); };
+  const coller = (c) => { c.classList.add("imprime"); };
   const collerTout = (etagere) => {
     const items = [...etagere.querySelectorAll(".contenant")];
-    items.forEach((c) => c.classList.remove("trace"));
+    items.forEach((c) => c.classList.remove("imprime", "voir-gabarit"));
     items.forEach((c, i) => setTimeout(() => coller(c), calme ? 0 : 300 + i * 320));
   };
 
@@ -73,7 +73,11 @@
       if (d) { e.preventDefault(); choisir(onglets[(i + d + onglets.length) % onglets.length], true); }
     });
   });
-  bloc.querySelectorAll(".contenant").forEach((c) => c.addEventListener("click", () => coller(c)));
+  // Toucher (écrans sans survol) : bascule entre le packaging fini et son gabarit
+  const tactile = !window.matchMedia("(hover: hover)").matches;
+  bloc.querySelectorAll(".contenant").forEach((c) => c.addEventListener("click", () => {
+    if (tactile && c.classList.contains("imprime")) c.classList.toggle("voir-gabarit");
+  }));
 
   new IntersectionObserver(([e], obs) => {
     if (!e.isIntersecting) return;

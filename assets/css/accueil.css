@@ -649,3 +649,30 @@
 .realisations-cta { display: flex; justify-content: center; margin-top: 20px; }
 .realisations-cta .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .realisations-cta .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
+
+/* ---------- Réassurance sous les offres ---------- */
+.reassurance { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 48px; align-items: center; background: var(--blanc); border-radius: var(--rayon); padding: 24px 30px; box-shadow: inset 0 0 0 1px var(--pierre-2), var(--ombre-douce); }
+.reassurance:has(.reassurance-paiement:not([hidden])) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.reassurance-garantie { display: flex; align-items: center; gap: 20px; }
+.reassurance:not(:has(.reassurance-paiement:not([hidden]))) .reassurance-garantie { justify-content: center; }
+.reassurance-icone { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; color: #3F8F5A; background: linear-gradient(145deg, #EAF4EC, #D6EAD9); box-shadow: inset 0 0 0 1px rgba(63,143,90,.18); }
+.reassurance h3 { font-size: 20px; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
+.reassurance-garantie p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--gris); }
+.reassurance-garantie a { color: var(--encre); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--pierre-2); white-space: nowrap; }
+.reassurance-garantie a:hover { text-decoration-color: var(--corail); }
+.paiement-titre { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 600; font-size: 15px; }
+.paiement-titre svg { color: #3F8F5A; }
+.paiement-moyens { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.paiement-moyens li { padding: 6px 10px; border-radius: 8px; background: var(--fond); box-shadow: inset 0 0 0 1px var(--pierre-2); font-size: 12.5px; font-weight: 600; color: var(--encre-2); }
+.paiement-note { margin: 10px 0 0; font-size: 12.5px; color: var(--gris); }
+@media (max-width: 900px) {
+  .reassurance, .reassurance:has(.reassurance-paiement:not([hidden])) { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 560px) {
+  .reassurance { margin-top: 18px; padding: 18px; }
+  .reassurance-garantie { align-items: flex-start; gap: 14px; }
+  .reassurance-icone { width: 44px; height: 44px; border-radius: 13px; }
+  .reassurance-icone svg { width: 22px; height: 22px; }
+  .reassurance h3 { font-size: 17px; }
+  .reassurance-garantie p { font-size: 13.5px; }
+}

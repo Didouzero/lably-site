@@ -213,7 +213,7 @@
 @media (prefers-reduced-motion: reduce) {
   .palette span { height: var(--h); transition: none; }
   .repere, .epreuve-cadre::before, .canaux li, .coupon { opacity: 1; transform: none; transition: none; }
-  .contenant .c-fini { transition: none; }
+  .contenant { transition: none; }
   .offre-vedette, .offre-signature h3, .offre-places span { animation: none; }
   .c-scan { display: none; }
   .ticket.visible .coupon-fin, .etagere .contenant { animation: none; }
@@ -344,27 +344,26 @@
   border: 0; cursor: pointer; font: inherit; color: var(--fond); text-align: left;
   background: #141414; border-radius: var(--rayon);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 28px 50px -24px rgba(17,17,17,.45), 0 4px 10px -4px rgba(17,17,17,.12);
-  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+  /* --imp : avancement de l'impression (0 = gabarit, 100 = packaging fini). Le masque et la ligne corail
+     lisent la même valeur : ils restent synchronisés, même si la souris entre et sort très vite. */
+  --imp: 0;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease, --imp 1.3s cubic-bezier(.65,0,.35,1);
 }
+@property --imp { syntax: "<number>"; inherits: true; initial-value: 0; }
+.contenant.imprime { --imp: 100; }
 /* --dy : recale chaque contenant pour qu'ils soient tous centrés à la même hauteur (6 points = 1 % de la hauteur de la photo) */
 .contenant img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% calc(74% - var(--dy, 0%)); }
-.contenant .c-fini { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.65,0,.35,1); }
-.contenant.imprime .c-fini { clip-path: inset(0 0 0 0); }
-/* Ligne de balayage corail qui suit le bord de l'impression */
-.c-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--corail); box-shadow: 0 0 14px 2px rgba(226,83,58,.7); opacity: 0; pointer-events: none; }
-.contenant.imprime .c-scan { animation: balaye 1.3s cubic-bezier(.65,0,.35,1) both; }
-@keyframes balaye { 0% { top: 0; opacity: 0; } 8%, 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-@keyframes balaye-retour { 0% { top: 100%; opacity: 0; } 10%, 92% { opacity: 1; } 100% { top: 0; opacity: 0; } }
+.contenant .c-fini { clip-path: inset(0 0 calc((100 - var(--imp)) * 1%) 0); }
+/* Ligne de balayage corail posée sur le bord de l'impression, visible seulement pendant le mouvement */
+.c-scan { position: absolute; left: 0; right: 0; top: calc(var(--imp) * 1% - 1px); height: 2px; background: var(--corail); box-shadow: 0 0 14px 2px rgba(226,83,58,.7); opacity: clamp(0, min(var(--imp), 100 - var(--imp)) / 4, 1); pointer-events: none; }
 /* Survol (souris) ou toucher (mobile) : on revoit le gabarit */
 @media (hover: hover) {
-  .contenant.imprime:hover .c-fini { clip-path: inset(0 0 100% 0); }
-  .contenant.imprime:hover .c-scan { animation-name: balaye-retour; }
+  .contenant.imprime:hover { --imp: 0; }
 }
-.contenant.imprime.voir-gabarit .c-fini { clip-path: inset(0 0 100% 0); }
-.contenant.imprime.voir-gabarit .c-scan { animation-name: balaye-retour; }
+.contenant.imprime.voir-gabarit { --imp: 0; }
 .contenant:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(226,83,58,.35), 0 40px 64px -26px rgba(17,17,17,.55), 0 6px 14px -6px rgba(17,17,17,.15); }
 .contenant:focus-visible { outline: 2px solid var(--corail); outline-offset: 3px; }
-.etagere:not([hidden]) .contenant { animation: monte .6s cubic-bezier(.2,.7,.2,1) both; }
+.etagere:not([hidden]) .contenant { animation: monte .6s cubic-bezier(.2,.7,.2,1) backwards; }
 .etagere .contenant:nth-child(2) { animation-delay: .08s; } .etagere .contenant:nth-child(3) { animation-delay: .16s; }
 @keyframes monte { from { opacity: 0; transform: translateY(18px); } }
 .g-cote { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 6px 10px; border-radius: 999px; background: rgba(20,20,20,.72); box-shadow: inset 0 0 0 1px rgba(226,83,58,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font: 500 11.5px ui-monospace, Menlo, monospace; letter-spacing: .02em; color: var(--corail); }

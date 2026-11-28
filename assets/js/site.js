@@ -111,3 +111,17 @@
   s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
   if (d.head) d.head.appendChild(s);
 })(document, window, "BrevoConversations");
+
+/* Logo : au survol (ou au focus clavier), l'étiquette se balance une fois, jusqu'au bout.
+   On ne relance pas tant que le balancement en cours n'est pas fini : pas d'à-coups si la souris va et vient. */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".logo").forEach(function (logo) {
+    var lancer = function () { logo.classList.add("balance"); };
+    logo.addEventListener("mouseenter", lancer);
+    logo.addEventListener("focus", function () { if (logo.matches(":focus-visible")) lancer(); });
+    logo.addEventListener("animationend", function (e) {
+      if (e.animationName === "logo-balance") logo.classList.remove("balance");
+    });
+  });
+})();

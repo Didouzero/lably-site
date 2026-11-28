@@ -48,11 +48,18 @@
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let vu = false;
 
+  let minuteurs = [];
   const coller = (c) => { c.classList.add("imprime"); };
   const collerTout = (etagere) => {
+    // Onglets changés très vite : on annule les impressions encore en attente de l'onglet précédent
+    minuteurs.forEach(clearTimeout);
     const items = [...etagere.querySelectorAll(".contenant")];
     items.forEach((c) => c.classList.remove("imprime", "voir-gabarit"));
-    items.forEach((c, i) => setTimeout(() => coller(c), calme ? 0 : 300 + i * 320));
+    // L'étagère réapparaît : on repart du gabarit sans rejouer la marche arrière
+    items.forEach((c) => { c.style.transition = "none"; c.style.setProperty("--imp", "0"); });
+    void etagere.offsetWidth;
+    items.forEach((c) => { c.style.transition = ""; c.style.removeProperty("--imp"); });
+    minuteurs = items.map((c, i) => setTimeout(() => coller(c), calme ? 0 : 300 + i * 320));
   };
 
   const choisir = (onglet, focus) => {
@@ -99,6 +106,8 @@
     const s = d.querySelector("summary");
     const r = d.querySelector(".reponse");
     const depart = d.getBoundingClientRect().height;
+    // Clic pendant une animation : la réponse repart de son opacité actuelle (pas de flash)
+    const opaciteDepart = enCours.has(d) ? +getComputedStyle(r).opacity : (ouvrir ? 0 : 1);
     (enCours.get(d) || []).forEach((a) => a.cancel());
     enCours.delete(d);
     d.classList.toggle("ferme", !ouvrir);
@@ -108,8 +117,8 @@
     d.style.overflow = "hidden";
     const h = d.animate({ height: [depart + "px", fin + "px"] }, { duration: ouvrir ? 520 : 380, easing: EASE });
     const f = r.animate(
-      ouvrir ? { opacity: [0, 1], transform: ["translateY(-8px)", "none"] } : { opacity: [1, 0], transform: ["none", "translateY(-4px)"] },
-      { duration: ouvrir ? 420 : 220, delay: ouvrir ? 90 : 0, easing: EASE, fill: "both" }
+      ouvrir ? { opacity: [opaciteDepart, 1], transform: ["translateY(-8px)", "none"] } : { opacity: [opaciteDepart, 0], transform: ["none", "translateY(-4px)"] },
+      { duration: ouvrir ? 420 : 220, delay: ouvrir && !opaciteDepart ? 90 : 0, easing: EASE, fill: "both" }
     );
     enCours.set(d, [h, f]);
     h.onfinish = () => {

@@ -232,8 +232,6 @@
   --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%);
 }
 .offre { display: flex; flex-direction: column; isolation: isolate; background: var(--blanc); border-radius: var(--rayon); padding: 34px 30px; box-shadow: var(--ombre-douce); position: relative; }
-/* Chaque offre est une étiquette : un œillet en haut à droite (le trou laisse voir le fond de la page) */
-.offre::after { content: ""; position: absolute; top: 26px; right: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond); box-shadow: inset 0 1.5px 2.5px rgba(17,17,17,.3), 0 0 0 4px rgba(17,17,17,.04); }
 
 /* Lancement : papier mat, grain fin, l'essentiel */
 .offre-lancement { background: var(--grain), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%); box-shadow: inset 0 0 0 1px var(--pierre-2), 0 18px 36px -26px rgba(17,17,17,.28); }
@@ -253,7 +251,6 @@
   animation: tour-bord 7s linear infinite;
 }
 @keyframes tour-bord { to { --tour: 360deg; } }
-.offre-vedette::after { top: 24px; right: 24px; background: radial-gradient(circle, var(--corail) 0 3px, var(--fond) 3.6px); }
 .offre .pastille-vedette {
   position: absolute; top: -14px; left: 28px;
   font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
@@ -268,12 +265,9 @@
 }
 .offre-signature::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(241,221,176,.14) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; transition: background-position 1.4s cubic-bezier(.2,.7,.2,1); }
 .offre-signature:hover::before { background-position: -30% 0; }
-.offre-signature::after { background: var(--fond); box-shadow: 0 0 0 3px #C6A066, 0 0 0 4px rgba(0,0,0,.35), inset 0 1.5px 2.5px rgba(0,0,0,.45); }
 .offre-signature h3 { background: var(--or); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflet-or 7s ease-in-out infinite; }
 @keyframes reflet-or { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 .offre-signature .pour, .offre-signature .unique { color: #A9A49C; }
-.offre-signature .valeur { display: block; margin-top: 3px; font-size: 12.5px; color: #B9A27A; }
-.offre-signature .valeur s { color: #8E8678; text-decoration-thickness: 1px; }
 .offre-signature .specs { border-top-color: rgba(255,255,255,.1); }
 .offre-signature .specs > div { border-bottom-color: rgba(255,255,255,.1); }
 .offre-signature .specs dt { color: #CFCBC4; }
@@ -284,7 +278,7 @@
 .btn-signature:hover { background-position: 100% 0; }
 
 .offre h3 { font-size: 24px; }
-.offre .pour { font-size: 15px; color: var(--gris); margin: 6px 0 20px; min-height: 46px; padding-right: 22px; }
+.offre .pour { font-size: 15px; color: var(--gris); margin: 6px 0 20px; min-height: 46px; }
 .prix { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .prix strong { font-size: 52px; font-weight: 600; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; line-height: 1; }
 .prix span { font-size: 20px; font-weight: 600; }

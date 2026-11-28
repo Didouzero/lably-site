@@ -239,11 +239,14 @@
 .offre .btn { width: 100%; margin-top: auto; }
 
 /* Inclus dans toutes les offres */
-.inclus { position: relative; list-style: none; margin: -8px auto 40px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; max-width: 940px; }
-.inclus li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; padding: 8px 14px 8px 9px; border-radius: 999px; background: var(--blanc); box-shadow: inset 0 0 0 1px var(--pierre); }
-.inclus li::before { content: "✓"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; background: var(--corail); color: #fff; }
-.inclus .inclus-titre { background: none; box-shadow: none; padding: 0 6px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
-.inclus .inclus-titre::before { display: none; }
+.inclus { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; max-width: 1080px; margin: -16px auto 32px; }
+.inclus-titre { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.inclus-piste { display: flex; }
+.inclus-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.inclus-liste li { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.inclus-liste li::before { content: "✓"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 9px; font-weight: 700; background: var(--corail); color: #fff; }
+.inclus-double { display: none; }
+@keyframes defile-inclus { to { transform: translateX(-50%); } }
 
 /* Lignes comparables d'une carte à l'autre */
 .specs { margin: 0 0 24px; border-top: 1px solid var(--pierre); }
@@ -507,10 +510,16 @@
   #offres h2 { font-size: min(28px, 7.3vw); }
   #offres .entete-section { margin-bottom: 24px; }
   #offres .chapo { margin-top: 12px; font-size: 16px; text-wrap: balance; }
-  .inclus { display: grid; justify-items: start; gap: 6px; margin: 0 0 16px; padding: 14px 18px; background: var(--blanc); border-radius: var(--rayon); box-shadow: var(--ombre-douce); }
-  .inclus li { padding: 0; background: none; box-shadow: none; font-size: 13.5px; line-height: 1.35; gap: 7px; }
-  .inclus li::before { width: 16px; height: 16px; font-size: 9px; }
-  .inclus .inclus-titre { padding: 0 0 2px; font-size: 11px; }
+  /* Inclus : une seule ligne qui défile doucement (bandeau) */
+  .inclus { display: block; margin: -8px calc(-1 * var(--gouttiere)) 20px; text-align: center; }
+  .inclus-titre { margin-bottom: 8px; font-size: 11px; }
+  .inclus-piste { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .inclus-piste > * { flex: none; animation: defile-inclus 26s linear infinite; }
+  .inclus-liste { flex-wrap: nowrap; gap: 0; }
+  .inclus-liste li { font-size: 13.5px; margin-right: 22px; }
+  .inclus-double { display: flex; }
+  .inclus-liste .aide { display: none; }
+  .realisations-cta .btn { width: 100%; }
   .offre { padding: 28px 22px 24px; }
   .offre .pour { margin: 4px 0 16px; }
   .offre .unique { margin-bottom: 14px; }
@@ -568,3 +577,7 @@
 .realisations-grille.etiquettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .realisations-grille.etiquettes .projet-visuel { aspect-ratio: 3 / 2; }
 @media (max-width: 640px) { .realisations-grille.etiquettes { grid-template-columns: 1fr; } }
+
+/* Réalisations : bouton sous la galerie */
+.realisations-cta { display: flex; justify-content: center; margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .inclus-piste > * { animation: none; } .inclus-double { display: none !important; } .inclus-piste { overflow-x: auto; } }

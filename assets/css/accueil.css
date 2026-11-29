@@ -459,8 +459,16 @@
 
 /* ---------- Studio ---------- */
 .studio-grille { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 72px; align-items: start; }
+/* Réalisations : signature du directeur artistique (touche humaine, avant la section équipe) */
+.signature-da { display: inline-flex; align-items: center; gap: 12px; margin: 20px 0 0; padding: 6px 18px 6px 6px; border-radius: 999px; background: var(--blanc); box-shadow: inset 0 0 0 1px var(--pierre-2), var(--ombre-douce); font-size: 14.5px; line-height: 1.35; color: var(--encre-2); text-align: left; }
+.signature-da img { flex: none; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.signature-da strong { font-weight: 600; color: var(--encre); }
+@media (max-width: 560px) {
+  .signature-da { border-radius: 26px; font-size: 13.5px; padding-right: 14px; margin-top: 16px; }
+}
 .portrait { margin: 0; position: sticky; top: calc(var(--entete) + 32px); }
 .portrait-vide, .portrait img { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; border-radius: var(--rayon-l); background: var(--pierre); object-fit: cover; }
+.portrait img { display: block; height: auto; }
 .portrait figcaption { display: flex; flex-direction: column; margin-top: 16px; }
 .portrait figcaption strong { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
 .portrait figcaption span { font-size: 14px; color: var(--gris); }

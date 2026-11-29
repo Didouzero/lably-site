@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v=202611300120">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300420">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300540">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300420">
   <script type="importmap">
     { "imports": {
@@ -206,6 +206,8 @@
     <div class="entete-section revele">
       <h2>Votre produit, <span class="accent">en vrai, ça donne quoi<span class="point-final">&nbsp;?</span></span></h2>
       <p class="chapo">Des projets dessinés par le studio pour vous montrer ce qu'on sait faire.</p>
+      <!-- Touche humaine : répond à « c'est qui, eux ? ». PHOTO PROVISOIRE (générée), à remplacer par la vraie photo de Camille -->
+      <p class="signature-da"><img src="assets/img/equipe/da-vignette.webp?v=1" width="96" height="96" alt="Camille, directrice artistique de Lably" loading="lazy"><span>Chaque projet est validé par <strong>Camille</strong>, notre directrice artistique.</span></p>
     </div>
     <!-- Projet vedette : Tamaro, avec le sachet en 3D tournable -->
     <div class="vitrine revele">
@@ -262,184 +264,6 @@
       </article>
     </div>
     <div class="realisations-cta"><a class="btn btn-achat" href="#offres">Commencer <span class="fleche" aria-hidden="true">→</span></a></div>
-  </div>
-</section>
-
-<!-- =================== LA PRÉCISION (étiquette qui se dessine au défilement) =================== -->
-<section class="precision" id="precision" aria-labelledby="precision-titre">
-  <div class="precision-piste">
-    <div class="precision-scene">
-      <div class="wrap precision-grille">
-
-        <div class="precision-texte">
-          <h2 id="precision-titre">Chaque millimètre est pensé. <span class="accent">Avant d'être imprimé<span class="point-final">.</span></span></h2>
-          <ol class="precision-etapes">
-            <li class="actif">
-              <span class="n">01</span>
-              <div><strong>Le gabarit</strong><p>On part du gabarit exact de votre contenant&nbsp;: découpe, fonds perdus de 3&nbsp;mm, zone de sécurité.</p></div>
-            </li>
-            <li>
-              <span class="n">02</span>
-              <div><strong>La construction</strong><p>Grille, marges, alignements, courbes&nbsp;: chaque élément est placé au millimètre, pas à l'œil.</p></div>
-            </li>
-            <li>
-              <span class="n">03</span>
-              <div><strong>La typographie</strong><p>Tailles minimales respectées, mentions lisibles, textes calés sur une ligne de base.</p></div>
-            </li>
-            <li>
-              <span class="n">04</span>
-              <div><strong>Le fichier final</strong><p>Couleurs en CMJN, polices vectorisées, contrôle avant envoi&nbsp;: votre imprimeur n'a plus qu'à lancer.</p></div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="plan" aria-hidden="true">
-          <div class="plan-barre">
-            <span class="plan-pastilles"><i></i><i></i><i></i></span>
-            <span class="plan-fichier">creetz_doypack_180g.pdf</span>
-            <span class="plan-zoom">100 %</span>
-          </div>
-          <svg class="plan-svg" viewBox="-30 -28 224 292" data-l="160" data-h="230" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="pl-grille" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#111" stroke-opacity=".07" stroke-width=".2"/></pattern>
-              <pattern id="pl-soudure" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="#2F7DE1" stroke-opacity=".5" stroke-width=".25"/></pattern>
-              <clipPath id="pl-impression"><rect class="anim balayage" data-h="230" x="-3" y="-3" width="166" height="0"/></clipPath>
-            </defs>
-
-            <!-- Plan de travail et règles -->
-            <rect x="-30" y="-28" width="224" height="292" fill="url(#pl-grille)" class="anim apparait" data-de="0" data-a=".06"/>
-            <g class="regles anim apparait" data-de="0" data-a=".08"></g>
-
-            <!-- 4. Impression : le visuel final apparaît de haut en bas -->
-            <g clip-path="url(#pl-impression)">
-              <rect x="-3" y="-3" width="166" height="236" fill="#D4204A"/>
-              <image href="assets/img/creetz/face-avant.webp" x="0" y="0" width="160" height="230" preserveAspectRatio="none"/>
-            </g>
-
-            <!-- 1. Gabarit du doypack -->
-            <rect x="-3" y="-3" width="166" height="236" fill="none" stroke="#E2533A" stroke-width=".45" stroke-dasharray="2 1.4" class="anim apparait" data-de=".1" data-a=".16"/>
-            <path d="M6 0H154Q160 0 160 6V224Q160 230 154 230H6Q0 230 0 224V6Q0 0 6 0Z" fill="none" stroke="#111" stroke-width=".6" pathLength="1" class="anim trace" data-de=".04" data-a=".14"/>
-            <rect x="5" y="5" width="150" height="220" fill="none" stroke="#111" stroke-opacity=".45" stroke-width=".3" stroke-dasharray=".6 1.2" class="anim apparait" data-de=".14" data-a=".2" data-sortie=".88"/>
-            <g class="anim apparait" data-de=".16" data-a=".22" data-sortie=".88">
-              <rect x="0" y="0" width="160" height="10" fill="url(#pl-soudure)"/>
-              <line x1="0" y1="10" x2="160" y2="10" stroke="#2F7DE1" stroke-width=".3"/>
-              <path d="M0 12 L3.2 14 L0 16 M160 12 L156.8 14 L160 16" fill="none" stroke="#111" stroke-width=".45"/>
-              <line x1="0" y1="18.5" x2="160" y2="18.5" stroke="#E2533A" stroke-width=".45" stroke-dasharray="3 1.5"/>
-            </g>
-            <g class="anim apparait" data-de=".2" data-a=".26" data-sortie=".88">
-              <rect x="0" y="230" width="160" height="22" fill="none" stroke="#111" stroke-opacity=".5" stroke-width=".3" stroke-dasharray="1.6 1.2"/>
-              <text x="80" y="243" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="3.2" fill="#6B6862">soufflet de fond · 44 mm déplié</text>
-            </g>
-            <g class="anim apparait" data-de=".16" data-a=".22" data-sortie=".88" font-family="ui-monospace, Menlo, monospace" font-size="2.8" fill="#2F7DE1">
-              <text x="163" y="7">soudure 10</text>
-              <text x="163" y="20" fill="#E2533A">zip</text>
-              <text x="163" y="15">encoche</text>
-            </g>
-
-            <!-- 2. Construction -->
-            <g class="anim apparait" data-de=".26" data-a=".34" data-sortie=".86" stroke="#2F7DE1" stroke-width=".28" stroke-opacity=".75">
-              <line x1="10" y1="-28" x2="10" y2="264"/><line x1="150" y1="-28" x2="150" y2="264"/>
-              <line x1="80" y1="-28" x2="80" y2="264" stroke-dasharray="2 1.6"/>
-              <line x1="-30" y1="22.3" x2="194" y2="22.3"/><line x1="-30" y1="33.8" x2="194" y2="33.8"/>
-              <line x1="-30" y1="48.1" x2="194" y2="48.1"/><line x1="-30" y1="70" x2="194" y2="70"/>
-              <line x1="-30" y1="99.7" x2="194" y2="99.7"/><line x1="-30" y1="134.8" x2="194" y2="134.8"/>
-              <line x1="-30" y1="209" x2="194" y2="209"/>
-            </g>
-            <g fill="none" stroke="#111" stroke-width=".4">
-              <circle cx="138.3" cy="156.7" r="21" pathLength="1" class="anim trace" data-de=".32" data-a=".4"/>
-              <circle cx="138.3" cy="156.7" r="18" pathLength="1" class="anim trace" data-de=".34" data-a=".42"/>
-              <g transform="translate(80.5 156) rotate(-4) translate(-12.75 -12.75) scale(.085)">
-                <path d="M150 6 L176 40 L218 24 L224 68 L268 78 L252 120 L290 146 L256 174 L274 214 L230 222 L222 266 L180 252 L150 290 L120 252 L78 266 L70 222 L26 214 L44 174 L10 146 L48 120 L32 78 L76 68 L82 24 L124 40 Z" stroke-width="4" pathLength="1" class="anim trace" data-de=".34" data-a=".46"/>
-              </g>
-              <rect x="16" y="147.5" width="26" height="21" rx="3.5" pathLength="1" class="anim trace" data-de=".36" data-a=".43"/>
-              <rect x="3.5" y="168.6" width="26" height="24.5" rx="3.5" pathLength="1" class="anim trace" data-de=".37" data-a=".44"/>
-              <rect x="26" y="168.6" width="25.5" height="24.5" rx="3.5" pathLength="1" class="anim trace" data-de=".38" data-a=".45"/>
-              <rect x="88.5" y="178" width="22" height="19.5" rx="3" pathLength="1" class="anim trace" data-de=".39" data-a=".46"/>
-            </g>
-            <g class="anim apparait" data-de=".4" data-a=".46" data-sortie=".86">
-              <g stroke="#2F7DE1" stroke-width=".3">
-                <line x1="117.3" y1="156.7" x2="159.3" y2="156.7"/><line x1="138.3" y1="135.7" x2="138.3" y2="177.7"/>
-                <line x1="72" y1="141.6" x2="89" y2="144.2"/><circle cx="72" cy="141.6" r=".9" fill="#fff"/><circle cx="89" cy="144.2" r=".9" fill="#fff"/>
-              </g>
-              <g fill="#fff" stroke="#2F7DE1" stroke-width=".35">
-                <rect x="137.3" y="134.7" width="2" height="2" fill="#2F7DE1"/><rect x="158.3" y="155.7" width="2" height="2"/><rect x="137.3" y="176.7" width="2" height="2"/><rect x="116.3" y="155.7" width="2" height="2"/>
-                <rect x="79.5" y="141.9" width="2" height="2" fill="#2F7DE1"/><rect x="91.5" y="153" width="2" height="2"/><rect x="67.5" y="153" width="2" height="2"/>
-              </g>
-            </g>
-
-            <!-- Contours vectoriels (logo client et titre), visibles pendant la construction -->
-            <g class="anim apparait" data-de=".28" data-a=".34" data-sortie=".7" stroke="#2F7DE1" stroke-width=".25" stroke-opacity=".7">
-              <line x1="0" y1="0" x2="160" y2="230" stroke-dasharray="1.5 1.5"/><line x1="160" y1="0" x2="0" y2="230" stroke-dasharray="1.5 1.5"/>
-              <line x1="20" y1="99.7" x2="31" y2="48.1"/><line x1="136" y1="99.7" x2="147" y2="48.1"/>
-              <text x="149.5" y="76" font-family="ui-monospace, Menlo, monospace" font-size="2.9" fill="#2F7DE1" stroke="none">12°</text>
-            </g>
-            <g class="anim apparait" data-de=".3" data-a=".32" data-sortie=".7" fill="none" stroke="#111" stroke-width=".28" font-family="Archivo, sans-serif" font-style="italic" font-weight="900">
-              <g transform="translate(43.5 18.1) scale(.0934)">
-                <text x="0" y="168" font-size="212" letter-spacing="-10" stroke-width="3" style="font-variation-settings:'wdth' 108" class="anim trace-texte" data-longueur="900" data-de=".3" data-a=".42">creetz</text>
-                <g transform="translate(776 60) rotate(14)"><rect x="-26" y="-26" width="52" height="52" rx="14" stroke-width="3" pathLength="1" class="anim trace" data-de=".38" data-a=".44"/></g>
-              </g>
-              <text x="83" y="70" text-anchor="middle" font-size="31.2" letter-spacing="-.31" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".36" data-a=".5">CRÉATINE</text>
-              <text x="93.3" y="99.7" text-anchor="middle" font-size="26.4" letter-spacing="-.2" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".4" data-a=".54">GUMMIES</text>
-            </g>
-
-            <!-- 3. Typographie : blocs et annotations -->
-            <g class="anim apparait" data-de=".5" data-a=".56" data-sortie=".86" fill="none" stroke="#2F7DE1" stroke-width=".3" stroke-dasharray="1 .8">
-              <rect x="36" y="10.6" width="92" height="4.4"/>
-              <rect x="42" y="20" width="77" height="16"/>
-              <rect x="15" y="43" width="135" height="58.5"/>
-              <rect x="24" y="105.5" width="116" height="14.5"/>
-              <rect x="38.5" y="124" width="91" height="11.5"/>
-              <rect x="36" y="201.6" width="93" height="5"/>
-            </g>
-            <g class="anim apparait" data-de=".52" data-a=".6" data-sortie=".86" font-family="ui-monospace, Menlo, monospace" font-size="2.9" fill="#2F7DE1">
-              <text x="121" y="29">logo client</text>
-              <text x="151.5" y="52">Archivo Italic 900</text>
-              <text x="151.5" y="56">88 pt</text>
-              <text x="141.5" y="111">Inter 700 · 16 pt</text>
-              <text x="130.5" y="205.5">mentions 9,6 pt</text>
-            </g>
-
-            <!-- Cotes -->
-            <g font-family="ui-monospace, Menlo, monospace" font-size="4" fill="#111" stroke="#111" stroke-width=".3">
-              <g class="anim apparait" data-de=".16" data-a=".22">
-                <line x1="0" y1="-8" x2="160" y2="-8"/><line x1="0" y1="-10.5" x2="0" y2="-5.5"/><line x1="160" y1="-10.5" x2="160" y2="-5.5"/>
-                <text x="80" y="-10" text-anchor="middle" stroke="none" class="compteur" data-cible="160" data-unite=" mm">160 mm</text>
-              </g>
-              <g class="anim apparait" data-de=".18" data-a=".24">
-                <line x1="184" y1="0" x2="184" y2="230"/><line x1="181.5" y1="0" x2="186.5" y2="0"/><line x1="181.5" y1="230" x2="186.5" y2="230"/>
-                <text x="0" y="0" text-anchor="middle" stroke="none" transform="translate(189 115) rotate(90)" class="compteur" data-cible="230" data-unite=" mm">230 mm</text>
-              </g>
-              <g class="anim apparait" data-de=".12" data-a=".2" fill="#E2533A" stroke="#E2533A">
-                <line x1="-3" y1="-14" x2="0" y2="-14"/><text x="-1.5" y="-16" text-anchor="middle" stroke="none" font-size="3.4">3</text>
-              </g>
-              <g class="anim apparait" data-de=".3" data-a=".36" data-sortie=".88" fill="#2F7DE1" stroke="#2F7DE1">
-                <line x1="0" y1="258" x2="10" y2="258"/><line x1="0" y1="256" x2="0" y2="260"/><line x1="10" y1="256" x2="10" y2="260"/>
-                <text x="5" y="255" text-anchor="middle" stroke="none" font-size="3.4">10</text>
-              </g>
-            </g>
-
-            <!-- Validation -->
-            <g class="anim apparait" data-de=".92" data-a=".97" transform="translate(132 243) rotate(-6)">
-              <rect x="-28" y="-8.5" width="56" height="17" rx="8.5" fill="#F6F5F2" stroke="#E2533A" stroke-width=".8"/>
-              <text x="0" y="1.6" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.5" font-weight="700" fill="#E2533A" letter-spacing=".2">PRÊT À IMPRIMER</text>
-              <text x="0" y="6.2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="2.6" fill="#E2533A">CMJN · PDF/X-4 · 300 dpi</text>
-            </g>
-          </svg>
-
-          <div class="inspecteur">
-            <div class="inspecteur-titre">Inspecteur</div>
-            <dl>
-              <dt>Calque</dt><dd data-champ="calque">Gabarit</dd>
-              <dt>Format</dt><dd data-champ="format">160 × 230 mm</dd>
-              <dt>Détail</dt><dd data-champ="detail">Fond perdu 3 mm</dd>
-            </dl>
-            <div class="inspecteur-couleurs"><i style="background:#D4204A"></i><i style="background:#C8F250"></i><i style="background:#FFF3EC"></i><span data-champ="couleur">Soudure 10 mm · soufflet 44 mm</span></div>
-          </div>
-          <div class="plan-progression"><i></i></div>
-        </div>
-
-      </div>
-    </div>
   </div>
 </section>
 
@@ -674,13 +498,191 @@
   </div>
 </section>
 
+<!-- =================== LA PRÉCISION (étiquette qui se dessine au défilement) =================== -->
+<section class="precision" id="precision" aria-labelledby="precision-titre">
+  <div class="precision-piste">
+    <div class="precision-scene">
+      <div class="wrap precision-grille">
+
+        <div class="precision-texte">
+          <h2 id="precision-titre">Chaque millimètre est pensé. <span class="accent">Avant d'être imprimé<span class="point-final">.</span></span></h2>
+          <ol class="precision-etapes">
+            <li class="actif">
+              <span class="n">01</span>
+              <div><strong>Le gabarit</strong><p>On part du gabarit exact de votre contenant&nbsp;: découpe, fonds perdus de 3&nbsp;mm, zone de sécurité.</p></div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div><strong>La construction</strong><p>Grille, marges, alignements, courbes&nbsp;: chaque élément est placé au millimètre, pas à l'œil.</p></div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div><strong>La typographie</strong><p>Tailles minimales respectées, mentions lisibles, textes calés sur une ligne de base.</p></div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div><strong>Le fichier final</strong><p>Couleurs en CMJN, polices vectorisées, contrôle avant envoi&nbsp;: votre imprimeur n'a plus qu'à lancer.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="plan" aria-hidden="true">
+          <div class="plan-barre">
+            <span class="plan-pastilles"><i></i><i></i><i></i></span>
+            <span class="plan-fichier">creetz_doypack_180g.pdf</span>
+            <span class="plan-zoom">100 %</span>
+          </div>
+          <svg class="plan-svg" viewBox="-30 -28 224 292" data-l="160" data-h="230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="pl-grille" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#111" stroke-opacity=".07" stroke-width=".2"/></pattern>
+              <pattern id="pl-soudure" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="#2F7DE1" stroke-opacity=".5" stroke-width=".25"/></pattern>
+              <clipPath id="pl-impression"><rect class="anim balayage" data-h="230" x="-3" y="-3" width="166" height="0"/></clipPath>
+            </defs>
+
+            <!-- Plan de travail et règles -->
+            <rect x="-30" y="-28" width="224" height="292" fill="url(#pl-grille)" class="anim apparait" data-de="0" data-a=".06"/>
+            <g class="regles anim apparait" data-de="0" data-a=".08"></g>
+
+            <!-- 4. Impression : le visuel final apparaît de haut en bas -->
+            <g clip-path="url(#pl-impression)">
+              <rect x="-3" y="-3" width="166" height="236" fill="#D4204A"/>
+              <image href="assets/img/creetz/face-avant.webp" x="0" y="0" width="160" height="230" preserveAspectRatio="none"/>
+            </g>
+
+            <!-- 1. Gabarit du doypack -->
+            <rect x="-3" y="-3" width="166" height="236" fill="none" stroke="#E2533A" stroke-width=".45" stroke-dasharray="2 1.4" class="anim apparait" data-de=".1" data-a=".16"/>
+            <path d="M6 0H154Q160 0 160 6V224Q160 230 154 230H6Q0 230 0 224V6Q0 0 6 0Z" fill="none" stroke="#111" stroke-width=".6" pathLength="1" class="anim trace" data-de=".04" data-a=".14"/>
+            <rect x="5" y="5" width="150" height="220" fill="none" stroke="#111" stroke-opacity=".45" stroke-width=".3" stroke-dasharray=".6 1.2" class="anim apparait" data-de=".14" data-a=".2" data-sortie=".88"/>
+            <g class="anim apparait" data-de=".16" data-a=".22" data-sortie=".88">
+              <rect x="0" y="0" width="160" height="10" fill="url(#pl-soudure)"/>
+              <line x1="0" y1="10" x2="160" y2="10" stroke="#2F7DE1" stroke-width=".3"/>
+              <path d="M0 12 L3.2 14 L0 16 M160 12 L156.8 14 L160 16" fill="none" stroke="#111" stroke-width=".45"/>
+              <line x1="0" y1="18.5" x2="160" y2="18.5" stroke="#E2533A" stroke-width=".45" stroke-dasharray="3 1.5"/>
+            </g>
+            <g class="anim apparait" data-de=".2" data-a=".26" data-sortie=".88">
+              <rect x="0" y="230" width="160" height="22" fill="none" stroke="#111" stroke-opacity=".5" stroke-width=".3" stroke-dasharray="1.6 1.2"/>
+              <text x="80" y="243" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="3.2" fill="#6B6862">soufflet de fond · 44 mm déplié</text>
+            </g>
+            <g class="anim apparait" data-de=".16" data-a=".22" data-sortie=".88" font-family="ui-monospace, Menlo, monospace" font-size="2.8" fill="#2F7DE1">
+              <text x="163" y="7">soudure 10</text>
+              <text x="163" y="20" fill="#E2533A">zip</text>
+              <text x="163" y="15">encoche</text>
+            </g>
+
+            <!-- 2. Construction -->
+            <g class="anim apparait" data-de=".26" data-a=".34" data-sortie=".86" stroke="#2F7DE1" stroke-width=".28" stroke-opacity=".75">
+              <line x1="10" y1="-28" x2="10" y2="264"/><line x1="150" y1="-28" x2="150" y2="264"/>
+              <line x1="80" y1="-28" x2="80" y2="264" stroke-dasharray="2 1.6"/>
+              <line x1="-30" y1="22.3" x2="194" y2="22.3"/><line x1="-30" y1="33.8" x2="194" y2="33.8"/>
+              <line x1="-30" y1="48.1" x2="194" y2="48.1"/><line x1="-30" y1="70" x2="194" y2="70"/>
+              <line x1="-30" y1="99.7" x2="194" y2="99.7"/><line x1="-30" y1="134.8" x2="194" y2="134.8"/>
+              <line x1="-30" y1="209" x2="194" y2="209"/>
+            </g>
+            <g fill="none" stroke="#111" stroke-width=".4">
+              <circle cx="138.3" cy="156.7" r="21" pathLength="1" class="anim trace" data-de=".32" data-a=".4"/>
+              <circle cx="138.3" cy="156.7" r="18" pathLength="1" class="anim trace" data-de=".34" data-a=".42"/>
+              <g transform="translate(80.5 156) rotate(-4) translate(-12.75 -12.75) scale(.085)">
+                <path d="M150 6 L176 40 L218 24 L224 68 L268 78 L252 120 L290 146 L256 174 L274 214 L230 222 L222 266 L180 252 L150 290 L120 252 L78 266 L70 222 L26 214 L44 174 L10 146 L48 120 L32 78 L76 68 L82 24 L124 40 Z" stroke-width="4" pathLength="1" class="anim trace" data-de=".34" data-a=".46"/>
+              </g>
+              <rect x="16" y="147.5" width="26" height="21" rx="3.5" pathLength="1" class="anim trace" data-de=".36" data-a=".43"/>
+              <rect x="3.5" y="168.6" width="26" height="24.5" rx="3.5" pathLength="1" class="anim trace" data-de=".37" data-a=".44"/>
+              <rect x="26" y="168.6" width="25.5" height="24.5" rx="3.5" pathLength="1" class="anim trace" data-de=".38" data-a=".45"/>
+              <rect x="88.5" y="178" width="22" height="19.5" rx="3" pathLength="1" class="anim trace" data-de=".39" data-a=".46"/>
+            </g>
+            <g class="anim apparait" data-de=".4" data-a=".46" data-sortie=".86">
+              <g stroke="#2F7DE1" stroke-width=".3">
+                <line x1="117.3" y1="156.7" x2="159.3" y2="156.7"/><line x1="138.3" y1="135.7" x2="138.3" y2="177.7"/>
+                <line x1="72" y1="141.6" x2="89" y2="144.2"/><circle cx="72" cy="141.6" r=".9" fill="#fff"/><circle cx="89" cy="144.2" r=".9" fill="#fff"/>
+              </g>
+              <g fill="#fff" stroke="#2F7DE1" stroke-width=".35">
+                <rect x="137.3" y="134.7" width="2" height="2" fill="#2F7DE1"/><rect x="158.3" y="155.7" width="2" height="2"/><rect x="137.3" y="176.7" width="2" height="2"/><rect x="116.3" y="155.7" width="2" height="2"/>
+                <rect x="79.5" y="141.9" width="2" height="2" fill="#2F7DE1"/><rect x="91.5" y="153" width="2" height="2"/><rect x="67.5" y="153" width="2" height="2"/>
+              </g>
+            </g>
+
+            <!-- Contours vectoriels (logo client et titre), visibles pendant la construction -->
+            <g class="anim apparait" data-de=".28" data-a=".34" data-sortie=".7" stroke="#2F7DE1" stroke-width=".25" stroke-opacity=".7">
+              <line x1="0" y1="0" x2="160" y2="230" stroke-dasharray="1.5 1.5"/><line x1="160" y1="0" x2="0" y2="230" stroke-dasharray="1.5 1.5"/>
+              <line x1="20" y1="99.7" x2="31" y2="48.1"/><line x1="136" y1="99.7" x2="147" y2="48.1"/>
+              <text x="149.5" y="76" font-family="ui-monospace, Menlo, monospace" font-size="2.9" fill="#2F7DE1" stroke="none">12°</text>
+            </g>
+            <g class="anim apparait" data-de=".3" data-a=".32" data-sortie=".7" fill="none" stroke="#111" stroke-width=".28" font-family="Archivo, sans-serif" font-style="italic" font-weight="900">
+              <g transform="translate(43.5 18.1) scale(.0934)">
+                <text x="0" y="168" font-size="212" letter-spacing="-10" stroke-width="3" style="font-variation-settings:'wdth' 108" class="anim trace-texte" data-longueur="900" data-de=".3" data-a=".42">creetz</text>
+                <g transform="translate(776 60) rotate(14)"><rect x="-26" y="-26" width="52" height="52" rx="14" stroke-width="3" pathLength="1" class="anim trace" data-de=".38" data-a=".44"/></g>
+              </g>
+              <text x="83" y="70" text-anchor="middle" font-size="31.2" letter-spacing="-.31" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".36" data-a=".5">CRÉATINE</text>
+              <text x="93.3" y="99.7" text-anchor="middle" font-size="26.4" letter-spacing="-.2" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".4" data-a=".54">GUMMIES</text>
+            </g>
+
+            <!-- 3. Typographie : blocs et annotations -->
+            <g class="anim apparait" data-de=".5" data-a=".56" data-sortie=".86" fill="none" stroke="#2F7DE1" stroke-width=".3" stroke-dasharray="1 .8">
+              <rect x="36" y="10.6" width="92" height="4.4"/>
+              <rect x="42" y="20" width="77" height="16"/>
+              <rect x="15" y="43" width="135" height="58.5"/>
+              <rect x="24" y="105.5" width="116" height="14.5"/>
+              <rect x="38.5" y="124" width="91" height="11.5"/>
+              <rect x="36" y="201.6" width="93" height="5"/>
+            </g>
+            <g class="anim apparait" data-de=".52" data-a=".6" data-sortie=".86" font-family="ui-monospace, Menlo, monospace" font-size="2.9" fill="#2F7DE1">
+              <text x="121" y="29">logo client</text>
+              <text x="151.5" y="52">Archivo Italic 900</text>
+              <text x="151.5" y="56">88 pt</text>
+              <text x="141.5" y="111">Inter 700 · 16 pt</text>
+              <text x="130.5" y="205.5">mentions 9,6 pt</text>
+            </g>
+
+            <!-- Cotes -->
+            <g font-family="ui-monospace, Menlo, monospace" font-size="4" fill="#111" stroke="#111" stroke-width=".3">
+              <g class="anim apparait" data-de=".16" data-a=".22">
+                <line x1="0" y1="-8" x2="160" y2="-8"/><line x1="0" y1="-10.5" x2="0" y2="-5.5"/><line x1="160" y1="-10.5" x2="160" y2="-5.5"/>
+                <text x="80" y="-10" text-anchor="middle" stroke="none" class="compteur" data-cible="160" data-unite=" mm">160 mm</text>
+              </g>
+              <g class="anim apparait" data-de=".18" data-a=".24">
+                <line x1="184" y1="0" x2="184" y2="230"/><line x1="181.5" y1="0" x2="186.5" y2="0"/><line x1="181.5" y1="230" x2="186.5" y2="230"/>
+                <text x="0" y="0" text-anchor="middle" stroke="none" transform="translate(189 115) rotate(90)" class="compteur" data-cible="230" data-unite=" mm">230 mm</text>
+              </g>
+              <g class="anim apparait" data-de=".12" data-a=".2" fill="#E2533A" stroke="#E2533A">
+                <line x1="-3" y1="-14" x2="0" y2="-14"/><text x="-1.5" y="-16" text-anchor="middle" stroke="none" font-size="3.4">3</text>
+              </g>
+              <g class="anim apparait" data-de=".3" data-a=".36" data-sortie=".88" fill="#2F7DE1" stroke="#2F7DE1">
+                <line x1="0" y1="258" x2="10" y2="258"/><line x1="0" y1="256" x2="0" y2="260"/><line x1="10" y1="256" x2="10" y2="260"/>
+                <text x="5" y="255" text-anchor="middle" stroke="none" font-size="3.4">10</text>
+              </g>
+            </g>
+
+            <!-- Validation -->
+            <g class="anim apparait" data-de=".92" data-a=".97" transform="translate(132 243) rotate(-6)">
+              <rect x="-28" y="-8.5" width="56" height="17" rx="8.5" fill="#F6F5F2" stroke="#E2533A" stroke-width=".8"/>
+              <text x="0" y="1.6" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.5" font-weight="700" fill="#E2533A" letter-spacing=".2">PRÊT À IMPRIMER</text>
+              <text x="0" y="6.2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="2.6" fill="#E2533A">CMJN · PDF/X-4 · 300 dpi</text>
+            </g>
+          </svg>
+
+          <div class="inspecteur">
+            <div class="inspecteur-titre">Inspecteur</div>
+            <dl>
+              <dt>Calque</dt><dd data-champ="calque">Gabarit</dd>
+              <dt>Format</dt><dd data-champ="format">160 × 230 mm</dd>
+              <dt>Détail</dt><dd data-champ="detail">Fond perdu 3 mm</dd>
+            </dl>
+            <div class="inspecteur-couleurs"><i style="background:#D4204A"></i><i style="background:#C8F250"></i><i style="background:#FFF3EC"></i><span data-champ="couleur">Soudure 10 mm · soufflet 44 mm</span></div>
+          </div>
+          <div class="plan-progression"><i></i></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =================== QUI EST DERRIÈRE =================== -->
 <section class="section" id="studio">
   <div class="wrap studio-grille">
     <figure class="portrait revele">
-      <!-- TODO : photo de Dimitri (portrait vertical 4:5, lumière naturelle, fond neutre) -->
-      <div class="portrait-vide"><span class="a-completer">[PHOTO DE DIMITRI]</span></div>
-      <figcaption><strong>Dimitri</strong><span>Fondateur et directeur artistique</span></figcaption>
+      <!-- PHOTO PROVISOIRE (générée) : à remplacer par la vraie photo de Camille (portrait vertical 4:5, lumière naturelle, fond neutre) -->
+      <img src="assets/img/equipe/da-portrait.webp?v=1" width="800" height="1000" alt="Camille, directrice artistique de Lably" loading="lazy">
+      <figcaption><strong>Camille</strong><span>Directrice artistique</span></figcaption>
     </figure>
     <div class="revele" data-delai="1">
       <h2>Derrière Lably, <span class="accent en-ligne">des graphistes<span class="point-final">.</span></span> <span class="ligne">Pas un générateur.</span></h2>

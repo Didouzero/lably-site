@@ -1,0 +1,40 @@
+/* Lably — page du brief (après le paiement) */
+.brief { padding: 64px 0 120px; }
+.brief .wrap { max-width: 780px; }
+.brief h1 { font-size: clamp(36px, 5vw, 56px); }
+.brief .chapo { margin-top: 18px; }
+
+/* « Paiement reçu » : seulement à l'arrivée depuis Stripe */
+.brief-paye {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 22px; padding: 7px 14px 7px 9px;
+  border-radius: 999px; background: #E4F1E8; color: #2F6B47;
+  font-size: 14px; font-weight: 600;
+}
+.brief-paye[hidden] { display: none; }
+
+/* Ce qu'il faut avoir sous la main */
+.brief-prepa { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.brief-prepa li {
+  padding: 16px 18px; border-radius: 14px; background: var(--blanc);
+  box-shadow: inset 0 0 0 1px var(--pierre-2);
+  font-size: 14.5px; line-height: 1.45; color: var(--gris);
+}
+.brief-prepa strong { display: block; margin-bottom: 4px; font-size: 15.5px; color: var(--encre); }
+
+/* Le formulaire Tally, posé sur une carte blanche */
+.brief-formulaire {
+  margin-top: 40px; padding: 30px 30px 22px; border-radius: 22px; background: var(--blanc);
+  box-shadow: 0 1px 0 var(--pierre-2), 0 28px 56px -36px rgba(17, 17, 17, .28);
+}
+.brief-formulaire iframe { display: block; width: 100%; min-height: 420px; border: 0; }
+.brief-formulaire iframe[hidden] { display: none; }
+.brief-secours { margin: 16px 0 0; font-size: 13.5px; color: var(--gris); text-align: center; text-wrap: balance; }
+.brief-secours a { color: var(--encre-2); }
+
+@media (max-width: 720px) {
+  .brief { padding: 40px 0 88px; }
+  .brief-prepa { grid-template-columns: 1fr; gap: 8px; }
+  .brief-prepa li { padding: 14px 16px; }
+  .brief-formulaire { margin-top: 28px; padding: 20px 14px 16px; border-radius: 18px; }
+}

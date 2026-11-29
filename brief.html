@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votre brief — Lably</title>
+  <meta name="description" content="Le brief de votre projet Lably : 15 minutes pour nous dire tout ce qu'il faut savoir sur votre packaging.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="brand/lably-icone.svg">
+  <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=202612011300">
+  <link rel="stylesheet" href="assets/css/brief.css?v=202611291900">
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Lably, accueil"><svg class="logo-svg" viewBox="0 0 372 140" width="372" height="140" role="img" aria-label="Lably"><defs><mask id="logo-trou" maskUnits="userSpaceOnUse" x="0" y="0" width="372" height="140"><rect width="372" height="140" fill="#fff"/><circle class="trou" cx="70" cy="70" r="13" fill="#000"/></mask><clipPath id="logo-cadre"><rect width="372" height="140" rx="70"/></clipPath></defs><g class="etiquette"><g mask="url(#logo-trou)" fill="#111111"><circle class="pilule-g" cx="70" cy="70" r="70"/><rect class="pilule-m" x="70" y="0" width="231.23" height="140"/><circle class="pilule-d" cx="301.23" cy="70" r="70"/></g><circle class="point" cx="70" cy="70" r="7" fill="#E2533A"/><g class="lettres" fill="#F6F5F2" clip-path="url(#logo-cadre)"><path class="lettre" style="--i:0" fill-rule="evenodd" d="M139.0625 27.078125H127.25V96.921875H139.0625Z"/><path class="lettre" style="--i:1" fill-rule="evenodd" d="M161.77625 97.71875C169.83875 97.71875 174.010625 94.34375 176.354375 89.9375H176.541875V96.921875H188.166875V63.171875C188.166875 52.859375 180.52625 46.4375 167.635625 46.4375C154.698125 46.4375 146.635625 52.953125 146.073125 62.796875H157.46375C157.791875 58.625 161.635625 55.625 167.40125 55.625C173.073125 55.625 176.448125 58.625 176.448125 62.84375V63.21875C176.448125 66.59375 173.3075 66.734375 164.12 67.765625C153.90125 68.84375 144.666875 71.609375 144.666875 82.859375C144.666875 92.75 151.9325 97.71875 161.77625 97.71875ZM164.6825 88.953125C159.52625 88.953125 156.198125 86.65625 156.198125 82.765625C156.198125 78.265625 160.510625 76.4375 165.573125 75.6875C170.448125 74.9375 175.041875 74.1875 176.495 73.25V78.59375C176.495 84.359375 172.416875 88.953125 164.6825 88.953125Z"/><path class="lettre" style="--i:2" fill-rule="evenodd" d="M222.45875 97.90625C235.39625 97.90625 243.880625 87.546875 243.880625 72.125C243.880625 56.890625 235.255625 46.4375 222.505625 46.4375C216.08375 46.4375 210.83375 49.015625 207.64625 54.453125H207.5525V27.078125H195.74V96.921875H207.365V89.375H207.45875C210.5525 95.09375 215.99 97.90625 222.45875 97.90625ZM219.693125 88.015625C211.95875 88.015625 206.89625 81.78125 206.89625 72.125C206.89625 62.515625 211.95875 56.234375 219.693125 56.234375C227.005625 56.234375 231.9275 61.90625 231.9275 72.125C231.9275 82.390625 227.005625 88.015625 219.693125 88.015625Z"/><path class="lettre" style="--i:3" fill-rule="evenodd" d="M261.01625 27.078125H249.20374999999999V96.921875H261.01625Z"/><path class="lettre" style="--i:4" fill-rule="evenodd" d="M269.526875 116.515625H277.26125C284.433125 116.515625 289.308125 112.8125 292.26125 105.078125L314.38625 47.421875H302.01125L292.964375 73.203125C291.69875 76.859375 290.526875 80.515625 289.401875 84.171875C288.276875 80.515625 287.058125 76.859375 285.839375 73.203125L276.745625 47.421875H264.23L283.308125 96.640625L281.48 101.421875C280.07375 105.3125 278.57375 106.90625 275.38625 106.90625H269.526875Z"/></g></g></svg></a>
+    <a class="btn btn-contour btn-s" href="mailto:bonjour@lably.fr" data-ouvrir-chat>Une question&nbsp;?</a>
+  </div>
+</header>
+
+
+<!-- Page d'arrivée après le paiement Stripe (lien de paiement → « Rediriger vers votre site »).
+     Adresse : brief.html?offre=Solo|Gamme|Signature&session={CHECKOUT_SESSION_ID}
+     Le formulaire est hébergé chez Tally ; offre et session sont transmis en champs cachés pour relier le brief au paiement. -->
+<main class="brief">
+  <div class="wrap">
+    <p class="brief-paye" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.7 2.7 5.7-5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paiement reçu, merci&nbsp;!</p>
+    <h1><span class="ligne">Votre packaging</span> <span class="accent">commence ici.</span></h1>
+    <p class="chapo">Ce brief nous donne tout ce qu'il faut pour dessiner votre packaging. Comptez 15&nbsp;minutes. Votre premier concept arrive sous 48&nbsp;heures ouvrées après son envoi.</p>
+
+    <ul class="brief-prepa" aria-label="À avoir sous la main">
+      <li><strong>Vos textes</strong>Nom du produit, ingrédients, mentions obligatoires.</li>
+      <li><strong>Votre logo</strong>Si vous en avez un. Sinon, on compose le nom de votre marque.</li>
+      <li><strong>Votre contenant</strong>Le gabarit de votre fabricant, ou l'un de nos contenants standards.</li>
+    </ul>
+
+    <div class="brief-formulaire">
+      <iframe data-tally-src="" loading="eager" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" title="Formulaire de brief Lably"></iframe>
+      <p class="brief-secours">Le formulaire ne s'affiche pas&nbsp;? <a href="mailto:bonjour@lably.fr?subject=Mon%20brief">Ouvrez-le dans un nouvel onglet</a> ou écrivez-nous à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-bas" style="padding-top: 0">
+      <span>© 2026 Lably. Tous droits réservés.</span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité &amp; cookies</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+/* Formulaire de brief (Tally). FORMULAIRE = identifiant du formulaire (tally.so/r/XXXXXX). */
+(function () {
+  var FORMULAIRE = "RWP6yJ";
+  var p = new URLSearchParams(location.search);
+  var cadre = document.querySelector(".brief-formulaire iframe");
+  var secours = document.querySelector(".brief-secours a");
+
+  // Arrivée depuis Stripe : on confirme le paiement
+  if (/^cs_/.test(p.get("session") || "")) document.querySelector(".brief-paye").hidden = false;
+
+  if (!FORMULAIRE) { cadre.hidden = true; return; }
+
+  // Champs cachés transmis à Tally
+  var champs = new URLSearchParams();
+  ["offre", "session"].forEach(function (k) { if (p.get(k)) champs.set(k, p.get(k)); });
+  var q = champs.toString();
+  cadre.dataset.tallySrc = "https://tally.so/embed/" + FORMULAIRE +
+    "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" + (q ? "&" + q : "");
+  secours.href = "https://tally.so/r/" + FORMULAIRE + (q ? "?" + q : "");
+  secours.target = "_blank";
+  secours.rel = "noopener";
+
+  // Script officiel de Tally (hauteur automatique) ; s'il ne charge pas, l'iframe s'affiche quand même
+  var afficher = function () {
+    if (typeof Tally !== "undefined") Tally.loadEmbeds();
+    else cadre.src = cadre.dataset.tallySrc;
+  };
+  var s = document.createElement("script");
+  s.src = "https://tally.so/widgets/embed.js";
+  s.onload = afficher;
+  s.onerror = afficher;
+  document.body.appendChild(s);
+})();
+</script>
+<script src="assets/js/site.js?v=202612011500"></script>
+</body>
+</html>

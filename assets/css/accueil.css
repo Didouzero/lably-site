@@ -310,6 +310,31 @@
 .offre .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .offre .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .btn-signature .fleche { background: rgba(27,22,16,.12); }
+/* Options juste au-dessus du bouton : boîtes assorties (Solo, Gamme), produits en plus (Signature).
+   Le compteur change le lien Stripe du bouton et affiche le total (benefices.js). */
+.offre-ajout { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 9px 9px 9px 16px; border-radius: 14px; background: rgba(255,255,255,.65); box-shadow: inset 0 0 0 1px var(--pierre-2); transition: box-shadow .2s ease, background-color .2s ease; }
+.offre-ajout.actif { background: var(--blanc); box-shadow: inset 0 0 0 1.5px var(--encre); }
+.ajout-texte { display: flex; flex-direction: column; gap: 1px; margin: 0; line-height: 1.3; }
+.ajout-nom { font-size: 14.5px; font-weight: 600; color: var(--encre); }
+.ajout-prix { font-size: 13px; color: var(--gris); }
+.ajout-compteur { flex: none; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--blanc); box-shadow: inset 0 0 0 1px var(--pierre-2); }
+.ajout-compteur button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--encre); color: var(--fond); font-family: inherit; font-size: 19px; font-weight: 500; line-height: 1; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+.ajout-compteur button:active { transform: scale(.92); }
+.ajout-compteur button:disabled { background: var(--pierre); color: var(--gris-clair); cursor: default; transform: none; }
+.ajout-compteur output { min-width: 24px; text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre); }
+.offre-vedette .offre-ajout.actif { box-shadow: inset 0 0 0 1.5px var(--corail-bouton); }
+.offre-vedette .ajout-compteur button:not(:disabled) { background: var(--corail-bouton); color: #fff; }
+.offre-signature .offre-ajout { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.offre-signature .offre-ajout.actif { background: rgba(231,204,150,.08); box-shadow: inset 0 0 0 1.5px #E7CC96; }
+.offre-signature .ajout-nom { color: #fff; }
+.offre-signature .ajout-prix { color: #A9A49C; }
+.offre-signature .ajout-compteur { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.offre-signature .ajout-compteur output { color: #fff; }
+.offre-signature .ajout-compteur button:not(:disabled) { background: var(--or); background-size: 200% 100%; color: #1B1610; }
+.offre-signature .ajout-compteur button:disabled { background: rgba(255,255,255,.08); color: rgba(255,255,255,.3); }
+/* Gamme avec 3 boîtes : Signature revient moins cher, on le dit */
+.ajout-conseil { margin: -4px 0 12px; padding: 0 4px; font-size: 13px; line-height: 1.45; color: var(--corail-fonce); text-wrap: balance; }
+.ajout-conseil a { color: inherit; font-weight: 600; }
 /* Sous le bouton de Signature : la rareté */
 .offre-places { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--fond); }
 .offre-places span { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); box-shadow: 0 0 0 3px rgba(226,83,58,.25); animation: pulse-places 2s ease-in-out infinite; }
@@ -329,9 +354,6 @@
 .offre-liste li.non::before { opacity: .35; }
 .offre-vedette .offre-liste { border-top-color: rgba(226,83,58,.18); }
 .offre-vedette .offre-liste li:not(.non)::before { background: var(--corail); }
-/* Option payante en note de bas de carte */
-.offre-option { margin: auto 0 0; padding-top: 22px; font-size: 13px; line-height: 1.5; color: var(--gris); }
-.offre-option strong { color: var(--encre-2); font-weight: 600; }
 /* Signature sur fond noir */
 .offre-signature .offre-liste { border-top-color: rgba(255,255,255,.1); }
 .offre-signature .liste-titre { color: #B9A27A; }

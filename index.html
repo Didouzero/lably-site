@@ -29,7 +29,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612011300">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611292000">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611292100">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611302330">
   <script type="importmap">
     { "imports": {
@@ -431,8 +431,15 @@
         <p class="pour">Vous avez un produit à lancer ou à refaire.</p>
         <div class="prix"><strong>490</strong><span>€</span></div>
         <p class="economie">Paiement unique, sans abonnement</p>
-        <!-- TODO : remplacer #liste-attente par les liens de paiement Stripe -->
-        <a class="btn btn-encre" href="#liste-attente" data-offre="Solo">Choisir Solo <span class="fleche" aria-hidden="true">→</span></a>
+        <div class="offre-ajout" data-max="1">
+          <p class="ajout-texte"><span class="ajout-nom">Boîte assortie</span><span class="ajout-prix">+&nbsp;390&nbsp;€</span></p>
+          <div class="ajout-compteur" role="group" aria-label="Boîte assortie">
+            <button type="button" class="ajout-moins" aria-label="Retirer la boîte" disabled>−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" class="ajout-plus" aria-label="Ajouter une boîte">+</button>
+          </div>
+        </div>
+        <a class="btn btn-encre" href="#liste-attente" data-offre="Solo"><span class="btn-texte">Choisir Solo</span> <span class="fleche" aria-hidden="true">→</span></a>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -448,7 +455,6 @@
             <li class="non"><span>Discussion prioritaire avec <span class="insecable">Camille<span class="sr"> (non inclus)</span>&nbsp;<span class="aide" tabindex="0" aria-label="Discussion prioritaire avec Camille : vos messages passent en priorité, directement auprès de notre directrice artistique, tout au long de votre projet.">?<span class="bulle-aide" aria-hidden="true">Vos messages passent en priorité, directement auprès de Camille, notre directrice artistique, tout au long de votre projet.</span></span></span></span></li>
           </ul>
         </div>
-        <p class="offre-option"><strong>Option boîte assortie</strong>&nbsp;: 390&nbsp;€ par boîte, à ajouter à votre commande.</p>
       </article>
 
       <article class="offre offre-vedette revele" id="offre-gamme" data-delai="1">
@@ -457,7 +463,16 @@
         <p class="pour">Vous avez 3&nbsp;produits, ou 1&nbsp;produit en 3&nbsp;tailles.</p>
         <div class="prix"><strong>1&nbsp;290</strong><span>€</span></div>
         <p class="economie"><span class="eco-pastille">180&nbsp;€ d'économie</span> revient à 430&nbsp;€ le&nbsp;produit</p>
-        <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme">Choisir Gamme <span class="fleche" aria-hidden="true">→</span></a>
+        <div class="offre-ajout" data-max="3">
+          <p class="ajout-texte"><span class="ajout-nom">Boîtes assorties</span><span class="ajout-prix">+&nbsp;390&nbsp;€ l'une</span></p>
+          <div class="ajout-compteur" role="group" aria-label="Nombre de boîtes assorties">
+            <button type="button" class="ajout-moins" aria-label="Retirer une boîte" disabled>−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" class="ajout-plus" aria-label="Ajouter une boîte">+</button>
+          </div>
+        </div>
+        <p class="ajout-conseil" hidden>Avec 3&nbsp;boîtes, <a href="#offre-signature">Signature</a> revient moins cher (2&nbsp;390&nbsp;€) et ajoute 4&nbsp;photos d'ambiance.</p>
+        <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme"><span class="btn-texte">Choisir Gamme</span> <span class="fleche" aria-hidden="true">→</span></a>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -473,7 +488,6 @@
             <li class="non"><span>Discussion prioritaire avec <span class="insecable">Camille<span class="sr"> (non inclus)</span>&nbsp;<span class="aide" tabindex="0" aria-label="Discussion prioritaire avec Camille : vos messages passent en priorité, directement auprès de notre directrice artistique, tout au long de votre projet.">?<span class="bulle-aide" aria-hidden="true">Vos messages passent en priorité, directement auprès de Camille, notre directrice artistique, tout au long de votre projet.</span></span></span></span></li>
           </ul>
         </div>
-        <p class="offre-option"><strong>Option boîte assortie</strong>&nbsp;: 390&nbsp;€ par boîte, à ajouter à votre commande.</p>
       </article>
 
       <article class="offre offre-signature revele" id="offre-signature" data-delai="2">
@@ -481,7 +495,15 @@
         <p class="pour">Vous voulez une gamme prête pour la boutique et les pubs.</p>
         <div class="prix"><strong>2&nbsp;390</strong><span>€</span></div>
         <p class="economie"><span class="eco-pastille">70&nbsp;€ d'économie</span> sur Gamme +&nbsp;3&nbsp;boîtes</p>
-        <a class="btn btn-signature" href="#liste-attente" data-offre="Signature">Choisir Signature <span class="fleche" aria-hidden="true">→</span></a>
+        <div class="offre-ajout" data-max="3">
+          <p class="ajout-texte"><span class="ajout-nom">Produits en plus</span><span class="ajout-prix">+&nbsp;590&nbsp;€ l'un, avec&nbsp;sa&nbsp;boîte</span></p>
+          <div class="ajout-compteur" role="group" aria-label="Nombre de produits en plus">
+            <button type="button" class="ajout-moins" aria-label="Retirer un produit" disabled>−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" class="ajout-plus" aria-label="Ajouter un produit">+</button>
+          </div>
+        </div>
+        <a class="btn btn-signature" href="#liste-attente" data-offre="Signature"><span class="btn-texte">Choisir Signature</span> <span class="fleche" aria-hidden="true">→</span></a>
         <p class="offre-places"><span aria-hidden="true"></span>Seulement 8 places par mois</p>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
@@ -909,7 +931,7 @@
 
 <script src="assets/js/site.js?v=202612011500"></script>
 <script src="assets/js/precision.js?v=202611302130"></script>
-<script src="assets/js/benefices.js?v=202612011600"></script>
+<script src="assets/js/benefices.js?v=202611292100"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>
 </body>
 </html>

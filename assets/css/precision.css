@@ -10,6 +10,12 @@
   height: calc(100vh - var(--entete)); height: calc(100svh - var(--entete));
   display: flex; align-items: center; overflow: hidden;
 }
+/* Après l'animation : retour aux offres pour le visiteur convaincu */
+.precision-cta { display: flex; justify-content: center; padding: 8px var(--gouttiere) 72px; }
+.precision-cta .btn { padding: 8px 8px 8px 24px; gap: 14px; }
+.precision-cta .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
+.precision-cta .btn:hover .fleche { transform: translateY(-3px); }
+@media (max-width: 560px) { .precision-cta { padding-bottom: 48px; } .precision-cta .btn { width: 100%; max-width: 420px; } }
 .precision-grille { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 64px; align-items: center; }
 
 /* ---------- Texte et étapes ---------- */

@@ -278,7 +278,7 @@
 .btn-signature:hover { background-position: 100% 0; }
 
 .offre h3 { font-size: 24px; }
-.offre .pour { font-size: 15px; line-height: 1.55; color: var(--gris); margin: 6px 0 20px; min-height: 3.1em; }
+.offre .pour { font-size: 15px; line-height: 1.55; color: var(--gris); margin: 6px 0 20px; min-height: 3.1em; max-width: 30ch; text-wrap: balance; } /* 2 lignes équilibrées dans les 3 cartes */
 .prix { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .prix strong { font-size: 52px; font-weight: 600; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; line-height: 1; }
 .prix span { font-size: 20px; font-weight: 600; }

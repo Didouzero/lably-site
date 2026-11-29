@@ -1,3 +1,27 @@
+/* Mobile : bandes de cartes qui défilent au doigt (bénéfices, contenants).
+   Un point par carte sous la bande ; le point actif suit le défilement. */
+function lablyPoints(bande, points) {
+  if (!bande || !points) return;
+  const cartes = [...bande.children];
+  if (points.children.length !== cartes.length) points.innerHTML = cartes.map(() => "<span></span>").join("");
+  const pas = (cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 0) || 1;
+  const defile = bande.scrollWidth > bande.clientWidth + 4;
+  const fin = defile && bande.scrollLeft + bande.clientWidth >= bande.scrollWidth - 4;
+  const i = !defile ? 0 : fin ? cartes.length - 1 : Math.round(bande.scrollLeft / pas);
+  [...points.children].forEach((p, k) => p.classList.toggle("actif", k === i));
+}
+
+/* Bénéfices sur mobile : les tuiles défilent au doigt, avec leurs points. */
+(() => {
+  const bande = document.querySelector(".bento");
+  const points = document.querySelector(".bento-points");
+  if (!bande || !points) return;
+  const maj = () => lablyPoints(bande, points);
+  bande.addEventListener("scroll", maj, { passive: true });
+  window.addEventListener("resize", maj, { passive: true });
+  maj();
+})();
+
 /* Section « Ce que vous y gagnez », tuile 02 :
    l'étiquette « à peu près » d'une image générée devient un plan exact, cotes au millimètre. */
 (() => {
@@ -89,17 +113,9 @@
 
   // Mobile : points de pagination sous l'étagère visible (une carte = un point)
   const points = bloc.querySelector(".etagere-points");
-  const majPoints = () => {
-    const etagere = etageres.find((x) => !x.hidden);
-    if (!points || !etagere) return;
-    const cartes = [...etagere.querySelectorAll(".contenant")];
-    if (points.children.length !== cartes.length) points.innerHTML = cartes.map(() => "<span></span>").join("");
-    const pas = cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 1;
-    const fin = etagere.scrollLeft + etagere.clientWidth >= etagere.scrollWidth - 4;
-    const i = fin ? cartes.length - 1 : Math.round(etagere.scrollLeft / pas);
-    [...points.children].forEach((p, k) => p.classList.toggle("actif", k === i));
-  };
+  const majPoints = () => lablyPoints(etageres.find((x) => !x.hidden), points);
   etageres.forEach((x) => x.addEventListener("scroll", majPoints, { passive: true }));
+  window.addEventListener("resize", majPoints, { passive: true });
   majPoints();
 
   new IntersectionObserver(([e], obs) => {
@@ -152,6 +168,30 @@
       if (ouvrir) items.forEach((x) => { if (x !== d && x.open && !x.classList.contains("ferme")) animer(x, false); });
       animer(d, ouvrir);
     });
+  });
+})();
+
+/* FAQ : les premières questions (6) sont visibles ; « Voir les … autres questions » affiche la suite d'un clic.
+   Le masquage est fait ici : sans JavaScript, toutes les questions restent affichées et le bouton reste caché. */
+(() => {
+  const bouton = document.querySelector(".faq-toutes");
+  if (!bouton) return;
+  const suite = [...document.querySelectorAll(".faq details")].slice(+bouton.dataset.visibles || 6);
+  if (!suite.length) return;
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  suite.forEach((d) => (d.hidden = true));
+  bouton.firstChild.textContent = `Voir les ${suite.length} autres questions `;
+  bouton.hidden = false;
+  bouton.addEventListener("click", () => {
+    suite.forEach((d) => (d.hidden = false));
+    // Le bouton disparaît : le focus passe à la première question affichée (clavier, lecteur d'écran)
+    suite[0].querySelector("summary").focus({ preventScroll: true });
+    bouton.remove();
+    if (calme) return;
+    suite.forEach((d, i) => d.animate(
+      { opacity: [0, 1], transform: ["translateY(12px)", "none"] },
+      { duration: 480, delay: i * 45, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
+    ));
   });
 })();
 

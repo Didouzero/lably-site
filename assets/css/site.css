@@ -208,6 +208,9 @@ section { position: relative; }
   .pied-haut { grid-template-columns: 1fr 1fr; }
   .pied-haut > div:first-child { grid-column: 1 / -1; }
 }
+/* Sous 1300 px, le texte de droite de la dernière ligne arrive sous la bulle de chat (58 px, à 22 px du bord) :
+   on garde de la place en bas pour qu'elle ne cache rien quand on arrive en fin de page. */
+@media (max-width: 1300px) { .pied { padding-bottom: 100px; } }
 @media (max-width: 560px) {
   :root { --gouttiere: 16px; --entete: 64px; }
   body { font-size: 16px; }
@@ -218,7 +221,7 @@ section { position: relative; }
   .entete-actions .btn-s .fleche { width: 24px; height: 24px; }
   .carte { padding: 24px; }
   /* Pied de page : Offres et Le studio côte à côte */
-  .pied { padding-top: 56px; }
+  .pied { padding-top: 56px; padding-bottom: 88px; } /* bulle de chat : 52 px à 16 px du bord */
   .pied-haut { grid-template-columns: 1fr 1fr; gap: 36px 20px; padding-bottom: 40px; }
   .pied-haut > div:last-child { grid-column: 1 / -1; }
 }
@@ -260,15 +263,17 @@ section { position: relative; }
   60% { transform: rotate(2.5deg); } 80% { transform: rotate(-1deg); } 100% { transform: rotate(0); }
 }
 
-/* Bulle de chat provisoire (remplacée par le widget Brevo Conversations quand il sera branché) */
+/* Bulle de chat provisoire (remplacée par le widget Brevo Conversations quand il sera branché).
+   Encre avec icône corail : discrète, elle laisse le corail aux boutons d'achat (« Commencer » est déjà fixe en haut).
+   Le liseré clair la détache des sections foncées (bénéfices, appel final, pied de page). */
 .chat-bulle {
   position: fixed; right: 22px; bottom: 22px; z-index: 60;
   display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
-  background: var(--corail); color: #fff; text-decoration: none;
-  box-shadow: 0 14px 30px -10px rgba(226,83,58,.75), 0 4px 10px -4px rgba(17,17,17,.25);
+  background: var(--encre); color: var(--corail); text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgba(246,245,242,.16), 0 14px 30px -12px rgba(17,17,17,.55), 0 4px 10px -4px rgba(17,17,17,.25);
   transition: transform .2s ease, background .2s ease;
 }
-.chat-bulle:hover { transform: scale(1.06); background: var(--corail-fonce); }
-.chat-bulle:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+.chat-bulle:hover { transform: scale(1.06); background: #262624; }
+.chat-bulle:focus-visible { outline: 2px solid var(--corail); outline-offset: 3px; }
 @media (max-width: 560px) { .chat-bulle { right: 16px; bottom: 16px; width: 52px; height: 52px; } }
 

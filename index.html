@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lably — Studio de design d'étiquettes et de packaging</title>
-  <meta name="description" content="Lably dessine les étiquettes et le packaging des marques qui se lancent ou se renouvellent : compléments alimentaires, cosmétiques, café, thé, épicerie fine. Prix fixes dès 490 €, premiers rendus sous 48 heures ouvrées, fichiers prêts pour l'imprimeur.">
+  <meta name="description" content="Lably dessine les étiquettes et le packaging des marques qui se lancent ou se renouvellent : compléments alimentaires, cosmétiques, café, thé, épicerie fine. Prix fixes dès 490 €, premier concept sous 48 heures ouvrées, fichiers prêts pour l'imprimeur.">
   <meta name="theme-color" content="#F6F5F2">
   <link rel="canonical" href="https://lably.fr/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lably.fr/">
   <meta property="og:title" content="Lably — Le packaging qui fait vendre votre produit.">
-  <meta property="og:description" content="Étiquettes et packaging prêts pour l'imprimeur. Premiers rendus sous 48 heures ouvrées. Dès 490 €.">
+  <meta property="og:description" content="Étiquettes et packaging prêts pour l'imprimeur. Premier concept sous 48 heures ouvrées. Dès 490 €.">
   <meta property="og:image" content="https://lably.fr/brand/lably-profil-1080px.png">
 
   <link rel="icon" type="image/svg+xml" href="brand/lably-icone.svg">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202611301200">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611301900">
+  <link rel="stylesheet" href="assets/css/site.css?v=202611302000">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302000">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
@@ -57,7 +57,7 @@
   <div class="wrap hero-grille">
     <div class="hero-texte">
       <h1>Le packaging <span class="ligne">qui fait vendre</span> <span class="accent">votre produit<span class="point-final">.</span></span></h1>
-      <p class="chapo">Lancement ou refonte&nbsp;: nos graphistes dessinent vos étiquettes et vos boîtes. Premiers rendus sous 48&nbsp;heures ouvrées, dès&nbsp;490&nbsp;€.</p>
+      <p class="chapo">Lancement ou refonte&nbsp;: nos graphistes dessinent vos étiquettes et vos boîtes. <span class="promesse">Premier&nbsp;concept sous 48&nbsp;heures&nbsp;ouvrées, dès&nbsp;490&nbsp;€.</span></p>
       <div class="hero-actions">
         <a class="btn btn-achat" href="#offres">Voir les offres et prix <span class="fleche" aria-hidden="true">→</span></a>
         <a class="btn btn-contour" href="#realisations">Voir nos réalisations</a>
@@ -111,7 +111,7 @@
         <img src="assets/img/benefices/silea.webp" width="900" height="1350" alt="Étuis et flacon du sérum Siléa" loading="lazy">
         <div class="tuile-texte">
           <span class="tuile-n">01</span>
-          <h3>Avoir l'air d'une grande marque. Dès votre prochain lot.</h3>
+          <h3><span class="ligne">Avoir l'air d'une grande marque.</span> <span class="ligne">Dès votre prochain lot.</span></h3>
           <p>On fait confiance à ce qui a l'air sérieux. Avant même d'avoir essayé.</p>
         </div>
       </article>
@@ -135,7 +135,7 @@
         </div>
         <div class="tuile-texte">
           <span class="tuile-n">02</span>
-          <h3>Un graphiste au millimètre. Pas une IA à peu près.</h3>
+          <h3><span class="ligne">Un graphiste au millimètre.</span> <span class="ligne">Pas une IA à peu près.</span></h3>
           <p>Une IA livre une jolie image. Nos graphistes, un fichier exact, aux dimensions de votre contenant.</p>
         </div>
       </article>
@@ -151,7 +151,7 @@
         </div>
         <div class="tuile-texte">
           <span class="tuile-n">03</span>
-          <h3>Fidèle à votre marque. Sur toute la gamme.</h3>
+          <h3><span class="ligne">Fidèle à votre marque.</span> <span class="ligne">Sur toute la gamme.</span></h3>
           <p>Vos couleurs, vos typographies, vos codes&nbsp;: chaque produit respecte votre univers, et toute la gamme se reconnaît d'un coup d'œil.</p>
         </div>
       </article>
@@ -169,7 +169,7 @@
         </div>
         <div class="tuile-texte">
           <span class="tuile-n">04</span>
-          <h3>Accepté par l'imprimeur. Du premier coup.</h3>
+          <h3><span class="ligne">Accepté par l'imprimeur.</span> <span class="ligne">Du premier coup.</span></h3>
           <p>Fonds perdus, couleurs, gabarit&nbsp;: tout est vérifié avant de partir.</p>
         </div>
       </article>
@@ -196,6 +196,8 @@
       </article>
 
     </div>
+    <!-- Mobile : les tuiles défilent au doigt ; points de pagination dessous (remplis par benefices.js) -->
+    <div class="bento-points" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -287,7 +289,7 @@
       </li>
       <li class="coupon">
         <span class="coupon-n">03</span>
-        <h3>Vous recevez votre concept</h3>
+        <h3>Vous recevez votre premier concept</h3>
         <p>Votre étiquette sur votre contenant, nos choix expliqués.</p>
         <span class="duree">48 h ouvrées</span>
       </li>
@@ -416,7 +418,6 @@
         <p class="economie">Paiement unique, sans abonnement</p>
         <!-- TODO : remplacer #liste-attente par les liens de paiement Stripe -->
         <a class="btn btn-encre" href="#liste-attente" data-offre="Solo">Choisir Solo <span class="fleche" aria-hidden="true">→</span></a>
-        <p class="offre-garantie"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 2.5 3.5v4c0 3.3 2.3 5.9 5.5 7 3.2-1.1 5.5-3.7 5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Satisfait ou remboursé</p>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -424,7 +425,7 @@
             <li><span><strong>3</strong> photos produit <span class="aide" tabindex="0" aria-label="Photos produit : votre produit seul, sur fond blanc, pour votre boutique en ligne et vos fiches produit.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/aide-photo-produit.webp?v=1" width="96" height="96" alt="" loading="lazy"><span>Votre produit seul, sur fond blanc. Pour votre boutique en ligne et vos fiches produit.</span></span></span></span></li>
             <li><span>Rendu 3D <span class="aide" tabindex="0" aria-label="Rendu 3D : une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.">?<span class="bulle-aide" aria-hidden="true">Une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.</span></span></span></li>
             <li><span>Fichiers pour l'imprimeur</span></li>
-            <li><span>Premiers rendus sous 48&nbsp;h ouvrées</span></li>
+            <li><span>Premier concept sous 48&nbsp;h ouvrées</span></li>
             <li><span>2 séries de corrections</span></li>
             <li><span>Guide d'impression <span class="aide" tabindex="0" aria-label="Le guide d'impression : choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter, avec notre carnet d'adresses.">?<span class="bulle-aide" aria-hidden="true">Choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter. Avec notre carnet d'adresses.</span></span></span></li>
             <li class="non"><span>Boîtes assorties<span class="sr"> (non inclus)</span> <span class="aide" tabindex="0" aria-label="Boîte assortie : un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/boite-assortie.webp?v=202611282200" width="96" height="96" alt="" loading="lazy"><span>Un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.</span></span></span></span></li>
@@ -442,7 +443,6 @@
         <div class="prix"><strong>1&nbsp;290</strong><span>€</span></div>
         <p class="economie"><span class="eco-pastille">180&nbsp;€ d'économie</span> revient à 430&nbsp;€ le&nbsp;produit</p>
         <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme">Choisir Gamme <span class="fleche" aria-hidden="true">→</span></a>
-        <p class="offre-garantie"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 2.5 3.5v4c0 3.3 2.3 5.9 5.5 7 3.2-1.1 5.5-3.7 5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Satisfait ou remboursé</p>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -450,7 +450,7 @@
             <li class="diff"><span><strong>6</strong> photos produit <span class="aide" tabindex="0" aria-label="Photos produit : votre produit seul, sur fond blanc, pour votre boutique en ligne et vos fiches produit.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/aide-photo-produit.webp?v=1" width="96" height="96" alt="" loading="lazy"><span>Votre produit seul, sur fond blanc. Pour votre boutique en ligne et vos fiches produit.</span></span></span></span></li>
             <li><span>Rendu 3D <span class="aide" tabindex="0" aria-label="Rendu 3D : une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.">?<span class="bulle-aide" aria-hidden="true">Une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.</span></span></span></li>
             <li><span>Fichiers pour l'imprimeur</span></li>
-            <li><span>Premiers rendus sous 48&nbsp;h ouvrées</span></li>
+            <li><span>Premier concept sous 48&nbsp;h ouvrées</span></li>
             <li><span>2 séries de corrections</span></li>
             <li><span>Guide d'impression <span class="aide" tabindex="0" aria-label="Le guide d'impression : choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter, avec notre carnet d'adresses.">?<span class="bulle-aide" aria-hidden="true">Choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter. Avec notre carnet d'adresses.</span></span></span></li>
             <li class="non"><span>Boîtes assorties<span class="sr"> (non inclus)</span> <span class="aide" tabindex="0" aria-label="Boîte assortie : un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/boite-assortie.webp?v=202611282200" width="96" height="96" alt="" loading="lazy"><span>Un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.</span></span></span></span></li>
@@ -468,7 +468,6 @@
         <p class="economie"><span class="eco-pastille">70&nbsp;€ d'économie</span> sur Gamme +&nbsp;3&nbsp;boîtes</p>
         <a class="btn btn-signature" href="#liste-attente" data-offre="Signature">Choisir Signature <span class="fleche" aria-hidden="true">→</span></a>
         <p class="offre-places"><span aria-hidden="true"></span>Seulement 8 places par mois</p>
-        <p class="offre-garantie"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 2.5 3.5v4c0 3.3 2.3 5.9 5.5 7 3.2-1.1 5.5-3.7 5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Satisfait ou remboursé</p>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -476,7 +475,7 @@
             <li><span><strong>6</strong> photos produit <span class="aide" tabindex="0" aria-label="Photos produit : votre produit seul, sur fond blanc, pour votre boutique en ligne et vos fiches produit.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/aide-photo-produit.webp?v=1" width="96" height="96" alt="" loading="lazy"><span>Votre produit seul, sur fond blanc. Pour votre boutique en ligne et vos fiches produit.</span></span></span></span></li>
             <li><span>Rendu 3D <span class="aide" tabindex="0" aria-label="Rendu 3D : une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.">?<span class="bulle-aide" aria-hidden="true">Une vue 3D de votre packaging, à faire tourner dans tous les sens, comme celle de Tamaro plus bas.</span></span></span></li>
             <li><span>Fichiers pour l'imprimeur</span></li>
-            <li><span>Premiers rendus sous 48&nbsp;h ouvrées</span></li>
+            <li><span>Premier concept sous 48&nbsp;h ouvrées</span></li>
             <li><span>2 séries de corrections</span></li>
             <li><span>Guide d'impression <span class="aide" tabindex="0" aria-label="Le guide d'impression : choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter, avec notre carnet d'adresses.">?<span class="bulle-aide" aria-hidden="true">Choisir son imprimeur, les quantités à commander, les questions à poser, les erreurs à éviter. Avec notre carnet d'adresses.</span></span></span></li>
             <li class="diff"><span><strong>3</strong> boîtes assorties <span class="aide" tabindex="0" aria-label="Boîte assortie : un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.">?<span class="bulle-aide avec-image" aria-hidden="true"><img src="assets/img/boite-assortie.webp?v=202611282200" width="96" height="96" alt="" loading="lazy"><span>Un étui carton standard, au design assorti à l'étiquette, avec ses fichiers pour l'imprimeur.</span></span></span></span></li>
@@ -798,12 +797,14 @@
         <summary>Je peux vous parler avant de commander&nbsp;?</summary>
         <div class="reponse"><p>Bien sûr. Écrivez-nous <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite de la page, ou à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>&nbsp;: Dimitri ou Camille vous répond par écrit sous 10&nbsp;heures ouvrées, avec nos conseils. Pas d'appel commercial, promis.</p></div>
       </details>
+      <!-- Les 6 premières questions sont visibles, les autres s'affichent d'un clic (benefices.js). Sans JavaScript, tout reste affiché. -->
+      <button type="button" class="btn btn-contour faq-toutes" data-visibles="6" hidden>Voir toutes les questions <span class="fleche" aria-hidden="true">↓</span></button>
     </div>
   </div>
   <div class="wrap">
     <div class="final-carte final-dans-faq revele">
       <h2>Votre packaging n'attend <span class="accent">plus que votre brief<span class="point-final">.</span></span></h2>
-      <p class="chapo" style="margin-left: auto; margin-right: auto">Premier rendu sous 48&nbsp;h ouvrées. Prix fixe dès&nbsp;490&nbsp;€, remboursé si le premier concept ne vous plaît&nbsp;pas.</p>
+      <p class="chapo" style="margin-left: auto; margin-right: auto">Remplissez votre brief en 15&nbsp;minutes, on s'occupe du reste. <span class="promesse">Remboursé si le premier concept ne vous plaît&nbsp;pas.</span></p>
       <!-- Choix direct de l'offre, sans remonter la page. TODO : mêmes liens de paiement Stripe que les cartes d'offres -->
       <div class="final-actions final-offres">
         <a class="btn btn-clair" href="#liste-attente" data-offre="Solo">Solo · 490&nbsp;€</a>
@@ -878,9 +879,9 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=202611301000"></script>
+<script src="assets/js/site.js?v=202611302000"></script>
 <script src="assets/js/precision.js?v=202611281510"></script>
-<script src="assets/js/benefices.js?v=202611301300"></script>
+<script src="assets/js/benefices.js?v=202611302000"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611281230"></script>
 </body>
 </html>

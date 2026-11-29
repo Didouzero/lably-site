@@ -13,7 +13,9 @@
 }
 .hero-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; }
 .hero h1 { margin-top: 4px; }
-.hero .chapo { max-width: 30em; }
+/* Sous-titre : la promesse (délai et prix) sur sa propre ligne, jamais « dès 490 € » seul en bout de paragraphe */
+.hero .chapo { max-width: 30em; text-wrap: balance; }
+.hero .chapo .promesse { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 /* Boutons du haut de page plus fins (ordi et mobile) : même hauteur que les autres boutons à pastille flèche */
 .hero-actions .btn { padding: 8px 8px 8px 24px; gap: 14px; }
@@ -79,6 +81,7 @@
 .tuile-texte { position: relative; }
 .tuile-n { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--corail); letter-spacing: .08em; }
 .tuile h3 { margin: 8px 0 0; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.15; letter-spacing: -0.03em; color: var(--fond); max-width: 19em; text-wrap: balance; }
+.tuile h3 .ligne { display: block; }
 .tuile p { margin: 8px 0 0; font-size: 15px; color: #A9A49B; max-width: 30em; }
 
 /* 1. Photo pleine tuile */
@@ -86,8 +89,9 @@
 .tuile-photo:hover img { transform: scale(1.04); }
 .tuile-photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, rgba(17,17,17,0), rgba(17,17,17,.88)); }
 .tuile-photo .tuile-texte { z-index: 1; }
-.tuile-photo h3 { font-size: clamp(26px, 2.6vw, 36px); max-width: 13em; }
+.tuile-photo h3 { font-size: clamp(26px, 2.6vw, 36px); max-width: none; }
 .tuile-photo p { color: #D9D4CB; }
+.tuile-photo .tuile-n { display: inline-block; padding: 4px 10px; border-radius: 999px; line-height: 1.4; background: rgba(17,17,17,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 /* 2. Précision : image générée « à peu près » → plan exact au millimètre */
 .precis {
@@ -188,6 +192,7 @@
 .canaux li:nth-child(3), .canaux li:nth-child(3) svg { transition-delay: .3s; }
 .canaux li:nth-child(4), .canaux li:nth-child(4) svg { transition-delay: .45s; }
 .tuile-visuels .tuile-texte { align-self: end; }
+.bento-points { display: none; }
 
 @media (max-width: 960px) {
   .bento { grid-template-columns: 1fr; }
@@ -195,8 +200,19 @@
   .tuile-photo { min-height: 560px; }
 }
 @media (max-width: 560px) {
-  .tuile { padding: 22px; border-radius: var(--rayon); }
+  /* Bénéfices : les 5 tuiles défilent au doigt (comme les contenants), la suivante dépasse, même hauteur pour toutes */
+  .bento { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gouttiere); margin: 0 calc(-1 * var(--gouttiere)); padding: 0 var(--gouttiere); scrollbar-width: none; }
+  .bento::-webkit-scrollbar { display: none; }
+  .bento .tuile { flex: 0 0 86%; scroll-snap-align: start; }
+  .bento .tuile.revele { opacity: 1; transform: none; }
+  .bento-points { display: flex; justify-content: center; gap: 7px; margin-top: 18px; }
+  .bento-points span { width: 7px; height: 7px; border-radius: 999px; background: #3A3936; transition: width .3s ease, background .3s ease; }
+  .bento-points span.actif { width: 22px; background: var(--fond); }
+  .tuile { padding: 22px; border-radius: var(--rayon); gap: 22px; }
+  .tuile h3 { font-size: 20px; }
+  .tuile p { font-size: 14.5px; }
   .tuile-photo { min-height: 440px; }
+  .tuile-photo h3 { font-size: 22px; }
   .epreuve { grid-template-columns: 1fr; gap: 18px; }
   .controles { grid-template-columns: 1fr; }
   /* Tuile 05 : téléphone et canaux côte à côte, le texte en pleine largeur dessous */
@@ -272,7 +288,8 @@
 .offre-signature h3 { background: var(--or); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflet-or 7s ease-in-out infinite; }
 @keyframes reflet-or { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 .offre-signature .pour, .offre-signature .unique { color: #A9A49C; }
-.offre-signature .aide { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); color: #CFCBC4; }
+.offre-signature .aide { background: rgba(255,255,255,.08) padding-box; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); color: #CFCBC4; }
+.offre-signature .aide:focus-visible { box-shadow: inset 0 0 0 2px var(--corail); }
 .offre-signature .bulle-aide { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 .btn-signature { background: var(--or); background-size: 200% 100%; color: #1B1610; box-shadow: 0 12px 28px -14px rgba(198,160,102,.8); transition: background-position .7s ease, transform .2s ease; }
 .btn-signature:hover { background-position: 100% 0; }
@@ -295,15 +312,10 @@
 .offre .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .offre .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .btn-signature .fleche { background: rgba(27,22,16,.12); }
-/* Sous les boutons : garantie (et rareté pour Signature) */
-.offre-garantie, .offre-places { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; font-size: 13px; line-height: 20px; color: var(--gris); }
-.offre-garantie svg { color: #3F8F5A; flex: none; }
-.offre-places { margin-top: 14px; font-weight: 600; color: var(--fond); }
+/* Sous le bouton de Signature : la rareté */
+.offre-places { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--fond); }
 .offre-places span { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); box-shadow: 0 0 0 3px rgba(226,83,58,.25); animation: pulse-places 2s ease-in-out infinite; }
-.offre-places + .offre-garantie { margin-top: 6px; }
 @keyframes pulse-places { 50% { box-shadow: 0 0 0 6px rgba(226,83,58,0); } }
-.offre-signature .offre-garantie { color: #A9A49C; }
-.offre-signature .offre-garantie svg { color: #E7CC96; }
 /* Ce qui est compris : liste à coches ; les éléments non inclus restent visibles, grisés */
 .offre-liste { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--pierre); }
 .liste-titre { margin: 0 0 14px; font: 600 11.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
@@ -335,8 +347,10 @@
 
 
 /* Petites bulles d'aide « ? » */
-.aide { display: inline-grid; place-items: center; flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--fond); box-shadow: inset 0 0 0 1px var(--pierre-2); font-size: 10.5px; font-weight: 700; color: var(--gris); cursor: help; outline: none; }
-.aide:focus-visible { box-shadow: 0 0 0 2px var(--corail); }
+/* Le rond visible fait 17 px ; un bord transparent de 13,5 px porte la zone de toucher à 44 px (taille recommandée pour le doigt),
+   et une marge négative de même taille laisse la mise en page inchangée. Fond et liseré restent dans le rond (padding-box, ombre intérieure). */
+.aide { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -13.5px; border: 13.5px solid transparent; border-radius: 50%; background: var(--fond) padding-box; box-shadow: inset 0 0 0 1px var(--pierre-2); font-size: 10.5px; font-weight: 700; color: var(--gris); cursor: help; outline: none; }
+.aide:focus-visible { box-shadow: inset 0 0 0 2px var(--corail); }
 .bulle-aide {
   position: absolute; left: 0; right: 0; bottom: calc(100% - 4px); z-index: 5;
   padding: 10px 12px; border-radius: 12px; background: var(--encre); color: var(--fond);
@@ -399,15 +413,15 @@
 .ticket.visible .coupon { opacity: 1; }
 .ticket .coupon:nth-child(2) { transition-delay: .2s; } .ticket .coupon:nth-child(3) { transition-delay: .4s; }
 .ticket .coupon:nth-child(4) { transition-delay: .6s; } .ticket .coupon:nth-child(5) { transition-delay: .8s; }
-.coupon-n { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--corail); }
-.coupon h3 { margin: 16px 0 6px; font-size: 18px; line-height: 1.2; letter-spacing: -0.02em; }
-.coupon p { margin: 0 0 18px; font-size: 14.5px; color: var(--gris); }
-.coupon .duree { white-space: nowrap; margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--fond); }
+.coupon-n { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--corail); }
+.coupon h3 { margin: 16px 0 8px; font-size: 19px; line-height: 1.2; letter-spacing: -0.02em; }
+.coupon p { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: var(--gris); }
+.coupon .duree { white-space: nowrap; margin-top: auto; align-self: flex-start; font-size: 13.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--fond); }
 .coupon-fin { align-items: center; justify-content: center; gap: 12px; text-align: center; background: var(--corail); color: #fff; border-radius: 0 var(--rayon) var(--rayon) 0; }
 .coupon-fin.coupon { border-left-color: rgba(255,255,255,.55); }
 .coupon-coche { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--corail); font-size: 18px; font-weight: 700; }
-.coupon-fin strong { font-size: 16px; font-weight: 600; line-height: 1.2; }
-.coupon-fin-plus { margin-top: -6px; font-size: 12.5px; line-height: 1.3; color: rgba(255,255,255,.85); }
+.coupon-fin strong { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.coupon-fin-plus { margin-top: -6px; font-size: 13.5px; line-height: 1.3; color: rgba(255,255,255,.85); }
 .ticket.visible .coupon-fin { animation: detache .9s cubic-bezier(.2,.7,.2,1) 1.4s forwards; }
 @keyframes detache { to { transform: translate(12px, 8px) rotate(4deg); box-shadow: 0 24px 40px -20px rgba(226,83,58,.6); } }
 #process { overflow-x: clip; }
@@ -527,6 +541,7 @@
 .faq-grille .entete-section { position: sticky; top: calc(var(--entete) + 32px); }
 .faq { display: grid; gap: 12px; }
 .faq details { background: var(--blanc); border-radius: var(--rayon-s); box-shadow: var(--ombre-douce); }
+.faq details[hidden] { display: none; }
 .faq summary {
   list-style: none; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -547,6 +562,11 @@
 .faq .reponse { padding: 0 24px 22px; color: var(--encre-2); font-size: 16px; }
 .faq .reponse p { margin: 0 0 10px; }
 .faq .reponse p:last-child { margin: 0; }
+/* 6 questions visibles, les autres d'un clic */
+.faq-toutes { justify-self: center; margin-top: 12px; padding: 8px 8px 8px 24px; gap: 14px; }
+.faq-toutes[hidden] { display: none; }
+.faq-toutes .fleche { width: 32px; height: 32px; margin-right: 0; background: var(--fond); }
+.faq-toutes:hover .fleche { transform: translateY(3px); }
 
 /* ---------- Appel final ---------- */
 .final-dans-faq { margin-top: 64px; }
@@ -563,6 +583,8 @@
 }
 .final-carte > * { position: relative; }
 .final-carte .chapo { color: #CFCBC4; }
+/* La garantie sur sa propre ligne (ordi) ; sur mobile, le paragraphe est équilibré sur 3 lignes */
+.final-carte .chapo .promesse { display: block; }
 .final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 /* Trois offres en choix direct, dans les couleurs de leurs cartes */
 .final-offres { --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%); }
@@ -629,9 +651,9 @@
   .hero-preuves li::before { width: 14px; height: 14px; background-size: 14px; }
   .hero-preuves .long { display: none; }
   .hero-preuves .court { display: inline; }
-  /* Titre des bénéfices : la phrase corail suit la phrase noire (3 lignes au lieu de 4) */
-  .benefices h2 { font-size: min(34px, 8.8vw); }
-  .benefices h2 .accent { display: inline; }
+  /* Titre des bénéfices : 2 lignes, la phrase noire puis la phrase corail. La taille suit la largeur de l'écran
+     pour que la plus longue phrase tienne sur une ligne (elle mesure 14,1 fois la taille de la police). */
+  .benefices h2 { font-size: min(30px, calc((100vw - 2 * var(--gouttiere)) / 14.4)); }
   .studio-engagements, .realisations-grille { grid-template-columns: 1fr; }
   /* Contenants : les 3 cartes défilent au doigt, la suivante dépasse */
   /* La bande qui défile coupait l'ombre des cartes (ligne dure sous les cartes) : ombre plus courte et marge du bas assez grande pour la contenir */
@@ -650,8 +672,12 @@
   .onglets { width: 100%; }
   .coupon { display: grid; grid-template-columns: 26px 1fr; column-gap: 12px; padding: 16px 20px; }
   .coupon-n { grid-row: span 3; padding-top: 3px; }
+  .coupon-n { font-size: 12px; }
   .coupon h3 { margin: 0 0 4px; font-size: 17px; }
-  .coupon p { margin: 0 0 10px; }
+  .coupon p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
+  .coupon .duree { font-size: 12.5px; padding: 5px 10px; }
+  .coupon-fin strong { font-size: 16px; }
+  .coupon-fin-plus { font-size: 12.5px; }
   .coupon .duree { justify-self: start; }
   .coupon-fin.coupon { display: flex; }
   .onglets button { flex: 1; padding: 9px 8px; font-size: 13.5px; }
@@ -684,8 +710,11 @@
   .faq-grille { gap: 0; }
   .faq { gap: 8px; }
   .faq summary { padding: 17px 18px; font-size: 16px; }
+  .faq-toutes { margin-top: 8px; padding: 6px 6px 6px 20px; gap: 12px; font-size: 15px; }
+  .faq-toutes .fleche { width: 32px; height: 32px; }
   .faq .reponse { padding: 0 18px 18px; font-size: 15.5px; }
   .final-carte .chapo { text-wrap: balance; }
+  .final-carte .chapo .promesse { display: inline; }
   .final-carte { padding: 44px 22px; border-radius: var(--rayon); }
   .final-actions .btn { width: 100%; }
   .champ { flex-direction: column; border-radius: 20px; }
@@ -785,9 +814,10 @@
 }
 .insecable { white-space: nowrap; }
 .insecable .bulle-aide { white-space: normal; }
-/* Ordi : les 3 listes commencent à la même hauteur (Signature a la ligne « 8 places » en plus), pour comparer ligne à ligne */
+/* Ordi : les 3 listes commencent à la même hauteur (Signature a la ligne « 8 places » en plus : 14 px de marge + 20 px de ligne),
+   pour comparer ligne à ligne */
 @media (min-width: 1081px) {
-  .offre:not(.offre-signature) .offre-garantie { margin-bottom: 28px; }
+  .offre:not(.offre-signature) .offre-liste { margin-top: calc(24px + 34px); }
 }
 /* Ce qui change par rapport à l'offre précédente saute aux yeux : bande colorée, chiffre en pastille, multiplicateur.
    Marges négatives = même hauteur que les autres lignes (les listes restent alignées d'une carte à l'autre). */

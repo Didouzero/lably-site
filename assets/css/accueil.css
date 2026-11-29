@@ -324,7 +324,8 @@
 .offre-liste li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; background: currentColor; color: var(--encre);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4l3.2 3.1L14 5.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.offre-liste li.non { color: var(--gris-clair); }
+/* Non inclus : gris lisible (4,6:1 sur le papier des cartes, avant 2,95:1), bien plus clair que les lignes incluses (14:1) */
+.offre-liste li.non { color: #736F67; }
 .offre-liste li.non::before { opacity: .35; }
 .offre-vedette .offre-liste { border-top-color: rgba(226,83,58,.18); }
 .offre-vedette .offre-liste li:not(.non)::before { background: var(--corail); }

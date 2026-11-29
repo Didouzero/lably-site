@@ -327,6 +327,10 @@
 .offre-signature .offre-liste li { color: #CFCBC4; }
 .offre-signature .offre-liste li strong { color: #fff; }
 .offre-signature .offre-liste li::before { background: #E7CC96; }
+/* Signature : les exclusivités, marquées d'une étoile dorée et séparées du socle */
+.offre-signature .offre-liste li.exclu { color: #F1E6CF; }
+.offre-signature .offre-liste li.exclu::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2l1.6 5.4L16 9l-5.4 1.6L9 16l-1.6-5.4L2 9l5.4-1.6z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2l1.6 5.4L16 9l-5.4 1.6L9 16l-1.6-5.4L2 9l5.4-1.6z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.offre-signature .offre-liste li:not(.exclu) + li.exclu { margin-top: 6px; padding-top: 16px; border-top: 1px dashed rgba(231,204,150,.25); }
 
 
 
@@ -779,3 +783,5 @@
   .reassurance h3 { font-size: 17px; }
   .reassurance-garantie p { font-size: 13.5px; }
 }
+.insecable { white-space: nowrap; }
+.insecable .bulle-aide { white-space: normal; }

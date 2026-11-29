@@ -789,4 +789,11 @@
 @media (min-width: 1081px) {
   .offre:not(.offre-signature) .offre-garantie { margin-bottom: 28px; }
 }
+/* Ce qui change par rapport à l'offre précédente saute aux yeux : bande colorée, chiffre en pastille, multiplicateur.
+   Marges négatives = même hauteur que les autres lignes (les listes restent alignées d'une carte à l'autre). */
+.offre-liste li.diff { margin: -6px -10px; padding: 6px 10px; border-radius: 10px; background: rgba(226,83,58,.09); }
+.offre-liste li.diff strong { display: inline-block; min-width: 1.5em; padding: 0 5px; margin-right: 2px; border-radius: 6px; text-align: center; background: var(--corail); color: #fff; }
+.offre-liste li .mult { margin-left: auto; padding-left: 8px; font: 700 12.5px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: var(--corail-fonce); }
+.offre-signature .offre-liste li.diff { background: rgba(231,204,150,.12); color: #F4EAD5; }
+.offre-signature .offre-liste li.diff strong { background: #E7CC96; color: #1B1610; }
 

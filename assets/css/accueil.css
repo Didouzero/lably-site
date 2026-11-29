@@ -610,7 +610,10 @@
   .hero-texte { text-align: center; }
   .hero .chapo { margin-left: auto; margin-right: auto; }
   .hero-actions { margin-top: 28px; }
-  .hero-actions .btn { width: 100%; }
+  /* Bouton du haut de page plus fin sur mobile : largeur du texte, pastille flèche comme les autres boutons d'action */
+  .hero-actions { justify-content: center; }
+  .hero-actions .btn { width: auto; padding: 8px 8px 8px 24px; gap: 14px; }
+  .hero-actions .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
   .hero-actions .btn-contour { display: none; }
   .hero-preuves { justify-content: center; gap: 8px 12px; margin-top: 18px; font-size: min(13px, 3.4vw); }
   .hero-preuves li { gap: 5px; white-space: nowrap; }

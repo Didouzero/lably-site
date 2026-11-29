@@ -203,20 +203,8 @@ section { position: relative; }
 /* ---------- Responsive commun ---------- */
 @media (max-width: 960px) {
   .section { padding: 56px 0; }
-  .nav {
-    position: fixed; inset: var(--entete) 0 auto 0;
-    flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--fond); border-bottom: 1px solid var(--pierre);
-    padding: 8px var(--gouttiere) 20px;
-    transform: translateY(-8px); opacity: 0; pointer-events: none;
-    transition: opacity .2s ease, transform .2s ease;
-  }
-  .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--pierre); }
-  .menu-ouvert .nav { transform: none; opacity: 1; pointer-events: auto; }
-  .menu-btn { display: block; }
-  .menu-ouvert .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-ouvert .menu-btn span:nth-child(2) { opacity: 0; }
-  .menu-ouvert .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Mobile et tablette : pas de menu burger, l'en-tête garde le logo et le bouton « Commencer » (décision du 30/11/2026) */
+  .nav { display: none; }
   .pied-haut { grid-template-columns: 1fr 1fr; }
   .pied-haut > div:first-child { grid-column: 1 / -1; }
 }

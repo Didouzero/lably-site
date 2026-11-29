@@ -148,6 +148,10 @@
   const envoyer = form.querySelector('button[type="submit"]');
   document.querySelectorAll("[data-offre]").forEach((b) =>
     b.addEventListener("click", () => {
+      // Le formulaire (caché par défaut) remplace le bloc « Parlons de votre projet » avant que le lien n'y fasse défiler
+      form.hidden = false;
+      const parler = document.querySelector(".final-parler");
+      if (parler) parler.hidden = true;
       intro.innerHTML = `<strong>L'offre ${b.dataset.offre} ouvre très bientôt.</strong> Laissez votre email : vous serez prévenu en premier.`;
       if (!envoyer.disabled) envoyer.textContent = "Me prévenir";
       setTimeout(() => champ.focus({ preventScroll: true }), 700);

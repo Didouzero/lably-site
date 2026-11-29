@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v=202611300700">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300710">
-  <link rel="stylesheet" href="assets/css/precision.css?v=202611300800">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300930">
+  <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -524,6 +524,8 @@
               <div><strong>Le fichier final</strong><p>Couleurs en CMJN, polices vectorisées, contrôle avant envoi&nbsp;: votre imprimeur n'a plus qu'à lancer.</p></div>
             </li>
           </ol>
+          <!-- Le visiteur qui hésitait est convaincu : on le ramène aux offres. Apparaît quand l'étape 04 (fichier final) est atteinte. -->
+          <div class="precision-cta"><a class="btn btn-achat" href="#offres">Choisir mon offre <span class="fleche" aria-hidden="true">↑</span></a></div>
         </div>
 
         <div class="plan" aria-hidden="true">
@@ -674,8 +676,6 @@
       </div>
     </div>
   </div>
-  <!-- Le visiteur qui hésitait est convaincu : on le ramène aux offres, 2 000 px plus haut -->
-  <div class="precision-cta"><a class="btn btn-achat" href="#offres">Choisir mon offre <span class="fleche" aria-hidden="true">↑</span></a></div>
 </section>
 
 <!-- =================== QUI EST DERRIÈRE =================== -->
@@ -768,14 +768,14 @@
       </details>
       <details>
         <summary>Je peux vous parler avant de commander&nbsp;?</summary>
-        <div class="reponse"><p>Bien sûr. Écrivez-nous à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a> avec votre projet, on vous répond par écrit avec nos conseils. Pas d'appel commercial, promis.</p></div>
+        <div class="reponse"><p>Bien sûr. Écrivez-nous à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a> avec votre projet, on vous répond par écrit sous 24&nbsp;h ouvrées, avec nos conseils. Pas d'appel commercial, promis.</p></div>
       </details>
     </div>
   </div>
   <div class="wrap">
     <div class="final-carte final-dans-faq revele">
-      <h2>Brief envoyé lundi. <span class="accent">Packaging découvert mercredi<span class="point-final">.</span></span></h2>
-      <p class="chapo" style="margin-left: auto; margin-right: auto">Prix fixe, dès&nbsp;490&nbsp;€. Remboursé si le premier concept ne vous plaît&nbsp;pas.</p>
+      <h2>Votre packaging n'attend plus <span class="accent">que votre brief<span class="point-final">.</span></span></h2>
+      <p class="chapo" style="margin-left: auto; margin-right: auto">Premier rendu sous 48&nbsp;h ouvrées. Prix fixe dès&nbsp;490&nbsp;€, remboursé si le premier concept ne vous plaît&nbsp;pas.</p>
       <!-- Choix direct de l'offre, sans remonter la page. TODO : mêmes liens de paiement Stripe que les cartes d'offres -->
       <div class="final-actions final-offres">
         <a class="btn btn-clair" href="#liste-attente" data-offre="Solo">Solo · 490&nbsp;€</a>
@@ -783,12 +783,20 @@
         <a class="btn btn-signature" href="#liste-attente" data-offre="Signature">Signature · 2&nbsp;390&nbsp;€</a>
       </div>
 
-      <form class="final-email" id="liste-attente" data-brevo novalidate>
-        <p class="final-email-intro">Pas encore prêt&nbsp;? Recevez notre check‑list gratuite&nbsp;: les 12&nbsp;points à vérifier avant d'imprimer une étiquette.</p>
+      <!-- Le visiteur hésitant veut parler à quelqu'un, pas recevoir un PDF -->
+      <div class="final-parler">
+        <p class="final-parler-titre">Pas encore prêt&nbsp;? Parlons de votre projet.</p>
+        <p>Posez-nous vos questions&nbsp;: Dimitri ou Camille vous répond personnellement, par écrit, sous 24&nbsp;h ouvrées. Sans engagement, sans appel commercial.</p>
+        <a class="btn btn-clair" href="mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging">Écrire à l'équipe <span class="fleche" aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- Liste d'attente : ne s'affiche qu'après un clic sur une offre (tant que le paiement en ligne n'est pas branché) -->
+      <form class="final-email" id="liste-attente" data-brevo novalidate hidden>
+        <p class="final-email-intro">Laissez votre email&nbsp;: vous serez prévenu en premier.</p>
         <label for="email" class="sr">Votre email</label>
         <div class="champ">
           <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
-          <button type="submit">Recevoir la check‑list</button>
+          <button type="submit">Me prévenir</button>
         </div>
         <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
         <p class="petit">Pas de spam, désinscription en un clic. Voir notre <a href="confidentialite.html" style="color: inherit">politique de confidentialité</a>.</p>
@@ -844,7 +852,7 @@
 
 <script src="assets/js/site.js?v=202611300120"></script>
 <script src="assets/js/precision.js?v=202611281510"></script>
-<script src="assets/js/benefices.js?v=202611300700"></script>
+<script src="assets/js/benefices.js?v=202611300930"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611281230"></script>
 </body>
 </html>

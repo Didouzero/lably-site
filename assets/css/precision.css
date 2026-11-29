@@ -10,12 +10,16 @@
   height: calc(100vh - var(--entete)); height: calc(100svh - var(--entete));
   display: flex; align-items: center; overflow: hidden;
 }
-/* Après l'animation : retour aux offres pour le visiteur convaincu */
-.precision-cta { display: flex; justify-content: center; padding: 8px var(--gouttiere) 72px; }
+/* Sous les étapes : retour aux offres pour le visiteur convaincu.
+   Il apparaît quand l'étape 04 (le fichier final) devient active ; sans animation, il est toujours visible. */
+.precision-cta { margin-top: 28px; }
 .precision-cta .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .precision-cta .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .precision-cta .btn:hover .fleche { transform: translateY(-3px); }
-@media (max-width: 560px) { .precision-cta { padding-bottom: 48px; } .precision-cta .btn { width: 100%; max-width: 420px; } }
+@supports selector(:has(*)) {
+  .js-precision .precision-cta { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
+  .js-precision .precision-texte:has(.precision-etapes li:last-child.actif) .precision-cta { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+}
 .precision-grille { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 64px; align-items: center; }
 
 /* ---------- Texte et étapes ---------- */
@@ -80,6 +84,9 @@
   .precision-grille { grid-template-columns: 1fr; gap: 18px; }
   .precision-texte h2 { font-size: clamp(26px, 6.4vw, 34px); }
   .precision-etapes { margin-top: 12px; }
+  .precision-cta { margin-top: 10px; }
+  .precision-cta .btn { padding: 5px 5px 5px 18px; gap: 10px; font-size: 15px; }
+  .precision-cta .btn .fleche { width: 28px; height: 28px; }
   .precision-etapes li { display: none; padding: 10px 0 0; border-top: 0; }
   .precision-etapes li.actif { display: grid; }
   .precision-etapes strong { font-size: 16px; }
@@ -87,7 +94,7 @@
   .plan { border-radius: var(--rayon); }
   .plan-barre { padding: 9px 14px; font-size: 11px; }
   .plan-zoom { display: none; }
-  .plan-svg { height: 48vh; height: 48svh; min-height: 0; }
+  .plan-svg { height: 44vh; height: 44svh; min-height: 0; }
   .inspecteur { display: none; }
 }
 

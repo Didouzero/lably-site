@@ -527,6 +527,12 @@
 .btn-clair { background: rgba(255,255,255,.07); color: var(--fond); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: background .2s ease; }
 .btn-clair:hover { background: rgba(255,255,255,.14); }
 .final-email { max-width: 520px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid #2E2D2A; }
+/* Pas encore prêt : une main tendue (écrire à l'équipe) plutôt qu'un formulaire */
+.final-parler { max-width: 520px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid #2E2D2A; }
+.final-parler p { margin: 0 0 18px; color: #CFCBC4; font-size: 15px; line-height: 1.55; text-wrap: balance; }
+.final-parler .final-parler-titre { margin-bottom: 8px; color: var(--fond); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.final-parler .btn { padding: 8px 8px 8px 24px; gap: 14px; }
+.final-parler .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .final-email p { margin: 0 0 14px; color: #CFCBC4; font-size: 15px; }
 .champ { display: flex; gap: 8px; background: #1F1F1E; border: 1px solid #34332F; border-radius: 999px; padding: 6px; }
 .champ:focus-within { border-color: var(--corail); }

@@ -4,7 +4,7 @@
    ========================================================= */
 
 .precision { background: var(--fond); position: relative; }
-.precision-piste { height: 380vh; }
+.precision-piste { height: 230vh; } /* raccourcie le 30/11/2026 (avant 380vh) */
 .precision-scene {
   position: sticky; top: var(--entete);
   height: calc(100vh - var(--entete)); height: calc(100svh - var(--entete));
@@ -70,7 +70,7 @@
 
 /* ---------- Tablette et mobile ---------- */
 @media (max-width: 960px) {
-  .precision-piste { height: 290vh; }
+  .precision-piste { height: 200vh; }
   .precision-grille { grid-template-columns: 1fr; gap: 18px; }
   .precision-texte h2 { font-size: clamp(26px, 6.4vw, 34px); }
   .precision-etapes { margin-top: 12px; }

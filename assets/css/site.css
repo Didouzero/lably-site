@@ -97,6 +97,9 @@ h1 .accent.en-ligne, h2 .accent.en-ligne { display: inline; }
 .btn:hover .fleche { transform: translateX(3px); }
 .btn-encre .fleche { background: rgba(255,255,255,.14); }
 .btn-s { padding: 11px 18px; font-size: 14.5px; }
+/* Bouton de l'en-tête avec sa pastille flèche, comme les autres boutons d'action */
+.entete-actions .btn-s { padding: 6px 6px 6px 18px; gap: 10px; }
+.entete-actions .btn-s .fleche { width: 26px; height: 26px; margin-right: 0; font-size: 13px; }
 
 /* ---------- En-tête ---------- */
 .entete {
@@ -223,7 +226,8 @@ section { position: relative; }
   .section { padding: 48px 0; }
   .entete-section { margin-bottom: 32px; }
   .entete .logo img, .entete .logo-svg { height: 32px; }
-  .entete-actions .btn-s { padding: 10px 14px; }
+  .entete-actions .btn-s { padding: 5px 5px 5px 14px; gap: 8px; }
+  .entete-actions .btn-s .fleche { width: 24px; height: 24px; }
   .carte { padding: 24px; }
   /* Pied de page : Offres et Le studio côte à côte */
   .pied { padding-top: 56px; }

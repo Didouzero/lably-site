@@ -145,9 +145,11 @@
   if (!form) return;
   const intro = form.querySelector(".final-email-intro");
   const champ = form.querySelector('input[type="email"]');
+  const envoyer = form.querySelector('button[type="submit"]');
   document.querySelectorAll("[data-offre]").forEach((b) =>
     b.addEventListener("click", () => {
       intro.innerHTML = `<strong>L'offre ${b.dataset.offre} ouvre très bientôt.</strong> Laissez votre email : vous serez prévenu en premier.`;
+      if (!envoyer.disabled) envoyer.textContent = "Me prévenir";
       setTimeout(() => champ.focus({ preventScroll: true }), 700);
     })
   );

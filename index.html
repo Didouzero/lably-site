@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202611300120">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300540">
+  <link rel="stylesheet" href="assets/css/site.css?v=202611300700">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300710">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300420">
   <script type="importmap">
     { "imports": {
@@ -45,7 +45,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="entete-actions">
-      <a class="btn btn-achat btn-s" href="#offres">Commencer</a>
+      <a class="btn btn-achat btn-s" href="#offres">Commencer <span class="fleche" aria-hidden="true">→</span></a>
       <button class="menu-btn" aria-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -772,18 +772,21 @@
   </div>
   <div class="wrap">
     <div class="final-carte final-dans-faq revele">
-      <h2>Pour être premium, <span class="accent">votre produit doit paraître premium<span class="point-final">.</span></span></h2>
-      <p class="chapo" style="margin-left: auto; margin-right: auto">Premiers rendus sous 48&nbsp;heures ouvrées. Satisfait ou remboursé. Dès&nbsp;490&nbsp;€.</p>
-      <div class="final-actions">
-        <a class="btn btn-achat" href="#offres">Voir les offres et prix <span class="fleche" aria-hidden="true">→</span></a>
+      <h2>Brief envoyé lundi. <span class="accent">Packaging découvert mercredi<span class="point-final">.</span></span></h2>
+      <p class="chapo" style="margin-left: auto; margin-right: auto">Prix fixe, dès&nbsp;490&nbsp;€. Remboursé si le premier concept ne vous plaît&nbsp;pas.</p>
+      <!-- Choix direct de l'offre, sans remonter la page. TODO : mêmes liens de paiement Stripe que les cartes d'offres -->
+      <div class="final-actions final-offres">
+        <a class="btn btn-clair" href="#liste-attente" data-offre="Solo">Solo · 490&nbsp;€</a>
+        <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme">Gamme · 1&nbsp;290&nbsp;€</a>
+        <a class="btn btn-signature" href="#liste-attente" data-offre="Signature">Signature · 2&nbsp;390&nbsp;€</a>
       </div>
 
       <form class="final-email" id="liste-attente" data-brevo novalidate>
-        <p class="final-email-intro">Pas encore prêt&nbsp;? Laissez votre email, on vous tient au courant de nos nouveautés et conseils pour lancer et faire grandir votre marque.</p>
+        <p class="final-email-intro">Pas encore prêt&nbsp;? Recevez notre check‑list gratuite&nbsp;: les 12&nbsp;points à vérifier avant d'imprimer une étiquette.</p>
         <label for="email" class="sr">Votre email</label>
         <div class="champ">
           <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
-          <button type="submit">Je m'inscris</button>
+          <button type="submit">Recevoir la check‑list</button>
         </div>
         <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
         <p class="petit">Pas de spam, désinscription en un clic. Voir notre <a href="confidentialite.html" style="color: inherit">politique de confidentialité</a>.</p>
@@ -839,7 +842,7 @@
 
 <script src="assets/js/site.js?v=202611300120"></script>
 <script src="assets/js/precision.js?v=202611281510"></script>
-<script src="assets/js/benefices.js?v=202611300120"></script>
+<script src="assets/js/benefices.js?v=202611300700"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611281230"></script>
 </body>
 </html>

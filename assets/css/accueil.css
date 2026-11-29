@@ -782,8 +782,8 @@
 .paiement-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--gris); text-wrap: balance; }
 @media (max-width: 560px) {
   .paiement-securise { gap: 10px; margin-top: 22px; }
-  .paiement-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 340px; } /* 3 + 3, plutôt que 5 + 1 */
-  .paiement-logos li { height: 38px; min-width: 0; padding: 0 8px; border-radius: 9px; }
+  .paiement-logos { gap: 6px; width: 100%; max-width: 360px; } /* 7 logos : 4 + 3, centrés */
+  .paiement-logos li { flex: 0 0 calc(25% - 4.5px); height: 38px; min-width: 0; padding: 0 6px; border-radius: 9px; }
   .paiement-logos svg { height: 17px; width: auto; }
   .paiement-note { font-size: 13px; }
 }

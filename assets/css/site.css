@@ -271,3 +271,16 @@ section { position: relative; }
   0% { transform: rotate(0); } 18% { transform: rotate(9deg); } 40% { transform: rotate(-5deg); }
   60% { transform: rotate(2.5deg); } 80% { transform: rotate(-1deg); } 100% { transform: rotate(0); }
 }
+
+/* Bulle de chat provisoire (remplacée par le widget Brevo Conversations quand il sera branché) */
+.chat-bulle {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--corail); color: #fff; text-decoration: none;
+  box-shadow: 0 14px 30px -10px rgba(226,83,58,.75), 0 4px 10px -4px rgba(17,17,17,.25);
+  transition: transform .2s ease, background .2s ease;
+}
+.chat-bulle:hover { transform: scale(1.06); background: var(--corail-fonce); }
+.chat-bulle:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+@media (max-width: 560px) { .chat-bulle { right: 16px; bottom: 16px; width: 52px; height: 52px; } }
+

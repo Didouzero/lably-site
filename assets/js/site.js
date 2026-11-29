@@ -99,17 +99,35 @@
   rail.style.setProperty("--duree", (liste.children.length * 7) + "s");
 })();
 
-/* Chat Brevo Conversations (gratuit), en bas à droite sur toutes les pages.
-   Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget) entre les guillemets. */
+/* Chat Brevo Conversations (gratuit), en bas à droite sur toutes les pages : le canal de contact principal.
+   Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget) entre les guillemets.
+   Tant qu'il est vide, une bulle provisoire occupe la même place et ouvre un email à bonjour@lably.fr. */
 (function (d, w, c) {
   var ID = "";
-  if (!ID) return;
-  w.BrevoConversationsID = ID;
-  w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
-  var s = d.createElement("script");
-  s.async = true;
-  s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
-  if (d.head) d.head.appendChild(s);
+  var MAIL = "mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging";
+
+  if (ID) {
+    w.BrevoConversationsID = ID;
+    w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
+    var s = d.createElement("script");
+    s.async = true;
+    s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
+    if (d.head) d.head.appendChild(s);
+  } else {
+    var bulle = d.createElement("a");
+    bulle.className = "chat-bulle";
+    bulle.href = MAIL;
+    bulle.setAttribute("aria-label", "Discuter avec l'équipe Lably");
+    bulle.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>';
+    d.body.appendChild(bulle);
+  }
+
+  // Liens « Ouvrir le chat » / « dans le chat » : ouvrent le chat s'il est branché, sinon l'email (lien de secours)
+  d.querySelectorAll("[data-ouvrir-chat]").forEach(function (lien) {
+    lien.addEventListener("click", function (e) {
+      if (ID && typeof w[c] === "function") { e.preventDefault(); w[c]("openChat", true); }
+    });
+  });
 })(document, window, "BrevoConversations");
 
 /* Logo : au survol (ou au focus clavier), l'étiquette se balance une fois, jusqu'au bout.

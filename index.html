@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v=202611301200">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611301300">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611301400">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
@@ -475,27 +475,26 @@
       </article>
     </div>
 
-    <!-- Grosses gammes : au-delà de 3 produits -->
-    <p class="offres-plus revele"><strong>Plus de 3&nbsp;produits&nbsp;?</strong> Avec Signature, chaque produit en plus, étiquette et boîte comprises, est à <strong>590&nbsp;€</strong>, au lieu de 880&nbsp;€ en Solo avec sa&nbsp;boîte.</p>
-
-    <!-- Réassurance sous les offres : garantie (+ paiement sécurisé, à afficher quand Stripe sera branché : retirer « hidden ») -->
-    <div class="reassurance revele">
-      <div class="reassurance-garantie">
-        <span class="reassurance-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10.2 4.6-1.4 8-5.2 8-10.2v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.4 12 2.5 2.5 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div>
-          <h3>Le premier concept ne vous plaît pas&nbsp;? Vous êtes remboursé.</h3>
-          <p>Remboursement intégral sur simple email, dans les 7&nbsp;jours qui suivent le premier concept. <a href="cgv.html#garantie">Voir les conditions</a></p>
-        </div>
+    <!-- Les petites lignes rassurantes sous les offres : une seule carte, rangée de la même façon.
+         Paiement sécurisé : à afficher quand Stripe sera branché (retirer « hidden » sur la 4e ligne). -->
+    <div class="offres-infos revele">
+      <div class="info">
+        <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10.2 4.6-1.4 8-5.2 8-10.2v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.4 12 2.5 2.5 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><h3>Satisfait ou remboursé</h3><p>Le premier concept ne vous plaît pas&nbsp;? Remboursement intégral sur simple email, dans les 7&nbsp;jours qui le suivent. <a href="cgv.html#garantie">Voir les conditions</a></p></div>
       </div>
-      <div class="reassurance-paiement" hidden>
-        <p class="paiement-titre"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Paiement 100&nbsp;% sécurisé</p>
-        <ul class="paiement-moyens" aria-label="Moyens de paiement acceptés">
-          <li>CB</li><li>Visa</li><li>Mastercard</li><li>Apple&nbsp;Pay</li><li>Google&nbsp;Pay</li>
-        </ul>
-        <p class="paiement-note">Paiement chiffré, traité par Stripe.</p>
+      <div class="info">
+        <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <div><h3>Plus de 3&nbsp;produits&nbsp;?</h3><p>Avec Signature, chaque produit en plus est à <strong>590&nbsp;€</strong>, boîte comprise (contre 880&nbsp;€ en&nbsp;Solo).</p></div>
+      </div>
+      <div class="info">
+        <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M17 6.5A7 7 0 1 0 17 17.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 10.5h9M4.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <div><h3>Le prix affiché est le prix payé</h3><p>TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI.</p></div>
+      </div>
+      <div class="info" hidden>
+        <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <div><h3>Paiement 100&nbsp;% sécurisé</h3><p>CB, Visa, Mastercard, Apple&nbsp;Pay, Google&nbsp;Pay. Paiement chiffré, traité par&nbsp;Stripe.</p></div>
       </div>
     </div>
-    <p class="offres-tva">Le prix affiché est le prix que vous payez&nbsp;: TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI.</p>
   </div>
 </section>
 

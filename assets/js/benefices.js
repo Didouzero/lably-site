@@ -71,6 +71,7 @@
     });
     if (focus) onglet.focus();
     if (vu) collerTout(document.getElementById(onglet.getAttribute("aria-controls")));
+    requestAnimationFrame(() => majPoints());
   };
 
   onglets.forEach((o, i) => {
@@ -85,6 +86,21 @@
   bloc.querySelectorAll(".contenant").forEach((c) => c.addEventListener("click", () => {
     if (tactile && c.classList.contains("imprime")) c.classList.toggle("voir-gabarit");
   }));
+
+  // Mobile : points de pagination sous l'étagère visible (une carte = un point)
+  const points = bloc.querySelector(".etagere-points");
+  const majPoints = () => {
+    const etagere = etageres.find((x) => !x.hidden);
+    if (!points || !etagere) return;
+    const cartes = [...etagere.querySelectorAll(".contenant")];
+    if (points.children.length !== cartes.length) points.innerHTML = cartes.map(() => "<span></span>").join("");
+    const pas = cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 1;
+    const fin = etagere.scrollLeft + etagere.clientWidth >= etagere.scrollWidth - 4;
+    const i = fin ? cartes.length - 1 : Math.round(etagere.scrollLeft / pas);
+    [...points.children].forEach((p, k) => p.classList.toggle("actif", k === i));
+  };
+  etageres.forEach((x) => x.addEventListener("scroll", majPoints, { passive: true }));
+  majPoints();
 
   new IntersectionObserver(([e], obs) => {
     if (!e.isIntersecting) return;

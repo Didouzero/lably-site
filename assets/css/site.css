@@ -15,6 +15,10 @@
   --corail: #E2533A;
   --corail-fonce: #C9442D;
   --corail-pale: #FBE6E1;
+  /* Boutons d'achat : le même corail un cran plus sombre (même teinte et même éclat, en OKLCH),
+     pour que le texte blanc soit lisible : 4,6:1 au lieu de 3,8:1 (minimum recommandé WCAG AA : 4,5:1) */
+  --corail-bouton: #D1432A;
+  --corail-bouton-survol: #BF3118;
 
   --rayon-s: 12px;
   --rayon: 22px;
@@ -82,8 +86,8 @@ h1 .accent.en-ligne, h2 .accent.en-ligne { display: inline; }
   transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .btn:active { transform: scale(.98); }
-.btn-achat { background: var(--corail); color: #fff; box-shadow: 0 10px 24px -12px rgba(226,83,58,.7); }
-.btn-achat:hover { background: var(--corail-fonce); }
+.btn-achat { background: var(--corail-bouton); color: #fff; box-shadow: 0 10px 24px -12px rgba(209,67,42,.7); }
+.btn-achat:hover { background: var(--corail-bouton-survol); }
 .btn-encre { background: var(--encre); color: var(--fond); }
 .btn-encre:hover { background: #2a2a2a; }
 .btn-contour { background: var(--blanc); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--pierre-2); }

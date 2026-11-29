@@ -2,7 +2,28 @@
 (function () {
   var section = document.getElementById("precision");
   if (!section) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* L'étiquette finale (333 Ko) ne se charge qu'à l'approche de la section, pas à l'arrivée sur la page. */
+  var imageFinale = section.querySelector("image[data-href]");
+  if (imageFinale) {
+    var poserImage = function () { imageFinale.setAttribute("href", imageFinale.getAttribute("data-href")); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entrees, obs) {
+        if (!entrees[0].isIntersecting) return;
+        obs.disconnect();
+        poserImage();
+      }, { rootMargin: "1200px 0px" }).observe(section);
+    } else {
+      poserImage();
+    }
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Sans animation, l'étiquette finale s'affiche directement (la zone d'impression est ouverte en entier)
+    var zone = section.querySelector(".balayage");
+    if (zone) zone.setAttribute("height", parseFloat(zone.dataset.h) + 6);
+    return;
+  }
 
   document.documentElement.classList.add("js-precision");
 

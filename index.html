@@ -21,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202611302000">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302000">
+  <link rel="stylesheet" href="assets/css/site.css?v=202611302130">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302130">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     } }
   </script>
@@ -559,7 +559,7 @@
             <!-- 4. Impression : le visuel final apparaît de haut en bas -->
             <g clip-path="url(#pl-impression)">
               <rect x="-3" y="-3" width="166" height="236" fill="#D4204A"/>
-              <image href="assets/img/creetz/face-avant.webp" x="0" y="0" width="160" height="230" preserveAspectRatio="none"/>
+              <image data-href="assets/img/creetz/face-avant.webp" x="0" y="0" width="160" height="230" preserveAspectRatio="none"/><!-- href posé par precision.js à l'approche de la section (333 Ko) -->
             </g>
 
             <!-- 1. Gabarit du doypack -->
@@ -693,7 +693,7 @@
 <section class="section" id="studio">
   <div class="wrap">
     <div class="entete-section centre revele">
-      <h2>Derrière Lably, <span class="accent en-ligne">des graphistes<span class="point-final">.</span></span> <span class="ligne">Pas un générateur.</span></h2>
+      <h2>Derrière Lably, <span class="accent en-ligne">des graphistes<span class="point-final">.</span></span> <span class="ligne">Pas une IA générative.</span></h2>
       <p class="chapo">Trois personnes pour vous accompagner, et nos graphistes packaging sélectionnés sur test pour&nbsp;dessiner.</p>
     </div>
 
@@ -704,7 +704,7 @@
         <figure class="equipe-photo">
           <img src="assets/img/equipe/da-portrait.webp?v=1" width="800" height="1000" alt="Camille, directrice artistique de Lably" loading="lazy">
         </figure>
-        <blockquote class="equipe-citation">«&nbsp;Un générateur sait faire joli. Il ne sait pas pourquoi on choisira votre produit plutôt que celui d'à côté. C'est tout notre&nbsp;travail.&nbsp;»
+        <blockquote class="equipe-citation">«&nbsp;Une IA générative sait faire joli. Mais elle n'a pas encore cette créativité et cette précision qui font la différence. C'est tout notre&nbsp;travail.&nbsp;»
           <footer>Camille, directrice artistique</footer>
         </blockquote>
       </div>
@@ -718,7 +718,7 @@
       </figure>
 
       <div class="equipe-col equipe-col-d revele" data-delai="2">
-        <blockquote class="equipe-citation">«&nbsp;Votre packaging, c'est votre premier vendeur. On le pense pour qu'il donne envie, en rayon comme sur Instagram.&nbsp;»
+        <blockquote class="equipe-citation">«&nbsp;La vente est toujours déclenchée par une émotion. Le packaging vient la stimuler mieux que&nbsp;personne.&nbsp;»
           <footer>Yanis, responsable marketing</footer>
         </blockquote>
         <figure class="equipe-photo">
@@ -755,7 +755,7 @@
       </details>
       <details>
         <summary>Vous utilisez l'IA&nbsp;?</summary>
-        <div class="reponse"><p>Votre étiquette est dessinée par nos graphistes, au millimètre, sur le gabarit de votre contenant. Aucun générateur ne sait produire un fichier qu'un imprimeur accepte.</p><p>L'IA est pour nous un outil parmi d'autres, par exemple pour certaines mises en scène photo. Jamais à la place d'un graphiste.</p></div>
+        <div class="reponse"><p>Votre étiquette est dessinée par nos graphistes, au millimètre, sur le gabarit de votre contenant. Aucune IA générative ne sait produire un fichier qu'un imprimeur accepte.</p><p>L'IA est pour nous un outil parmi d'autres, par exemple pour certaines mises en scène photo. Jamais à la place d'un graphiste.</p></div>
       </details>
       <details>
         <summary>Qu'est-ce que je dois préparer&nbsp;?</summary>
@@ -880,8 +880,8 @@
 </footer>
 
 <script src="assets/js/site.js?v=202611302000"></script>
-<script src="assets/js/precision.js?v=202611281510"></script>
+<script src="assets/js/precision.js?v=202611302130"></script>
 <script src="assets/js/benefices.js?v=202611302000"></script>
-<script type="module" src="assets/js/sachet-3d.js?v=202611281230"></script>
+<script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>
 </body>
 </html>

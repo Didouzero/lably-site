@@ -1,11 +1,31 @@
 /* Sachet doypack en 3D, tournable à la souris ou au doigt.
-   Utilisation : <div class="sachet-3d" data-avant="…webp" data-dos="…webp" data-teinte="#1F3FA8"> … </div> */
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+   Utilisation : <div class="sachet-3d" data-avant="…webp" data-dos="…webp" data-teinte="#1F3FA8"> … </div>
+   Le moteur 3D (three.js) et les textures ne sont chargés qu'à l'approche de la vitrine :
+   rien de tout ça ne pèse sur l'arrivée sur la page. En attendant, la photo de secours est affichée. */
+let THREE, OrbitControls, RoomEnvironment;
 
 const boite = document.querySelector(".sachet-3d");
-if (boite) demarrer(boite);
+if (boite) {
+  const charger = () => Promise.all([
+    import("three"),
+    import("three/addons/controls/OrbitControls.js"),
+    import("three/addons/environments/RoomEnvironment.js")
+  ]).then(([t, o, r]) => {
+    THREE = t; OrbitControls = o.OrbitControls; RoomEnvironment = r.RoomEnvironment;
+    demarrer(boite);
+  }).catch(() => {}); // réseau ou CDN indisponible : la photo de secours reste affichée
+
+  if ("IntersectionObserver" in window) {
+    // ~1,5 écran avant d'arriver sur la vitrine : la 3D est prête quand le visiteur y arrive
+    new IntersectionObserver((entrees, obs) => {
+      if (!entrees[0].isIntersecting) return;
+      obs.disconnect();
+      charger();
+    }, { rootMargin: "1200px 0px" }).observe(boite);
+  } else {
+    charger();
+  }
+}
 
 function demarrer(boite) {
   let renderer;

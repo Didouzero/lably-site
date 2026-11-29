@@ -651,9 +651,6 @@
   .hero-preuves li::before { width: 14px; height: 14px; background-size: 14px; }
   .hero-preuves .long { display: none; }
   .hero-preuves .court { display: inline; }
-  /* Titre des bénéfices : 2 lignes, la phrase noire puis la phrase corail. La taille suit la largeur de l'écran
-     pour que la plus longue phrase tienne sur une ligne (elle mesure 14,1 fois la taille de la police). */
-  .benefices h2 { font-size: min(30px, calc((100vw - 2 * var(--gouttiere)) / 14.4)); }
   .studio-engagements, .realisations-grille { grid-template-columns: 1fr; }
   /* Contenants : les 3 cartes défilent au doigt, la suivante dépasse */
   /* La bande qui défile coupait l'ombre des cartes (ligne dure sous les cartes) : ombre plus courte et marge du bas assez grande pour la contenir */
@@ -686,7 +683,6 @@
   #realisations .entete-section, #faq .entete-section { text-align: center; }
   #realisations .entete-section .chapo, #faq .entete-section .chapo { margin-left: auto; margin-right: auto; }
   /* Offres : titre sur 2 lignes (noir puis corail), « Dans toutes les offres » en liste serrée dans une carte */
-  #offres h2 { font-size: min(28px, 7.3vw); }
   #offres .entete-section { margin-bottom: 24px; }
   #offres .chapo { margin-top: 12px; font-size: 16px; text-wrap: balance; }
   #contenants .chapo { font-size: 16px; text-wrap: balance; }
@@ -827,3 +823,8 @@
 .offre-signature .offre-liste li.diff { background: rgba(231,204,150,.12); color: #F4EAD5; }
 .offre-signature .offre-liste li.diff strong { background: #E7CC96; color: #1B1610; }
 
+/* Mobile : tous les titres de section à la même taille (28 px en 375, un peu moins sur les petits écrans).
+   Décision du 30/11/2026 : l'uniformité d'abord, même si certains titres font 3 lignes. */
+@media (max-width: 560px) {
+  h2, .benefices h2, #offres h2, #studio .entete-section h2, .faq-grille h2, .final-carte h2, #precision-titre { font-size: min(28px, 7.5vw); }
+}

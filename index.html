@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=202611302130">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302130">
+  <link rel="stylesheet" href="assets/css/site.css?v=202611302300">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302300">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
@@ -57,14 +57,14 @@
   <div class="wrap hero-grille">
     <div class="hero-texte">
       <h1>Le packaging <span class="ligne">qui fait vendre</span> <span class="accent">votre produit<span class="point-final">.</span></span></h1>
-      <p class="chapo">Lancement ou refonte&nbsp;: nos graphistes dessinent vos étiquettes et vos boîtes. <span class="promesse">Premier&nbsp;concept sous 48&nbsp;heures&nbsp;ouvrées, dès&nbsp;490&nbsp;€.</span></p>
+      <p class="chapo">Lancement ou refonte&nbsp;: nos graphistes dessinent vos étiquettes et vos boîtes. Premier&nbsp;concept sous 48&nbsp;heures&nbsp;ouvrées, dès&nbsp;490&nbsp;€.</p>
       <div class="hero-actions">
         <a class="btn btn-achat" href="#offres">Voir les offres et prix <span class="fleche" aria-hidden="true">→</span></a>
         <a class="btn btn-contour" href="#realisations">Voir nos réalisations</a>
       </div>
       <ul class="hero-preuves">
         <li>Satisfait ou remboursé</li>
-        <li><span>Fichiers prêts <span class="long">pour l'imprimeur</span><span class="court">à imprimer</span></span></li>
+        <li><span>Une marque <span class="long">prise au sérieux</span><span class="court">crédible</span></span></li>
       </ul>
     </div>
 
@@ -202,7 +202,7 @@
 </section>
 
 <!-- =================== RÉALISATIONS =================== -->
-<section class="section section-pierre" id="realisations">
+<section class="section" id="realisations">
   <div class="wrap">
     <div class="entete-section revele">
       <h2>Votre produit, <span class="accent">en vrai, ça donne quoi<span class="point-final">&nbsp;?</span></span></h2>
@@ -410,8 +410,16 @@
       <h2>Un produit ou une gamme&nbsp;? <span class="accent">Choisissez votre offre<span class="point-final">.</span></span></h2>
     </div>
 
+    <!-- Mobile et tablette (cartes empilées) : sélecteur collant pour passer d'une offre à l'autre sans tout faire défiler.
+         Le segment actif suit le défilement (benefices.js). Caché sur ordi, où les 3 cartes sont côte à côte. -->
+    <nav class="offres-choix" aria-label="Aller à une offre">
+      <a href="#offre-solo" aria-current="true">Solo</a>
+      <a href="#offre-gamme">Gamme</a>
+      <a href="#offre-signature">Signature</a>
+    </nav>
+
     <div class="offres-grille">
-      <article class="offre offre-lancement revele">
+      <article class="offre offre-lancement revele" id="offre-solo">
         <h3>Solo</h3>
         <p class="pour">Vous avez un produit à lancer ou à refaire.</p>
         <div class="prix"><strong>490</strong><span>€</span></div>
@@ -436,7 +444,7 @@
         <p class="offre-option"><strong>Option boîte assortie</strong>&nbsp;: 390&nbsp;€ par boîte, à ajouter à votre commande.</p>
       </article>
 
-      <article class="offre offre-vedette revele" data-delai="1">
+      <article class="offre offre-vedette revele" id="offre-gamme" data-delai="1">
         <span class="pastille-vedette">Recommandé</span>
         <h3>Gamme</h3>
         <p class="pour">Vous avez 3&nbsp;produits, ou 1&nbsp;produit en 3&nbsp;tailles.</p>
@@ -461,7 +469,7 @@
         <p class="offre-option"><strong>Option boîte assortie</strong>&nbsp;: 390&nbsp;€ par boîte, à ajouter à votre commande.</p>
       </article>
 
-      <article class="offre offre-signature revele" data-delai="2">
+      <article class="offre offre-signature revele" id="offre-signature" data-delai="2">
         <h3>Signature</h3>
         <p class="pour">Vous voulez une gamme prête pour la boutique et les pubs.</p>
         <div class="prix"><strong>2&nbsp;390</strong><span>€</span></div>
@@ -690,7 +698,7 @@
 </section>
 
 <!-- =================== QUI EST DERRIÈRE =================== -->
-<section class="section" id="studio">
+<section class="section section-pierre" id="studio">
   <div class="wrap">
     <div class="entete-section centre revele">
       <h2>Derrière Lably, <span class="accent en-ligne">des graphistes<span class="point-final">.</span></span> <span class="ligne">Pas une IA générative.</span></h2>
@@ -730,11 +738,11 @@
 </section>
 
 <!-- =================== FAQ + APPEL FINAL =================== -->
-<section class="section section-pierre" id="faq">
+<section class="section" id="faq">
   <div class="wrap faq-grille">
     <div class="entete-section revele">
       <h2>Tout ce que vous vous demandez <span class="accent">avant de vous lancer<span class="point-final">.</span></span></h2>
-      <p class="chapo">Une autre question&nbsp;? Posez-la <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite&nbsp;: on répond sous 10&nbsp;heures ouvrées.</p>
+      <p class="chapo">Une autre question&nbsp;? Posez-la <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite&nbsp;: on vous répond pendant les heures d'ouverture.</p>
     </div>
     <div class="faq">
       <details>
@@ -795,7 +803,7 @@
       </details>
       <details>
         <summary>Je peux vous parler avant de commander&nbsp;?</summary>
-        <div class="reponse"><p>Bien sûr. Écrivez-nous <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite de la page, ou à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>&nbsp;: Dimitri ou Camille vous répond par écrit sous 10&nbsp;heures ouvrées, avec nos conseils. Pas d'appel commercial, promis.</p></div>
+        <div class="reponse"><p>Bien sûr. Écrivez-nous <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite de la page, ou à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>&nbsp;: Dimitri ou Camille vous répond par écrit pendant les heures d'ouverture, avec nos conseils. Pas d'appel commercial, promis.</p></div>
       </details>
       <!-- Les 6 premières questions sont visibles, les autres s'affichent d'un clic (benefices.js). Sans JavaScript, tout reste affiché. -->
       <button type="button" class="btn btn-contour faq-toutes" data-visibles="6" hidden>Voir toutes les questions <span class="fleche" aria-hidden="true">↓</span></button>
@@ -815,7 +823,7 @@
       <!-- Le visiteur hésitant veut parler à quelqu'un, pas recevoir un PDF -->
       <div class="final-parler">
         <p class="final-parler-titre">Pas encore prêt&nbsp;? Parlons de votre projet.</p>
-        <p>Posez vos questions dans le chat&nbsp;: Dimitri ou Camille vous répond personnellement, sous 10&nbsp;heures ouvrées. Sans engagement, sans appel commercial.</p>
+        <p>Posez vos questions dans le chat&nbsp;: Dimitri ou Camille vous y répondra personnellement pendant les heures d'ouverture.</p>
         <a class="btn btn-clair" href="mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging" data-ouvrir-chat>Ouvrir le chat <span class="fleche" aria-hidden="true">→</span></a>
       </div>
 
@@ -881,7 +889,7 @@
 
 <script src="assets/js/site.js?v=202611302000"></script>
 <script src="assets/js/precision.js?v=202611302130"></script>
-<script src="assets/js/benefices.js?v=202611302000"></script>
+<script src="assets/js/benefices.js?v=202611302300"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>
 </body>
 </html>

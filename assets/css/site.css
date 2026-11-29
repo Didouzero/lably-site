@@ -19,6 +19,8 @@
      pour que le texte blanc soit lisible : 4,6:1 au lieu de 3,8:1 (minimum recommandé WCAG AA : 4,5:1) */
   --corail-bouton: #D1432A;
   --corail-bouton-survol: #BF3118;
+  /* Dorure de Signature (titre, boutons, sélecteur des offres) */
+  --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%);
 
   --rayon-s: 12px;
   --rayon: 22px;
@@ -243,13 +245,14 @@ section { position: relative; }
 .logo-svg.intro { transform-origin: 20% 50%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .logo-svg.intro { animation: logo-pression .5s cubic-bezier(.3,.7,.4,1) 1.5s both; }
-  .logo-svg.intro .point { animation: logo-point .55s cubic-bezier(.3,1.6,.5,1) .05s both; }
-  .logo-svg.intro .pilule-g { animation: logo-disque .5s cubic-bezier(.25,1.35,.5,1) .3s both; }
-  .logo-svg.intro .trou { animation: logo-perfore .45s cubic-bezier(.3,1.8,.5,1) .55s both; }
-  .logo-svg.intro .pilule-m { animation: logo-deroule .62s cubic-bezier(.7,0,.15,1) .78s both; }
-  .logo-svg.intro .pilule-d { animation: logo-bout .62s cubic-bezier(.7,0,.15,1) .78s both; }
-  .logo-svg.intro .lettre { animation: logo-lettre .5s cubic-bezier(.2,1.3,.4,1) calc(1.08s + var(--i) * 55ms) both; }
+  /* Accéléré le 30/11/2026 (2 s → 1,35 s) : le logo est lisible en moins d'une seconde, mêmes étapes, mêmes courbes */
+  .logo-svg.intro { animation: logo-pression .4s cubic-bezier(.3,.7,.4,1) .95s both; }
+  .logo-svg.intro .point { animation: logo-point .4s cubic-bezier(.3,1.6,.5,1) 0s both; }
+  .logo-svg.intro .pilule-g { animation: logo-disque .34s cubic-bezier(.25,1.35,.5,1) .12s both; }
+  .logo-svg.intro .trou { animation: logo-perfore .3s cubic-bezier(.3,1.8,.5,1) .28s both; }
+  .logo-svg.intro .pilule-m { animation: logo-deroule .45s cubic-bezier(.7,0,.15,1) .4s both; }
+  .logo-svg.intro .pilule-d { animation: logo-bout .45s cubic-bezier(.7,0,.15,1) .4s both; }
+  .logo-svg.intro .lettre { animation: logo-lettre .38s cubic-bezier(.2,1.3,.4,1) calc(.58s + var(--i) * 40ms) both; }
 
   /* Balancement lancé par site.js au survol : il va toujours au bout, même si la souris repart aussitôt */
   .logo.balance .logo-svg .etiquette { animation: logo-balance 1.1s cubic-bezier(.3,.6,.4,1); }

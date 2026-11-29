@@ -13,9 +13,8 @@
 }
 .hero-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; }
 .hero h1 { margin-top: 4px; }
-/* Sous-titre : la promesse (délai et prix) sur sa propre ligne, jamais « dès 490 € » seul en bout de paragraphe */
+/* Sous-titre équilibré d'un bloc : lignes de même longueur, la dernière plus courte, jamais « dès 490 € » seul */
 .hero .chapo { max-width: 30em; text-wrap: balance; }
-.hero .chapo .promesse { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 /* Boutons du haut de page plus fins (ordi et mobile) : même hauteur que les autres boutons à pastille flèche */
 .hero-actions .btn { padding: 8px 8px 8px 24px; gap: 14px; }
@@ -249,7 +248,6 @@
   /* Grain de papier très fin (bruit SVG), clair et foncé */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-clair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%);
 }
 .offre { display: flex; flex-direction: column; isolation: isolate; background: var(--blanc); border-radius: var(--rayon); padding: 34px 30px; box-shadow: var(--ombre-douce); position: relative; }
 
@@ -468,7 +466,7 @@
   .vitrine-faits dt { margin: 0; }
   .vitrine-faits dd { text-align: right; }
   .vitrine-faces { margin-top: 22px; }
-  .sachet-aide { top: 54px; right: auto; left: 16px; }
+  .sachet-aide { top: 12px; right: auto; left: 50%; transform: translateX(-50%); } /* au-dessus du sachet, sans le chevaucher */
 }
 .projet { border-radius: var(--rayon); overflow: hidden; background: var(--blanc); box-shadow: var(--ombre-douce); }
 .projet-visuel { aspect-ratio: 4 / 5; display: grid; place-items: center; position: relative; }
@@ -587,7 +585,6 @@
 .final-carte .chapo .promesse { display: block; }
 .final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 /* Trois offres en choix direct, dans les couleurs de leurs cartes */
-.final-offres { --or: linear-gradient(105deg, #B08A53 0%, #F1DDB0 26%, #C6A066 50%, #F6E7C4 72%, #A47F49 100%); }
 .final-offres .btn { min-width: 0; padding: 15px 24px; font-size: 15.5px; }
 .btn-clair { background: rgba(255,255,255,.07); color: var(--fond); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: background .2s ease; }
 .btn-clair:hover { background: rgba(255,255,255,.14); }
@@ -827,4 +824,34 @@
    Décision du 30/11/2026 : l'uniformité d'abord, même si certains titres font 3 lignes. */
 @media (max-width: 560px) {
   h2, .benefices h2, #offres h2, #studio .entete-section h2, .faq-grille h2, .final-carte h2, #precision-titre { font-size: min(28px, 7.5vw); }
+}
+
+/* ---------- Offres sur mobile et tablette : sélecteur collant Solo · Gamme · Signature ----------
+   Les cartes sont empilées (≈ 2 900 px en 375) : un toucher amène à la carte, le segment actif suit le défilement
+   et prend la couleur du bouton de son offre (encre, corail, dorure). Caché sur ordi (3 cartes côte à côte). */
+.offres-choix { display: none; }
+@media (max-width: 1080px) {
+  .offres-choix {
+    position: sticky; top: calc(var(--entete) + 10px); z-index: 20;
+    display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 24px; padding: 5px;
+    border-radius: 999px; background: var(--blanc);
+    box-shadow: inset 0 0 0 1px var(--pierre-2), 0 14px 30px -16px rgba(17,17,17,.4);
+  }
+  .offres-choix a {
+    flex: 1 1 0; min-width: 0; padding: 10px 20px; border-radius: 999px; text-align: center; white-space: nowrap;
+    font-size: 14.5px; font-weight: 600; line-height: 1.2; text-decoration: none; color: var(--gris);
+    transition: background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .offres-choix a:hover { color: var(--encre); }
+  .offres-choix a[aria-current="true"] { background: var(--encre); color: var(--fond); }
+  .offres-choix a[aria-current="true"][href="#offre-gamme"] { background: var(--corail-bouton); color: #fff; box-shadow: 0 6px 14px -8px rgba(209,67,42,.8); }
+  .offres-choix a[aria-current="true"][href="#offre-signature"] { background: var(--or); color: #1B1610; }
+  .offres-choix a:focus-visible { outline: 2px solid var(--corail); outline-offset: 2px; }
+  /* La carte visée s'arrête sous le sélecteur (et la pastille « Recommandé » de Gamme ne passe pas dessous) */
+  .offre { scroll-margin-top: 62px; }
+  .offre-vedette { scroll-margin-top: 78px; }
+}
+@media (max-width: 560px) {
+  .offres-choix { width: 100%; margin-bottom: 20px; }
+  .offres-choix a { padding: 10px 8px; font-size: 14px; }
 }

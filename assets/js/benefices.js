@@ -195,6 +195,44 @@ function lablyPoints(bande, points) {
   });
 })();
 
+/* Offres sur mobile et tablette : sélecteur collant Solo · Gamme · Signature.
+   Un toucher amène à la carte ; le segment actif suit le défilement (la dernière carte dont le haut
+   a passé le milieu de l'écran). Sur ordi, le sélecteur est caché et rien ne se passe. */
+(() => {
+  const nav = document.querySelector(".offres-choix");
+  if (!nav) return;
+  const liens = [...nav.querySelectorAll("a")];
+  const cartes = liens.map((a) => document.querySelector(a.getAttribute("href")));
+  if (cartes.some((c) => !c)) return;
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let verrou = 0; // pendant le défilement lancé par un toucher, on garde le segment choisi
+
+  const activer = (i) => liens.forEach((a, k) => a.setAttribute("aria-current", k === i ? "true" : "false"));
+  const maj = () => {
+    if (Date.now() < verrou || !nav.offsetParent) return;
+    const ligne = window.innerHeight * 0.5;
+    let i = 0;
+    cartes.forEach((c, k) => { if (c.getBoundingClientRect().top <= ligne) i = k; });
+    activer(i);
+  };
+
+  liens.forEach((a, i) => a.addEventListener("click", (e) => {
+    e.preventDefault(); // pas d'ancre dans l'adresse ni dans l'historique
+    activer(i);
+    verrou = Date.now() + 1000;
+    cartes[i].scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
+  }));
+
+  let attente = false;
+  window.addEventListener("scroll", () => {
+    if (attente) return;
+    attente = true;
+    requestAnimationFrame(() => { attente = false; maj(); });
+  }, { passive: true });
+  window.addEventListener("scrollend", () => { verrou = 0; maj(); });
+  maj();
+})();
+
 /* En attendant le paiement en ligne : les boutons « Choisir … » mènent à la liste d'attente. */
 (() => {
   const form = document.getElementById("liste-attente");

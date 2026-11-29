@@ -785,3 +785,8 @@
 }
 .insecable { white-space: nowrap; }
 .insecable .bulle-aide { white-space: normal; }
+/* Ordi : les 3 listes commencent à la même hauteur (Signature a la ligne « 8 places » en plus), pour comparer ligne à ligne */
+@media (min-width: 1081px) {
+  .offre:not(.offre-signature) .offre-garantie { margin-bottom: 28px; }
+}
+

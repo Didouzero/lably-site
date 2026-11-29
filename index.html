@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v=202611301000">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611300930">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202611301100">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611300850">
   <script type="importmap">
     { "imports": {
@@ -680,25 +680,48 @@
 
 <!-- =================== QUI EST DERRIÈRE =================== -->
 <section class="section" id="studio">
-  <div class="wrap studio-grille">
-    <figure class="portrait revele">
-      <!-- PHOTO PROVISOIRE (générée) : à remplacer par la vraie photo de Camille (portrait vertical 4:5, lumière naturelle, fond neutre) -->
-      <img src="assets/img/equipe/da-portrait.webp?v=1" width="800" height="1000" alt="Camille, directrice artistique de Lably" loading="lazy">
-      <figcaption><strong>Camille</strong><span>Directrice artistique</span></figcaption>
-    </figure>
-    <div class="revele" data-delai="1">
+  <div class="wrap">
+    <div class="entete-section centre revele">
       <h2>Derrière Lably, <span class="accent en-ligne">des graphistes<span class="point-final">.</span></span> <span class="ligne">Pas un générateur.</span></h2>
-      <p class="chapo"><span class="a-completer">[À COMPLÉTER avec Dimitri&nbsp;: qui il est, pourquoi Lably, en 2 ou 3 phrases]</span> Je dirige une petite équipe de graphistes spécialisés en packaging, et je valide personnellement chaque projet avant qu'il vous soit envoyé.</p>
-      <blockquote class="citation">«&nbsp;Une marque qui se lance n'a pas droit à un packaging approximatif. Le premier lot, c'est la première impression.&nbsp;»
-        <footer>— Dimitri, fondateur de Lably</footer>
-      </blockquote>
-      <ul class="studio-engagements">
-        <li><strong>Chaque projet est validé</strong> par la direction artistique.</li>
-        <li><strong>Des graphistes sélectionnés sur test</strong>, sur un vrai brief d'étiquette.</li>
-        <li><strong>Pensé pour l'impression</strong>&nbsp;: formats, matières, contraintes techniques.</li>
-        <li><strong>Un interlocuteur</strong> du début à la fin.</li>
-      </ul>
+      <p class="chapo">Nous sommes trois. Chaque projet passe entre nos mains avant d'arriver dans les&nbsp;vôtres.</p>
     </div>
+
+    <!-- PHOTOS PROVISOIRES (générées) : à remplacer par les vraies photos de Camille, Dimitri et Yanis.
+         Citations rédigées pour eux : chacun doit valider les mots qu'on lui prête. -->
+    <div class="equipe">
+      <div class="equipe-col equipe-col-g revele">
+        <figure class="equipe-photo">
+          <img src="assets/img/equipe/da-portrait.webp?v=1" width="800" height="1000" alt="Camille, directrice artistique de Lably" loading="lazy">
+        </figure>
+        <blockquote class="equipe-citation">«&nbsp;Un générateur sait faire joli. Il ne sait pas pourquoi on choisira votre produit plutôt que celui d'à côté. C'est tout notre&nbsp;travail.&nbsp;»
+          <footer>Camille, directrice artistique</footer>
+        </blockquote>
+      </div>
+
+      <figure class="equipe-photo equipe-vedette revele" data-delai="1">
+        <img src="assets/img/equipe/dimitri.webp?v=1" width="900" height="1125" alt="Dimitri Ferro, fondateur de Lably, en séance de travail" loading="lazy">
+        <figcaption>
+          <blockquote>«&nbsp;Une marque n'a pas droit à un packaging approximatif. Chaque produit en rayon fait une première&nbsp;impression.&nbsp;»</blockquote>
+          <span>Dimitri Ferro, fondateur de Lably</span>
+        </figcaption>
+      </figure>
+
+      <div class="equipe-col equipe-col-d revele" data-delai="2">
+        <blockquote class="equipe-citation">«&nbsp;Votre packaging, c'est votre premier vendeur. On le pense pour qu'il donne envie, en rayon comme sur Instagram.&nbsp;»
+          <footer>Yanis, responsable marketing</footer>
+        </blockquote>
+        <figure class="equipe-photo">
+          <img src="assets/img/equipe/yanis.webp?v=2" width="800" height="800" alt="Yanis, responsable marketing de Lably, compare des photos produit sur son téléphone et sur une planche imprimée" loading="lazy">
+        </figure>
+      </div>
+    </div>
+
+    <ul class="studio-engagements revele">
+      <li><strong>Chaque projet est validé</strong> par la direction artistique.</li>
+      <li><strong>Des graphistes sélectionnés sur test</strong>, sur un vrai brief d'étiquette.</li>
+      <li><strong>Pensé pour l'impression</strong>&nbsp;: formats, matières, contraintes techniques.</li>
+      <li><strong>Un interlocuteur</strong> du début à la fin.</li>
+    </ul>
   </div>
 </section>
 
@@ -774,7 +797,7 @@
   </div>
   <div class="wrap">
     <div class="final-carte final-dans-faq revele">
-      <h2>Votre packaging n'attend plus <span class="accent">que votre brief<span class="point-final">.</span></span></h2>
+      <h2>Votre packaging n'attend <span class="accent">plus que votre brief<span class="point-final">.</span></span></h2>
       <p class="chapo" style="margin-left: auto; margin-right: auto">Premier rendu sous 48&nbsp;h ouvrées. Prix fixe dès&nbsp;490&nbsp;€, remboursé si le premier concept ne vous plaît&nbsp;pas.</p>
       <!-- Choix direct de l'offre, sans remonter la page. TODO : mêmes liens de paiement Stripe que les cartes d'offres -->
       <div class="final-actions final-offres">

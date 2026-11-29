@@ -100,33 +100,55 @@
 })();
 
 /* Chat Brevo Conversations (gratuit), en bas à droite sur toutes les pages : le canal de contact principal.
-   Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget) entre les guillemets.
-   Tant qu'il est vide, une bulle provisoire occupe la même place et ouvre un email à bonjour@lably.fr. */
+   Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget, valeur de BrevoConversationsID) entre les guillemets.
+   - La bulle encre et corail du site reste le bouton du chat (option customWidgetButton : pas de bouton Brevo en plus).
+   - Le script Brevo n'est chargé qu'au premier clic sur la bulle ou sur un lien « dans le chat » :
+     aucun cookie ni requête vers Brevo avant que le visiteur s'en serve, et une page plus légère.
+   - Tant que l'identifiant est vide, la bulle et les liens ouvrent un email à bonjour@lably.fr. */
 (function (d, w, c) {
-  var ID = "";
+  var ID = "6b081efc60b39d8791066e3b"; // Brevo → Conversations → Paramètres → Widget de chat (installation manuelle)
   var MAIL = "mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging";
+  var ICONE = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>';
 
+  var bulle;
   if (ID) {
-    w.BrevoConversationsID = ID;
-    w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
-    var s = d.createElement("script");
-    s.async = true;
-    s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
-    if (d.head) d.head.appendChild(s);
+    bulle = d.createElement("button");
+    bulle.type = "button";
   } else {
-    var bulle = d.createElement("a");
-    bulle.className = "chat-bulle";
+    bulle = d.createElement("a");
     bulle.href = MAIL;
-    bulle.setAttribute("aria-label", "Discuter avec l'équipe Lably");
-    bulle.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>';
-    d.body.appendChild(bulle);
+  }
+  bulle.className = "chat-bulle";
+  bulle.setAttribute("aria-label", "Discuter avec l'équipe Lably");
+  bulle.innerHTML = ICONE;
+  d.body.appendChild(bulle);
+  if (!ID) return; // sans identifiant : la bulle et les liens « dans le chat » restent des liens email
+
+  var charge = false;
+  function ouvrir() {
+    if (!charge) {
+      charge = true;
+      w.BrevoConversationsID = ID;
+      w.BrevoConversationsSetup = {
+        customWidgetButton: ".chat-bulle", // notre bulle sert de bouton, Brevo n'ajoute pas le sien
+        language: "fr",
+        zIndex: 70,
+        colors: { buttonText: "#E2533A", buttonBg: "#111111", visitorBubbleBg: "#111111", agentBubbleBg: "#E9E6E0" }
+      };
+      w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
+      var s = d.createElement("script");
+      s.async = true;
+      s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
+      d.head.appendChild(s);
+    }
+    w[c]("openChat", true); // mis en file d'attente par Brevo tant que son script n'est pas prêt
   }
 
-  // Liens « Ouvrir le chat » / « dans le chat » : ouvrent le chat s'il est branché, sinon l'email (lien de secours)
+  // Premier clic sur la bulle : on charge le chat et on l'ouvre ; ensuite, Brevo gère la bulle lui-même
+  bulle.addEventListener("click", ouvrir, { once: true });
+  // Liens « Ouvrir le chat » / « dans le chat » : ouvrent le chat au lieu de l'email
   d.querySelectorAll("[data-ouvrir-chat]").forEach(function (lien) {
-    lien.addEventListener("click", function (e) {
-      if (ID && typeof w[c] === "function") { e.preventDefault(); w[c]("openChat", true); }
-    });
+    lien.addEventListener("click", function (e) { e.preventDefault(); ouvrir(); });
   });
 })(document, window, "BrevoConversations");
 

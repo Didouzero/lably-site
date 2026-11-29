@@ -29,7 +29,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612011300">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202611302330">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202612011610">
   <link rel="stylesheet" href="assets/css/precision.css?v=202611302330">
   <script type="importmap">
     { "imports": {
@@ -502,7 +502,7 @@
     </div>
 
     <!-- Les petites lignes rassurantes sous les offres : une seule carte, rangée de la même façon.
-         Paiement sécurisé : à afficher quand Stripe sera branché (retirer « hidden » sur la 4e ligne). -->
+         Dessous, le bloc « Paiement 100 % sécurisé » : uniquement les moyens réellement activés dans Stripe. -->
     <div class="offres-infos revele">
       <div class="info">
         <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10.2 4.6-1.4 8-5.2 8-10.2v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.4 12 2.5 2.5 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -516,10 +516,18 @@
         <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M17 6.5A7 7 0 1 0 17 17.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 10.5h9M4.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
         <div><h3>Le prix affiché est le prix payé</h3><p>TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI.</p></div>
       </div>
-      <div class="info" hidden>
-        <span class="info-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-        <div><h3>Paiement 100&nbsp;% sécurisé</h3><p>CB, Visa, Mastercard, Apple&nbsp;Pay, Google&nbsp;Pay. Paiement chiffré, traité par&nbsp;Stripe.</p></div>
-      </div>
+    </div>
+    <div class="paiement-securise revele">
+      <p class="paiement-titre"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Paiement 100&nbsp;% sécurisé</p>
+      <ul class="paiement-logos" aria-label="Moyens de paiement acceptés">
+        <li><svg viewBox="0 0 50 16" width="44" height="14" role="img" aria-label="Visa"><text x="25" y="13.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" font-style="italic" letter-spacing="-0.4" fill="#1A1F71">VISA</text></svg></li>
+        <li><svg viewBox="0 0 40 24" width="40" height="24" role="img" aria-label="Mastercard"><circle cx="14" cy="12" r="9" fill="#EB001B"/><circle cx="26" cy="12" r="9" fill="#F79E1B"/><path d="M20 5.29a9 9 0 0 1 0 13.42 9 9 0 0 1 0-13.42z" fill="#FF5F00"/></svg></li>
+        <li><svg viewBox="0 0 34 24" width="31" height="22" role="img" aria-label="American Express"><rect width="34" height="24" rx="3" fill="#2E77BC"/><text x="17" y="15.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="800" letter-spacing="0.2" fill="#FFFFFF">AMEX</text></svg></li>
+        <li><svg viewBox="0 0 46 20" width="46" height="20" role="img" aria-label="Apple Pay"><path d="M11.3 10.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.4-2.5-1.4-1.1-.1-2.1.6-2.6.6-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.8-1.3 2.2-.3 5.5.9 7.3.6.9 1.3 1.9 2.3 1.8.9 0 1.2-.6 2.3-.6 1.1 0 1.4.6 2.3.6 1 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1 0 0-1.9-.7-2.2-3zM9.5 5.1c.5-.6.8-1.4.7-2.3-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.7-.4 2.2-1z" fill="#000"/><text x="16" y="15.3" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#000">Pay</text></svg></li>
+        <li><svg viewBox="0 0 84 20" width="78" height="19" role="img" aria-label="Google Pay"><text x="0" y="15" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700"><tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC04">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan></text><text x="84" y="15" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#5F6368">Pay</text></svg></li>
+        <li><svg viewBox="0 0 44 18" width="42" height="17" role="img" aria-label="Stripe"><text x="22" y="14" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.6" fill="#635BFF">stripe</text></svg></li>
+      </ul>
+      <p class="paiement-note">Paiement chiffré, traité par Stripe. Vos coordonnées bancaires ne passent jamais par&nbsp;Lably.</p>
     </div>
   </div>
 </section>
@@ -719,7 +727,7 @@
         <figure class="equipe-photo">
           <img src="assets/img/equipe/da-portrait.webp?v=1" width="800" height="1000" alt="Camille, directrice artistique de Lably" loading="lazy">
         </figure>
-        <blockquote class="equipe-citation">«&nbsp;Une IA générative sait faire joli. Mais elle n'a pas encore cette créativité et cette précision qui font la différence. C'est tout notre&nbsp;travail.&nbsp;»
+        <blockquote class="equipe-citation">«&nbsp;Une IA générative sait faire joli. Mais elle n'a pas encore cette créativité et cette précision qui font la&nbsp;différence.&nbsp;»
           <footer>Camille, directrice artistique</footer>
         </blockquote>
       </div>
@@ -814,7 +822,7 @@
       </details>
       <details>
         <summary>Je peux vous parler avant de commander&nbsp;?</summary>
-        <div class="reponse"><p>Bien sûr. Écrivez-nous <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite de la page, ou à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>&nbsp;: Dimitri ou Camille vous répond par écrit pendant les heures d'ouverture, avec nos conseils. Pas d'appel commercial, promis.</p></div>
+        <div class="reponse"><p>Bien sûr. Écrivez-nous <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>, en bas à droite de la page, ou à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>&nbsp;: Camille vous répond par écrit pendant les heures d'ouverture, avec nos conseils. Pas d'appel commercial, promis.</p></div>
       </details>
       <!-- Les 6 premières questions sont visibles, les autres s'affichent d'un clic (benefices.js). Sans JavaScript, tout reste affiché. -->
       <button type="button" class="btn btn-contour faq-toutes" data-visibles="6" hidden>Voir toutes les questions <span class="fleche" aria-hidden="true">↓</span></button>
@@ -834,7 +842,7 @@
       <!-- Le visiteur hésitant veut parler à quelqu'un, pas recevoir un PDF -->
       <div class="final-parler">
         <p class="final-parler-titre">Pas encore prêt&nbsp;? Parlons de votre projet.</p>
-        <p>Posez vos questions dans le chat&nbsp;: Dimitri ou Camille vous y répondra personnellement pendant les heures d'ouverture.</p>
+        <p>Posez vos questions dans le chat&nbsp;: Camille vous y répondra personnellement pendant les heures d'ouverture.</p>
         <a class="btn btn-clair" href="mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging" data-ouvrir-chat>Ouvrir le chat <span class="fleche" aria-hidden="true">→</span></a>
       </div>
 
@@ -893,14 +901,14 @@
     </div>
     <div class="pied-bas">
       <span>© 2026 Lably. Tous droits réservés.</span>
-      <span>Fait en France · TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI</span><!-- Remettre « Paiement sécurisé » quand Stripe sera branché -->
+      <span>Fait en France · Paiement sécurisé par Stripe · TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=202612011400"></script>
+<script src="assets/js/site.js?v=202612011500"></script>
 <script src="assets/js/precision.js?v=202611302130"></script>
-<script src="assets/js/benefices.js?v=202611302300"></script>
+<script src="assets/js/benefices.js?v=202612011600"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>
 </body>
 </html>

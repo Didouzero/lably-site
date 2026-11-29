@@ -233,14 +233,39 @@ function lablyPoints(bande, points) {
   maj();
 })();
 
-/* En attendant le paiement en ligne : les boutons « Choisir … » mènent à la liste d'attente. */
+/* Liens de paiement Stripe des boutons « Choisir … » (cartes d'offres et appel final).
+   « test » ne sert qu'en local (localhost), pour essayer le parcours sans rien encaisser.
+   « enLigne » : liens réels (compte Stripe vérifié le 29/11/2026), utilisés sur lably.fr.
+   Si un lien est vidé, son bouton reprend la liste d'attente (bloc suivant). */
+(() => {
+  const PAIEMENT = {
+    test: {
+      Solo: "https://buy.stripe.com/test_5kQdR86lr2kL0pW0a8bsc00",
+      Gamme: "https://buy.stripe.com/test_8x24gyh053oPfkQ2igbsc01",
+      Signature: "https://buy.stripe.com/test_28E7sKdNT2kL4Gc2igbsc02",
+    },
+    enLigne: {
+      Solo: "https://buy.stripe.com/5kQdR86lr2kL0pW0a8bsc00",
+      Gamme: "https://buy.stripe.com/8x24gyh053oPfkQ2igbsc01",
+      Signature: "https://buy.stripe.com/28E7sKdNT2kL4Gc2igbsc02",
+    },
+  };
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const liens = local ? PAIEMENT.test : PAIEMENT.enLigne;
+  document.querySelectorAll("[data-offre]").forEach((b) => {
+    const url = liens[b.dataset.offre];
+    if (url) { b.href = url; b.dataset.paiement = ""; }
+  });
+})();
+
+/* En attendant le paiement en ligne : les boutons « Choisir … » sans lien Stripe mènent à la liste d'attente. */
 (() => {
   const form = document.getElementById("liste-attente");
   if (!form) return;
   const intro = form.querySelector(".final-email-intro");
   const champ = form.querySelector('input[type="email"]');
   const envoyer = form.querySelector('button[type="submit"]');
-  document.querySelectorAll("[data-offre]").forEach((b) =>
+  document.querySelectorAll("[data-offre]:not([data-paiement])").forEach((b) =>
     b.addEventListener("click", () => {
       // Le formulaire (caché par défaut) remplace le bloc « Parlons de votre projet » avant que le lien n'y fasse défiler
       form.hidden = false;

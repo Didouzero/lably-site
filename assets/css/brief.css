@@ -38,3 +38,35 @@
   .brief-prepa li { padding: 14px 16px; }
   .brief-formulaire { margin-top: 28px; padding: 20px 14px 16px; border-radius: 18px; }
 }
+
+/* Offre client fondateur (?source=fondateur) : la valeur barrée, puis « Offert » */
+.brief-fondateur {
+  margin-top: 32px; padding: 26px 28px 22px; border-radius: 22px; background: var(--blanc);
+  box-shadow: inset 0 0 0 1.5px var(--corail), 0 28px 56px -36px rgba(17, 17, 17, .28);
+}
+.brief-fondateur[hidden] { display: none; }
+.fondateur-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.fondateur-surtitre { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--corail-fonce); }
+.brief-fondateur h2 { margin: 0; font-size: clamp(24px, 3vw, 30px); letter-spacing: -0.02em; }
+.fondateur-prix { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 22px; white-space: nowrap; }
+.fondateur-prix s { color: var(--gris-clair); text-decoration-thickness: 2px; }
+.fondateur-prix strong {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--corail-bouton); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+}
+.fondateur-liste {
+  list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 1px solid var(--pierre);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; font-size: 15px;
+}
+.fondateur-liste li { position: relative; padding-left: 26px; }
+.fondateur-liste li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--corail-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23C9442D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.fondateur-note { margin: 18px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--gris); text-wrap: pretty; }
+@media (max-width: 720px) {
+  .brief-fondateur { margin-top: 24px; padding: 20px 18px 18px; border-radius: 18px; }
+  .fondateur-liste { grid-template-columns: 1fr; gap: 8px; }
+  .fondateur-prix { font-size: 19px; }
+  .fondateur-prix strong { font-size: 17px; }
+}

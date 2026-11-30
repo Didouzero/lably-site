@@ -10,7 +10,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612011400">
-  <link rel="stylesheet" href="assets/css/brief.css?v=202611291900">
+  <link rel="stylesheet" href="assets/css/brief.css?v=202612011500">
 </head>
 <body>
 
@@ -40,6 +40,27 @@
     <h1><span class="ligne">Votre packaging</span> <span class="accent">commence ici.</span></h1>
     <p class="chapo">Ce brief nous donne tout ce qu'il faut pour dessiner votre packaging. Comptez 15&nbsp;minutes. Votre premier concept arrive sous 48&nbsp;heures ouvrées après son envoi.</p>
 
+    <!-- Offre client fondateur : affichée seulement avec ?source=fondateur (lien envoyé à la main, projet offert) -->
+    <section class="brief-fondateur" hidden aria-label="Votre offre client fondateur">
+      <div class="fondateur-tete">
+        <div>
+          <p class="fondateur-surtitre">Votre offre client fondateur</p>
+          <h2>Solo + 1 boîte assortie</h2>
+        </div>
+        <p class="fondateur-prix"><s>880&nbsp;€</s> <strong>Offert</strong></p>
+      </div>
+      <ul class="fondateur-liste">
+        <li>1 étiquette face + dos</li>
+        <li>1 boîte assortie</li>
+        <li>3 photos produit</li>
+        <li>Rendu 3D</li>
+        <li>Fichiers prêts pour l'imprimeur</li>
+        <li>Premier concept sous 48&nbsp;h ouvrées</li>
+        <li>2 séries de corrections</li>
+        <li>Guide d'impression</li>
+      </ul>
+      <p class="fondateur-note">Valeur&nbsp;: Solo 490&nbsp;€ + boîte assortie 390&nbsp;€. Vous ne payez rien. Seule contrepartie&nbsp;: nous pourrons montrer votre packaging dans nos réalisations, une fois votre produit lancé.</p>
+    </section>
     <ul class="brief-prepa" aria-label="À avoir sous la main">
       <li><strong>Vos textes</strong>Nom du produit, ingrédients, mentions obligatoires.</li>
       <li><strong>Votre logo</strong>Si vous en avez un. Sinon, on compose le nom de votre marque.</li>
@@ -96,8 +117,11 @@
 <script>
 /* Formulaire de brief (Tally). FORMULAIRE = identifiant du formulaire (tally.so/r/XXXXXX). */
 (function () {
-  var FORMULAIRE = "RWP6yJ";
   var p = new URLSearchParams(location.search);
+  // Clients fondateurs : formulaire dédié (Solo + 1 boîte, sans choix d'offre) et carte « Offert »
+  var fondateur = p.get("source") === "fondateur";
+  var FORMULAIRE = fondateur ? "GelGzz" : "RWP6yJ";
+  if (fondateur) document.querySelector(".brief-fondateur").hidden = false;
   var cadre = document.querySelector(".brief-formulaire iframe");
   var secours = document.querySelector(".brief-secours a");
 

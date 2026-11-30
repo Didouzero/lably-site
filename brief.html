@@ -108,7 +108,8 @@
 
   // Champs cachés transmis à Tally
   var champs = new URLSearchParams();
-  ["offre", "session"].forEach(function (k) { if (p.get(k)) champs.set(k, p.get(k)); });
+  // source=fondateur : lien envoyé à la main aux clients fondateurs (projet offert, sans paiement Stripe)
+  ["offre", "session", "source"].forEach(function (k) { if (p.get(k)) champs.set(k, p.get(k)); });
   var q = champs.toString();
   cadre.dataset.tallySrc = "https://tally.so/embed/" + FORMULAIRE +
     "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" + (q ? "&" + q : "");

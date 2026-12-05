@@ -5,8 +5,17 @@
    - Événements envoyés : PageView (chaque page), ViewContent (le visiteur arrive aux offres),
      InitiateCheckout (clic sur « Choisir … », avec le montant), Contact (ouverture du chat),
      Purchase (arrivée sur le brief après un paiement Stripe, avec le montant, une seule fois par paiement).
-   - En local (localhost), rien ne part chez Meta : les événements sont seulement écrits dans la console. */
+   - En local (localhost), rien ne part chez Meta : les événements sont seulement écrits dans la console.
+
+   Statistiques de visite Umami (sans cookie, sans donnée personnelle, exemptées de consentement par la CNIL
+   quand elles servent seulement à mesurer l'audience du site) : elles comptent TOUS les visiteurs, même ceux
+   qui refusent le bandeau. Pages vues (avec les utm_* des pubs) + événements : bandeau-affiche, bandeau-accepte,
+   bandeau-refuse, offres-vues, choisir-offre, chat-ouvert, paiement-recu.
+   - UMAMI.site vide = rien n'est chargé. Identifiant et adresse du script : tableau de bord Umami → Websites.
+   - fbclid, gclid et l'identifiant de paiement Stripe (session) sont retirés des adresses avant envoi.
+   - « Ne plus être compté » (page Confidentialité) pose umami.disabled dans le navigateur. */
 (function (d, w) {
+  var UMAMI = { script: "https://cloud.umami.is/script.js", site: "147fbc98-5e56-4453-ac3b-a18575167cc6", hote: "" };
   var PIXEL = "1148094511268016";
   var CLE = "lably-consentement";
   var SIX_MOIS = 182 * 24 * 3600 * 1000;
@@ -24,6 +33,60 @@
   function garderChoix(choix) {
     try { localStorage.setItem(CLE, JSON.stringify({ choix: choix, date: Date.now() })); } catch (e) {}
   }
+
+  /* ---------- Statistiques Umami (sans cookie) ---------- */
+  var statsAttente = []; // événements survenus avant le chargement du script Umami
+  function stat(nom, donnees) {
+    if (LOCAL) { console.info("[stats]", nom, donnees || {}); return; }
+    if (!UMAMI.site) return;
+    if (w.umami && w.umami.track) w.umami.track(nom, donnees);
+    else if (statsAttente) statsAttente.push([nom, donnees]);
+  }
+  // Retire des adresses ce qui identifie une personne ou un paiement
+  function nettoyer(adresse) {
+    if (!adresse) return adresse;
+    try {
+      var u = new URL(adresse, location.origin);
+      ["fbclid", "gclid", "session"].forEach(function (p) { u.searchParams.delete(p); });
+      return /^https?:/.test(adresse) ? u.href : u.pathname + u.search + u.hash;
+    } catch (e) { return adresse; }
+  }
+  w.lablyStatsAvantEnvoi = function (type, donnees) {
+    if (donnees) { donnees.url = nettoyer(donnees.url); donnees.referrer = nettoyer(donnees.referrer); }
+    return donnees;
+  };
+  if (!LOCAL && UMAMI.site) {
+    var s = d.createElement("script");
+    s.defer = true;
+    s.src = UMAMI.script;
+    s.setAttribute("data-website-id", UMAMI.site);
+    s.setAttribute("data-domains", "lably.fr,www.lably.fr");
+    s.setAttribute("data-before-send", "lablyStatsAvantEnvoi");
+    if (UMAMI.hote) s.setAttribute("data-host-url", UMAMI.hote);
+    s.onload = function () {
+      var liste = statsAttente; statsAttente = null;
+      if (w.umami && w.umami.track) liste.forEach(function (e) { w.umami.track(e[0], e[1]); });
+    };
+    d.head.appendChild(s);
+  }
+  // Lien « Ne plus être compté » (page Confidentialité)
+  d.querySelectorAll("[data-ne-pas-compter]").forEach(function (lien) {
+    function etat() {
+      var exclu = false;
+      try { exclu = !!localStorage.getItem("umami.disabled"); } catch (e) {}
+      lien.textContent = exclu ? "Vous n’êtes plus compté sur ce navigateur. Être de nouveau compté" : "Ne plus être compté sur ce navigateur";
+      return exclu;
+    }
+    etat();
+    lien.addEventListener("click", function (e) {
+      e.preventDefault();
+      try {
+        if (etat()) localStorage.removeItem("umami.disabled");
+        else localStorage.setItem("umami.disabled", "1");
+      } catch (err) {}
+      etat();
+    });
+  });
 
   var choix = lireChoix();
   var actif = false;
@@ -63,6 +126,7 @@
   var bandeau;
   function fermerBandeau() { if (bandeau) { bandeau.hidden = true; } }
   function decider(c) {
+    stat(c === "oui" ? "bandeau-accepte" : "bandeau-refuse");
     choix = c;
     garderChoix(c);
     fermerBandeau();
@@ -106,7 +170,7 @@
   });
 
   if (choix === "oui") demarrer();
-  else if (choix === null) afficherBandeau();
+  else if (choix === null) { afficherBandeau(); stat("bandeau-affiche"); }
 
   /* ---------- Événements ---------- */
 
@@ -116,6 +180,7 @@
     var vu = new IntersectionObserver(function (entrees) {
       if (!entrees[0].isIntersecting) return;
       vu.disconnect();
+      stat("offres-vues");
       mesurer("ViewContent", { content_name: "Offres et prix", content_category: "Packaging" });
     }, { threshold: 0.2 });
     vu.observe(offres);
@@ -135,6 +200,7 @@
       var n = nombreOptions(b);
       var valeur = p[0] + n * p[1];
       try { localStorage.setItem("lably-panier", JSON.stringify({ offre: offre, valeur: valeur, date: Date.now() })); } catch (err) {}
+      stat("choisir-offre", { offre: offre, montant: valeur });
       mesurer("InitiateCheckout", { value: valeur, currency: "EUR", content_name: offre, num_items: 1 + n });
       // Laisse 0,2 s au pixel pour partir avant de quitter la page pour Stripe
       if (actif && !LOCAL && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
@@ -146,7 +212,7 @@
 
   // Contact : ouverture du chat (bulle ou liens « dans le chat »)
   var contactEnvoye = false;
-  function contact() { if (!contactEnvoye) { contactEnvoye = true; mesurer("Contact", { content_name: "Chat" }); } }
+  function contact() { if (!contactEnvoye) { contactEnvoye = true; stat("chat-ouvert"); mesurer("Contact", { content_name: "Chat" }); } }
   d.addEventListener("click", function (e) {
     if (e.target.closest(".chat-bulle, [data-ouvrir-chat]")) contact();
   }, true);
@@ -167,6 +233,7 @@
       } catch (err) {}
       deja.push(session);
       try { localStorage.setItem("lably-achats", JSON.stringify(deja.slice(-20))); } catch (err) {}
+      stat("paiement-recu", { offre: offre, montant: valeur });
       // eventID = identifiant du paiement Stripe : évite les doublons si l'achat est aussi envoyé côté serveur plus tard
       mesurer("Purchase", { value: valeur, currency: "EUR", content_name: offre }, { eventID: session });
     }

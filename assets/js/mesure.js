@@ -84,9 +84,9 @@
       bandeau = d.createElement("div");
       bandeau.className = "consentement";
       bandeau.setAttribute("role", "dialog");
-      bandeau.setAttribute("aria-label", "Cookies de mesure");
+      bandeau.setAttribute("aria-label", "Cookies publicitaires de Meta");
       bandeau.innerHTML =
-        '<p><strong>Cookies de mesure.</strong> Avec votre accord, nous mesurons l’efficacité de nos publicités (pixel Meta). Rien n’est déposé si vous refusez. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
+        '<p><strong>Un coup de pouce ?</strong> Si vous acceptez, Meta nous indique quelle publicité vous a amené ici. Ça nous aide à ne montrer nos pubs qu’aux personnes concernées. Rien n’est déposé si vous refusez. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
         '<div class="consentement-boutons">' +
         '<button type="button" class="consentement-btn" data-choix="non">Refuser</button>' +
         '<button type="button" class="consentement-btn" data-choix="oui">Accepter</button>' +

@@ -69,6 +69,27 @@
     };
     d.head.appendChild(s);
   }
+  // Repères de lecture (06/12/2026) : jusqu'où le visiteur descend (25/50/75/100 % de la page)
+  // et combien de temps il reste, page visible seulement (15 s, 30 s, 1 min, 3 min). Une fois chacun par page.
+  (function () {
+    var paliers = [25, 50, 75, 100], vus = {};
+    function defilement() {
+      var h = d.documentElement.scrollHeight - w.innerHeight;
+      var p = h > 0 ? (w.scrollY / h) * 100 : 100;
+      paliers.forEach(function (n) {
+        if (!vus[n] && p >= n - 1) { vus[n] = true; stat("defile-" + n); }
+      });
+    }
+    w.addEventListener("scroll", defilement, { passive: true });
+    var secondes = 0, reperes = { 15: "temps-15s", 30: "temps-30s", 60: "temps-1min", 180: "temps-3min" };
+    var minuteur = setInterval(function () {
+      if (d.visibilityState !== "visible") return;
+      secondes++;
+      if (reperes[secondes]) stat(reperes[secondes]);
+      if (secondes >= 180) clearInterval(minuteur);
+    }, 1000);
+  })();
+
   // Lien « Ne plus être compté » (page Confidentialité)
   d.querySelectorAll("[data-ne-pas-compter]").forEach(function (lien) {
     function etat() {

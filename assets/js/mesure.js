@@ -145,7 +145,7 @@
 
   /* ---------- Bandeau de consentement ---------- */
   var bandeau;
-  function fermerBandeau() { if (bandeau) { bandeau.hidden = true; } }
+  function fermerBandeau() { if (bandeau) { bandeau.hidden = true; d.documentElement.classList.remove("consentement-ouvert"); } }
   function decider(c) {
     stat(c === "oui" ? "bandeau-accepte" : "bandeau-refuse");
     choix = c;
@@ -164,18 +164,20 @@
       }
     }
   }
+  // Fenêtre centrée (ordi) ou panneau en bas (mobile) sur un voile léger : le visiteur répond avant de
+  // continuer. « Refuser » et « Accepter » restent strictement identiques (recommandation CNIL).
   function afficherBandeau() {
     if (!bandeau) {
       bandeau = d.createElement("div");
       bandeau.className = "consentement";
-      bandeau.setAttribute("role", "dialog");
-      bandeau.setAttribute("aria-label", "Cookies publicitaires de Meta");
       bandeau.innerHTML =
-        '<p><strong>Un coup de pouce ?</strong> Si vous acceptez, Meta nous indique quelle publicité vous a amené ici. Ça nous aide à ne montrer nos pubs qu’aux personnes concernées. Rien n’est déposé si vous refusez. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
+        '<div class="consentement-carte" role="dialog" aria-modal="true" aria-labelledby="consentement-titre">' +
+        '<p class="consentement-titre" id="consentement-titre">Un coup de pouce ?</p>' +
+        '<p>Si vous acceptez, Meta nous indique quelle publicité vous a amené ici. Ça nous aide à ne montrer nos pubs qu’aux personnes concernées. Rien n’est déposé si vous refusez. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
         '<div class="consentement-boutons">' +
         '<button type="button" class="consentement-btn" data-choix="non">Refuser</button>' +
         '<button type="button" class="consentement-btn" data-choix="oui">Accepter</button>' +
-        "</div>";
+        "</div></div>";
       bandeau.addEventListener("click", function (e) {
         var b = e.target.closest("[data-choix]");
         if (b) decider(b.dataset.choix);
@@ -183,6 +185,9 @@
       d.body.appendChild(bandeau);
     }
     bandeau.hidden = false;
+    d.documentElement.classList.add("consentement-ouvert");
+    var premier = bandeau.querySelector(".consentement-btn");
+    if (premier) premier.focus({ preventScroll: true });
   }
 
   // Lien « Cookies » du pied de page : rouvre le bandeau
@@ -191,7 +196,10 @@
   });
 
   if (choix === "oui") demarrer();
-  else if (choix === null) { afficherBandeau(); stat("bandeau-affiche"); }
+  else if (choix === null) {
+    // Petit délai : le visiteur voit d’abord le haut de page (logo, titre) avant la question
+    setTimeout(function () { if (choix === null) { afficherBandeau(); stat("bandeau-affiche"); } }, 1200);
+  }
 
   /* ---------- Événements ---------- */
 

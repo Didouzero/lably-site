@@ -299,30 +299,51 @@ section { position: relative; }
 @media (max-width: 560px) { .chat-bulle { right: 16px; bottom: 16px; width: 52px; height: 52px; } }
 
 /* ---------- Bandeau de consentement (pixel Meta, assets/js/mesure.js) ----------
-   En bas à gauche sur ordi (la bulle du chat reste visible à droite), pleine largeur sur mobile.
+   Fenêtre centrée sur un voile léger (ordi), panneau en bas d'écran (mobile) : le visiteur répond avant
+   de continuer (avant le 07/12/2026, petite carte discrète ignorée par ~85 % des visiteurs).
    « Refuser » et « Accepter » ont exactement le même poids visuel (recommandation CNIL). */
 .consentement {
-  position: fixed; left: 22px; bottom: 22px; z-index: 80;
-  width: min(440px, calc(100vw - 44px)); padding: 18px 18px 16px;
-  background: var(--blanc); color: var(--encre); border-radius: var(--rayon);
-  box-shadow: inset 0 0 0 1px var(--pierre-2), 0 24px 48px -24px rgba(17,17,17,.35);
-  font-size: 14px; line-height: 1.5;
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 22px;
+  background: rgba(17,17,17,.42);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  animation: consentement-voile .35s ease both;
 }
 .consentement[hidden] { display: none; }
+.consentement-carte {
+  width: min(460px, 100%); padding: 26px 26px 22px;
+  background: var(--blanc); color: var(--encre); border-radius: var(--rayon);
+  box-shadow: 0 30px 70px -20px rgba(17,17,17,.45);
+  font-size: 15px; line-height: 1.55;
+  animation: consentement-carte .45s cubic-bezier(.2,.8,.2,1) both;
+}
 .consentement p { margin: 0; color: var(--gris); text-wrap: pretty; }
-.consentement p strong { color: var(--encre); font-weight: 600; }
+.consentement .consentement-titre {
+  margin-bottom: 8px; color: var(--encre);
+  font-family: "Inter Display", Inter, sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -.015em;
+}
 .consentement a { color: var(--encre); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--pierre-2); }
-.consentement-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.consentement-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .consentement-btn {
-  font: inherit; font-weight: 600; font-size: 14.5px; padding: 11px 14px; border-radius: 999px; cursor: pointer;
-  background: var(--fond); color: var(--encre); border: 0; box-shadow: inset 0 0 0 1px var(--pierre-2);
+  font: inherit; font-weight: 600; font-size: 15px; padding: 13px 14px; border-radius: 999px; cursor: pointer;
+  background: var(--encre); color: var(--fond); border: 0;
   transition: background .2s ease;
 }
-.consentement-btn:hover { background: var(--pierre); }
+.consentement-btn:hover { background: #2a2a28; }
 .consentement-btn:focus-visible { outline: 2px solid var(--corail); outline-offset: 2px; }
+html.consentement-ouvert, html.consentement-ouvert body { overflow: hidden; }
+@keyframes consentement-voile { from { opacity: 0; } }
+@keyframes consentement-carte { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 @media (max-width: 560px) {
-  .consentement { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 16px 16px 14px; font-size: 13.5px; }
+  .consentement { place-items: end stretch; padding: 0; }
+  .consentement-carte {
+    width: auto; padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+    border-radius: var(--rayon) var(--rayon) 0 0; font-size: 14.5px;
+  }
+  .consentement .consentement-titre { font-size: 19px; }
+  @keyframes consentement-carte { from { transform: translateY(100%); } }
 }
+@media (prefers-reduced-motion: reduce) { .consentement, .consentement-carte { animation: none; } }
 /* Lien « Cookies » du pied de page */
 .pied-bas [data-cookies] { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(140,135,126,.5); }
 

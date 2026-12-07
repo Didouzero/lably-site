@@ -122,6 +122,19 @@
   bulle.setAttribute("aria-label", "Discuter avec l'équipe Lably");
   bulle.innerHTML = ICONE;
   d.body.appendChild(bulle);
+  // Mobile : la bulle se retire quand on descend, revient quand on remonte ou après 1,2 s sans défiler
+  (function () {
+    var dernier = window.scrollY, minuterie;
+    window.addEventListener("scroll", function () {
+      if (window.innerWidth > 560) return;
+      var y = window.scrollY;
+      if (y > dernier + 4 && y > 200) bulle.classList.add("cachee");
+      else if (y < dernier - 4) bulle.classList.remove("cachee");
+      dernier = y;
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { bulle.classList.remove("cachee"); }, 1200);
+    }, { passive: true });
+  })();
   if (!ID) return; // sans identifiant : la bulle et les liens « dans le chat » restent des liens email
 
   var charge = false;

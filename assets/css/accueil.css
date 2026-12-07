@@ -917,3 +917,6 @@
   .hero-preuves { margin-top: 14px; }
 }
 
+/* Réalisations sur mobile (07/12/2026) : les vignettes face/dos sous Tamaro doublent les boutons Face / 3/4 / Dos de la 3D */
+@media (max-width: 560px) { .vitrine-faces { display: none; } }
+

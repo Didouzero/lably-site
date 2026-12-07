@@ -62,29 +62,53 @@ function lablyPoints(bande, points) {
   }, { threshold: 0.4 }).observe(tuile);
 })();
 
-/* Section contenants : onglets par catégorie ; sur chaque contenant, le packaging
-   fini s'imprime par-dessus son gabarit à l'apparition (survol ou toucher = gabarit). */
+/* Section contenants : onglets par catégorie ; sur chaque contenant, le packaging fini s'imprime
+   par-dessus son gabarit quand la carte arrive à l'écran, puis l'animation se rejoue toute seule
+   (packaging fini ~3 s, gabarit ~1,7 s) tant que la carte est visible, pour qu'on comprenne qu'il y a
+   un gabarit dessous (07/12/2026 : sur mobile, on arrivait sur des cartes déjà imprimées sans rien voir).
+   Survol ou toucher : le visiteur prend la main et la boucle s'arrête pour cette carte. */
 (() => {
   const bloc = document.querySelector(".contenants");
   if (!bloc) return;
   const onglets = [...bloc.querySelectorAll('[role="tab"]')];
   const etageres = [...bloc.querySelectorAll(".etagere")];
+  const cartes = [...bloc.querySelectorAll(".contenant")];
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let vu = false;
+  const tactile = !window.matchMedia("(hover: hover)").matches;
+  const etat = new Map(); // carte -> { visible, minuteur, main (le visiteur a pris la main) }
+  cartes.forEach((c) => etat.set(c, { visible: false, minuteur: 0, main: false }));
 
-  let minuteurs = [];
-  const coller = (c) => { c.classList.add("imprime"); };
-  const collerTout = (etagere) => {
-    // Onglets changés très vite : on annule les impressions encore en attente de l'onglet précédent
-    minuteurs.forEach(clearTimeout);
-    const items = [...etagere.querySelectorAll(".contenant")];
-    items.forEach((c) => c.classList.remove("imprime", "voir-gabarit"));
-    // L'étagère réapparaît : on repart du gabarit sans rejouer la marche arrière
-    items.forEach((c) => { c.style.transition = "none"; c.style.setProperty("--imp", "0"); });
-    void etagere.offsetWidth;
-    items.forEach((c) => { c.style.transition = ""; c.style.removeProperty("--imp"); });
-    minuteurs = items.map((c, i) => setTimeout(() => coller(c), calme ? 0 : 300 + i * 320));
+  const remettreAuGabarit = (c) => {
+    const e = etat.get(c);
+    clearTimeout(e.minuteur);
+    c.classList.remove("imprime", "voir-gabarit");
+    c.style.transition = "none"; c.style.setProperty("--imp", "0");
+    void c.offsetWidth;
+    c.style.transition = ""; c.style.removeProperty("--imp");
   };
+  // Boucle d'une carte : imprimer, laisser voir, revenir au gabarit, recommencer
+  const boucle = (c, delai) => {
+    const e = etat.get(c);
+    clearTimeout(e.minuteur);
+    if (!e.visible || e.main) return;
+    e.minuteur = setTimeout(() => {
+      if (!e.visible || e.main) return;
+      if (!c.classList.contains("imprime")) { c.classList.add("imprime"); c.classList.remove("voir-gabarit"); boucle(c, 1300 + 3000); return; }
+      if (calme) return; // mouvement réduit : on imprime une fois, sans boucle
+      if (c.classList.contains("voir-gabarit")) { c.classList.remove("voir-gabarit"); boucle(c, 1300 + 3000); }
+      else { c.classList.add("voir-gabarit"); boucle(c, 1300 + 1700); }
+    }, delai);
+  };
+
+  const vue = new IntersectionObserver((entrees) => {
+    entrees.forEach(({ target: c, isIntersecting }) => {
+      const e = etat.get(c);
+      e.visible = isIntersecting;
+      if (isIntersecting) boucle(c, c.classList.contains("imprime") ? 1500 : 350);
+      else clearTimeout(e.minuteur);
+    });
+  }, { threshold: 0.6 });
+  cartes.forEach((c) => vue.observe(c));
 
   const choisir = (onglet, focus) => {
     onglets.forEach((o) => {
@@ -94,10 +118,11 @@ function lablyPoints(bande, points) {
       document.getElementById(o.getAttribute("aria-controls")).hidden = !actif;
     });
     if (focus) onglet.focus();
-    if (vu) collerTout(document.getElementById(onglet.getAttribute("aria-controls")));
+    // Nouvel onglet : ses cartes repartent du gabarit et s'impriment à leur tour
+    const etagere = document.getElementById(onglet.getAttribute("aria-controls"));
+    etagere.querySelectorAll(".contenant").forEach((c, i) => { remettreAuGabarit(c); etat.get(c).main = false; });
     requestAnimationFrame(() => majPoints());
   };
-
   onglets.forEach((o, i) => {
     o.addEventListener("click", () => choisir(o));
     o.addEventListener("keydown", (e) => {
@@ -105,11 +130,17 @@ function lablyPoints(bande, points) {
       if (d) { e.preventDefault(); choisir(onglets[(i + d + onglets.length) % onglets.length], true); }
     });
   });
-  // Toucher (écrans sans survol) : bascule entre le packaging fini et son gabarit
-  const tactile = !window.matchMedia("(hover: hover)").matches;
-  bloc.querySelectorAll(".contenant").forEach((c) => c.addEventListener("click", () => {
-    if (tactile && c.classList.contains("imprime")) c.classList.toggle("voir-gabarit");
-  }));
+
+  cartes.forEach((c) => {
+    // Le visiteur prend la main : plus de boucle automatique sur cette carte
+    const prendreLaMain = () => { const e = etat.get(c); e.main = true; clearTimeout(e.minuteur); };
+    c.addEventListener("click", () => {
+      prendreLaMain();
+      if (!c.classList.contains("imprime")) { c.classList.add("imprime"); return; }
+      if (tactile) c.classList.toggle("voir-gabarit");
+    });
+    c.addEventListener("mouseenter", () => { if (!tactile) { prendreLaMain(); c.classList.add("imprime"); c.classList.remove("voir-gabarit"); } });
+  });
 
   // Mobile : points de pagination sous l'étagère visible (une carte = un point)
   const points = bloc.querySelector(".etagere-points");
@@ -117,12 +148,6 @@ function lablyPoints(bande, points) {
   etageres.forEach((x) => x.addEventListener("scroll", majPoints, { passive: true }));
   window.addEventListener("resize", majPoints, { passive: true });
   majPoints();
-
-  new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting) return;
-    vu = true; obs.disconnect();
-    collerTout(etageres.find((x) => !x.hidden));
-  }, { threshold: 0.35 }).observe(bloc);
 })();
 
 /* FAQ : chaque réponse s'ouvre et se referme en douceur (hauteur + fondu),

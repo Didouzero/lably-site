@@ -24,7 +24,7 @@
 }
 /* Sous les étapes : retour aux offres pour le visiteur convaincu.
    Il apparaît quand l'étape 04 (le fichier final) devient active ; sans animation, il est toujours visible. */
-.precision-cta { margin-top: 28px; }
+.precision-cta { margin-top: 28px; display: flex; justify-content: center; } /* centré (07/12/2026, demande de Dimitri) */
 .precision-cta .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .precision-cta .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
 .precision-cta .btn:hover .fleche { transform: translateY(-3px); }

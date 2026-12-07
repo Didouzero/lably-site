@@ -90,6 +90,36 @@
     }, 1000);
   })();
 
+  // Bandes qui défilent au doigt sur mobile (07/12/2026) : jusqu'à quelle carte le visiteur glisse.
+  // Envoie « glisse-benefices-2 », « -3 »… une seule fois par carte et par visite. Le carrousel du haut défile
+  // tout seul : il n'est pas mesuré. Sur ordi, ces bandes ne défilent pas, donc rien n'est envoyé.
+  (function () {
+    var bandes = [["benefices", ".bento"], ["realisations", ".realisations-grille.etiquettes"], ["contenants", ".etagere"]];
+    bandes.forEach(function (b) {
+      var vus = {}; // partagé entre les 3 étagères des contenants (une par onglet)
+      d.querySelectorAll(b[1]).forEach(function (bande) {
+      var attente;
+      bande.addEventListener("scroll", function () {
+        clearTimeout(attente);
+        attente = setTimeout(function () {
+          var cartes = [].filter.call(bande.children, function (c) { return c.offsetWidth > 0; });
+          if (cartes.length < 2) return;
+          var pas = cartes[1].offsetLeft - cartes[0].offsetLeft;
+          var n = Math.round(bande.scrollLeft / pas) + 1;
+          if (bande.scrollLeft >= bande.scrollWidth - bande.clientWidth - 4) n = cartes.length;
+          for (var i = 2; i <= Math.min(n, cartes.length); i++) {
+            if (!vus[i]) { vus[i] = true; stat("glisse-" + b[0] + "-" + i); }
+          }
+        }, 250);
+      }, { passive: true });
+      });
+    });
+    // Onglets des contenants (Compléments, Cosmétiques, Épicerie)
+    d.querySelectorAll('.onglets [role="tab"]').forEach(function (o) {
+      o.addEventListener("click", function () { stat("contenants-onglet", { onglet: o.textContent.trim() }); });
+    });
+  })();
+
   // Lien « Ne plus être compté » (page Confidentialité)
   d.querySelectorAll("[data-ne-pas-compter]").forEach(function (lien) {
     function etat() {

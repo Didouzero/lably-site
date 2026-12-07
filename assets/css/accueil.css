@@ -920,3 +920,15 @@
 /* Réalisations sur mobile (07/12/2026) : les vignettes face/dos sous Tamaro doublent les boutons Face / 3/4 / Dos de la 3D */
 @media (max-width: 560px) { .vitrine-faces { display: none; } }
 
+/* Visages de l'équipe au-dessus du titre du hero (07/12/2026) */
+.hero-equipe { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14.5px; font-weight: 500; color: var(--encre-2); }
+.hero-visages { display: inline-flex; }
+.hero-visages img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px var(--fond), 0 4px 10px -4px rgba(17,17,17,.35); }
+.hero-visages img + img { margin-left: -11px; }
+@media (max-width: 560px) {
+  .hero-equipe { gap: 8px; margin-bottom: 12px; font-size: min(13px, 3.5vw); white-space: nowrap; }
+  .hero-equipe .long { display: none; } /* « Une équipe derrière chaque packaging » : une seule ligne même à 320 px */
+  .hero-visages img { width: 30px; height: 30px; }
+  .hero-visages img + img { margin-left: -9px; }
+}
+

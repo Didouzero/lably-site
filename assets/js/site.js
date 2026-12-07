@@ -146,7 +146,7 @@
         customWidgetButton: ".chat-bulle", // notre bulle sert de bouton, Brevo n'ajoute pas le sien
         language: "fr",
         zIndex: 70,
-        // En-tête encre, texte blanc cassé (comme la pilule du logo) ; bulles : visiteur encre, Camille pierre
+        // En-tête encre, texte blanc cassé (comme la pilule du logo) ; bulles : visiteur encre, Yanis pierre
         colors: { buttonText: "#F6F5F2", buttonBg: "#111111", visitorBubbleBg: "#111111", agentBubbleBg: "#E9E6E0" }
       };
       w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };

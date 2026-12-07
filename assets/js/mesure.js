@@ -36,7 +36,22 @@
 
   /* ---------- Statistiques Umami (sans cookie) ---------- */
   var statsAttente = []; // événements survenus avant le chargement du script Umami
+  // Pub d'origine (07/12/2026) : le utm_content de l'adresse d'arrivée (ex. « meme-produit »), gardé pour
+  // toute la visite dans cet onglet (sessionStorage, effacé à la fermeture), y compris au retour de Stripe
+  // sur le brief. Ajouté à chaque événement sous « pub » pour comparer le comportement des visiteurs pub par pub.
+  // « aucune » = visiteur arrivé sans pub (direct, Instagram organique, Google…).
+  var PUB = (function () {
+    var cle = "lably-pub", v = null;
+    try { v = new URLSearchParams(location.search).get("utm_content"); } catch (e) {}
+    try {
+      if (v) sessionStorage.setItem(cle, v);
+      else v = sessionStorage.getItem(cle);
+    } catch (e) {}
+    return v ? String(v).slice(0, 40) : "aucune";
+  })();
   function stat(nom, donnees) {
+    donnees = donnees || {};
+    donnees.pub = PUB;
     if (LOCAL) { console.info("[stats]", nom, donnees || {}); return; }
     if (!UMAMI.site) return;
     if (w.umami && w.umami.track) w.umami.track(nom, donnees);

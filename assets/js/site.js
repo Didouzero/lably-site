@@ -77,7 +77,12 @@
         d.append("html_type", "simple");
         await fetch(FORM_ENDPOINT, { method: "POST", body: d, mode: "no-cors" });
         form.classList.add("envoye");
-        afficher("C'est noté ✓ On vous écrit très vite.", "ok");
+        // Formulaire avec un message de réussite à lui (checklist) : on l'affiche ; sinon le message général
+        const succes = form.querySelector(".succes");
+        if (succes) succes.hidden = false;
+        else afficher("C'est noté ✓ On vous écrit très vite.", "ok");
+        // Prévient mesure.js (Lead pour Meta, « checklist-inscription » pour Umami)
+        form.dispatchEvent(new CustomEvent("lably:inscription", { bubbles: true, detail: { source: form.dataset.source || "liste" } }));
       } catch (err) {
         afficher("Oups, ça n'est pas passé. Réessayez dans un instant.", "erreur");
         bouton.disabled = false;

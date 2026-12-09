@@ -248,7 +248,9 @@
 
   /* ---------- Événements ---------- */
 
-  // ViewContent : le visiteur arrive aux offres et prix
+  // ViewContent : le visiteur arrive aux offres et prix, c'est-à-dire quand le haut de la section passe
+  // le milieu de l'écran (09/12/2026). Avant : 20 % de la section visible d'un coup, impossible sur un
+  // téléphone standard depuis que la section fait ~3 800 px de haut (checklist comprise).
   var offres = d.getElementById("offres");
   if (offres && "IntersectionObserver" in w) {
     var vu = new IntersectionObserver(function (entrees) {
@@ -256,7 +258,7 @@
       vu.disconnect();
       stat("offres-vues");
       mesurer("ViewContent", { content_name: "Offres et prix", content_category: "Packaging" });
-    }, { threshold: 0.2 });
+    }, { rootMargin: "0px 0px -50% 0px", threshold: 0 });
     vu.observe(offres);
   }
 

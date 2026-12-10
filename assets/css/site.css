@@ -296,6 +296,20 @@ section { position: relative; }
 }
 .chat-bulle:hover { transform: scale(1.06); background: #262624; }
 .chat-bulle:focus-visible { outline: 2px solid var(--corail); outline-offset: 3px; }
+/* Ouverture du chat (10/12/2026) : un anneau corail tourne autour de la bulle le temps que la fenêtre arrive,
+   puis la fenêtre Brevo glisse vers le haut en fondu au lieu d'apparaître d'un bloc. */
+.chat-bulle.ouverture::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: var(--corail); border-right-color: var(--corail);
+  animation: chat-anneau .7s linear infinite;
+}
+@keyframes chat-anneau { to { transform: rotate(360deg); } }
+#brevo-conversations.brevo-conversations--expanded { animation: chat-fenetre .32s cubic-bezier(.2,.8,.2,1); transform-origin: bottom right; }
+@keyframes chat-fenetre { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .chat-bulle.ouverture::after { animation: none; }
+  #brevo-conversations.brevo-conversations--expanded { animation: none; }
+}
 @media (max-width: 560px) {
   .chat-bulle { right: 16px; bottom: 16px; width: 52px; height: 52px; transition: transform .3s ease, opacity .3s ease, background .2s ease; }
   /* Mobile (07/12/2026) : la bulle se retire pendant qu'on descend (elle cachait le bord droit des textes)

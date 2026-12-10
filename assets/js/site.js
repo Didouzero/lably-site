@@ -107,8 +107,8 @@
 /* Chat Brevo Conversations (gratuit), en bas à droite sur toutes les pages : le canal de contact principal.
    Coller l'identifiant du chat (Brevo → Conversations → Paramètres → Widget, valeur de BrevoConversationsID) entre les guillemets.
    - La bulle encre et corail du site reste le bouton du chat (option customWidgetButton : pas de bouton Brevo en plus).
-   - Le script Brevo n'est chargé qu'au premier clic sur la bulle ou sur un lien « dans le chat » :
-     aucun cookie ni requête vers Brevo avant que le visiteur s'en serve, et une page plus légère.
+   - Le script Brevo n'est chargé que quand le visiteur va s'en servir (survol, toucher ou clic sur la bulle ou un lien
+     « dans le chat ») : aucun cookie ni requête vers Brevo chez les autres, et une page plus légère.
    - Tant que l'identifiant est vide, la bulle et les liens ouvrent un email à bonjour@lably.fr. */
 (function (d, w, c) {
   var ID = "6b081efc60b39d8791066e3b"; // Brevo → Conversations → Paramètres → Widget de chat (installation manuelle)
@@ -142,31 +142,58 @@
   })();
   if (!ID) return; // sans identifiant : la bulle et les liens « dans le chat » restent des liens email
 
+  // Chargement anticipé (10/12/2026) : le script Brevo part dès que le visiteur s'apprête à ouvrir le chat
+  // (souris sur la bulle, doigt posé dessus, focus clavier), pas avant. La fenêtre est prête plus vite au clic,
+  // et rien n'est chargé chez les visiteurs qui ne s'en approchent pas.
   var charge = false;
+  function charger() {
+    if (charge) return;
+    charge = true;
+    w.BrevoConversationsID = ID;
+    w.BrevoConversationsSetup = {
+      customWidgetButton: ".chat-bulle", // notre bulle sert de bouton, Brevo n'ajoute pas le sien
+      language: "fr",
+      zIndex: 70,
+      // En-tête corail (couleur des boutons d'achat), texte blanc ; bulles : visiteur encre, Yanis pierre
+      colors: { buttonText: "#FFFFFF", buttonBg: "#D1432A", visitorBubbleBg: "#111111", agentBubbleBg: "#E9E6E0" }
+    };
+    w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
+    var s = d.createElement("script");
+    s.async = true;
+    s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
+    d.head.appendChild(s);
+  }
+
+  // Pendant que la fenêtre arrive, la bulle montre qu'elle a bien été touchée (anneau qui tourne)
+  function attendreFenetre() {
+    bulle.classList.add("ouverture");
+    var debut = Date.now();
+    (function verifier() {
+      var f = d.getElementById("brevo-conversations");
+      if ((f && f.classList.contains("brevo-conversations--expanded")) || Date.now() - debut > 6000) {
+        bulle.classList.remove("ouverture");
+        return;
+      }
+      setTimeout(verifier, 80);
+    })();
+  }
+
   function ouvrir() {
-    if (!charge) {
-      charge = true;
-      w.BrevoConversationsID = ID;
-      w.BrevoConversationsSetup = {
-        customWidgetButton: ".chat-bulle", // notre bulle sert de bouton, Brevo n'ajoute pas le sien
-        language: "fr",
-        zIndex: 70,
-        // En-tête encre, texte blanc cassé (comme la pilule du logo) ; bulles : visiteur encre, Yanis pierre
-        colors: { buttonText: "#FFFFFF", buttonBg: "#D1432A", visitorBubbleBg: "#111111", agentBubbleBg: "#E9E6E0" }
-      };
-      w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
-      var s = d.createElement("script");
-      s.async = true;
-      s.src = "https://conversations-widget.brevo.com/brevo-conversations.js";
-      d.head.appendChild(s);
-    }
+    charger();
+    attendreFenetre();
     w[c]("openChat", true); // mis en file d'attente par Brevo tant que son script n'est pas prêt
   }
 
+  ["pointerenter", "touchstart", "focus"].forEach(function (ev) {
+    bulle.addEventListener(ev, charger, { once: true, passive: true });
+  });
   // Premier clic sur la bulle : on charge le chat et on l'ouvre ; ensuite, Brevo gère la bulle lui-même
   bulle.addEventListener("click", ouvrir, { once: true });
   // Liens « Ouvrir le chat » / « dans le chat » : ouvrent le chat au lieu de l'email
   d.querySelectorAll("[data-ouvrir-chat]").forEach(function (lien) {
+    ["pointerenter", "touchstart", "focus"].forEach(function (ev) {
+      lien.addEventListener(ev, charger, { once: true, passive: true });
+    });
     lien.addEventListener("click", function (e) { e.preventDefault(); ouvrir(); });
   });
 })(document, window, "BrevoConversations");

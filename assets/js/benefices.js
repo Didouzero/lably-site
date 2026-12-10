@@ -267,7 +267,8 @@ function lablyPoints(bande, points) {
    « enLigne » : liens réels (compte Stripe vérifié le 29/11/2026), utilisés sur lably.fr.
    Les clés « Offre+n » sont les liens où les options sont déjà dans le panier :
    n boîtes assorties (Solo, Gamme) ou n produits en plus (Signature), choisis avec le compteur de la carte.
-   Un lien absent reprend le lien de base de l'offre ; si le lien de base est vidé, le bouton reprend la liste d'attente. */
+   Un lien absent reprend le lien de base de l'offre. Les liens réels de base sont aussi écrits dans le HTML des boutons
+   (10/12/2026) : la page reste juste sans script (robots, script bloqué) ; en local, le script les remplace par les liens test. */
 (() => {
   const PAIEMENT = {
     test: {
@@ -328,26 +329,6 @@ function lablyPoints(bande, points) {
     moins.addEventListener("click", () => { if (n > 0) { n--; maj(); } });
     plus.addEventListener("click", () => { if (n < max) { n++; maj(); } });
   });
-})();
-
-/* En attendant le paiement en ligne : les boutons « Choisir … » sans lien Stripe mènent à la liste d'attente. */
-(() => {
-  const form = document.getElementById("liste-attente");
-  if (!form) return;
-  const intro = form.querySelector(".final-email-intro");
-  const champ = form.querySelector('input[type="email"]');
-  const envoyer = form.querySelector('button[type="submit"]');
-  document.querySelectorAll("[data-offre]:not([data-paiement])").forEach((b) =>
-    b.addEventListener("click", () => {
-      // Le formulaire (caché par défaut) remplace le bloc « Parlons de votre projet » avant que le lien n'y fasse défiler
-      form.hidden = false;
-      const parler = document.querySelector(".final-parler");
-      if (parler) parler.hidden = true;
-      intro.innerHTML = `<strong>L'offre ${b.dataset.offre} ouvre très bientôt.</strong> Laissez votre email : vous serez prévenu en premier.`;
-      if (!envoyer.disabled) envoyer.textContent = "Me prévenir";
-      setTimeout(() => champ.focus({ preventScroll: true }), 700);
-    })
-  );
 })();
 
 /* Bulles d'aide « ? » (10/12/2026) : ouvertes au toucher (focus), elles se ferment au toucher en dehors

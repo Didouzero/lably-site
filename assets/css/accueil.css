@@ -625,14 +625,12 @@
 .final-offres .btn { min-width: 0; padding: 15px 24px; font-size: 15.5px; }
 .btn-clair { background: rgba(255,255,255,.07); color: var(--fond); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: background .2s ease; }
 .btn-clair:hover { background: rgba(255,255,255,.14); }
-.final-email { max-width: 520px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid #2E2D2A; }
 /* Pas encore prêt : une main tendue (écrire à l'équipe) plutôt qu'un formulaire */
 .final-parler { max-width: 520px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid #2E2D2A; }
 .final-parler p { margin: 0 0 18px; color: #CFCBC4; font-size: 15px; line-height: 1.55; text-wrap: balance; }
 .final-parler .final-parler-titre { margin-bottom: 8px; color: var(--fond); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .final-parler .btn { padding: 8px 8px 8px 24px; gap: 14px; }
 .final-parler .btn .fleche { width: 32px; height: 32px; margin-right: 0; }
-.final-email p { margin: 0 0 14px; color: #CFCBC4; font-size: 15px; }
 .champ { display: flex; gap: 8px; background: #1F1F1E; border: 1px solid #34332F; border-radius: 999px; padding: 6px; }
 .champ:focus-within { border-color: var(--corail); }
 .champ input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fond); font: inherit; font-size: 16px; padding: 10px 6px 10px 18px; }
@@ -643,7 +641,6 @@
 .message { display: none; margin-top: 12px; font-size: 15px; font-weight: 500; }
 .message.ok { display: block; color: #7BC59A; }
 .message.erreur { display: block; color: #FF9C88; }
-.final-email .petit { color: #8C877E; margin-top: 10px; font-size: 13px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Responsive ---------- */
@@ -942,11 +939,26 @@
 .hero-visages { display: inline-flex; }
 .hero-visages img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px var(--fond), 0 4px 10px -4px rgba(17,17,17,.35); }
 .hero-visages img + img { margin-left: -11px; }
+/* Ouverture de la page (10/12/2026) : les 4 vignettes partent empilées et s'écartent l'une après l'autre
+   (« une équipe qui se rassemble »), puis la phrase se dévoile de gauche à droite. Fini en ~0,9 s, une seule fois.
+   Le pas d'écart (--pas) = largeur de la vignette moins le chevauchement. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visages { --pas: 27px; }
+  .hero-visages img { animation: visages-ecart .5s cubic-bezier(.3,1.35,.5,1) calc(.15s + var(--i) * 50ms) both; }
+  .hero-visages img:nth-child(1) { --i: 0; }
+  .hero-visages img:nth-child(2) { --i: 1; }
+  .hero-visages img:nth-child(3) { --i: 2; }
+  .hero-visages img:nth-child(4) { --i: 3; }
+  .hero-equipe > span:last-child { animation: equipe-phrase .35s cubic-bezier(.2,.7,.3,1) .55s both; }
+}
+@keyframes visages-ecart { from { transform: translateX(calc(var(--i) * var(--pas) * -1)); } to { transform: none; } }
+@keyframes equipe-phrase { from { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(-6px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
 @media (max-width: 560px) {
   .hero-equipe { gap: 8px; margin-bottom: 12px; font-size: min(13px, 3.5vw); white-space: nowrap; }
   .hero-equipe .long { display: none; } /* « Une équipe derrière chaque packaging » : une seule ligne même à 320 px */
   .hero-visages img { width: 30px; height: 30px; }
   .hero-visages img + img { margin-left: -9px; }
+  .hero-visages { --pas: 21px; }
 }
 
 /* Contenants : indication « touchez / survolez pour voir le gabarit » (07/12/2026), dans le style de la pastille de la 3D */

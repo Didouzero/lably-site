@@ -29,7 +29,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612102245">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202612102215">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202612102315">
   <link rel="stylesheet" href="assets/css/precision.css?v=202612102010">
   <script type="importmap">
     { "imports": {
@@ -441,7 +441,7 @@
             <button type="button" class="ajout-plus" aria-label="Ajouter une boîte">+</button>
           </div>
         </div>
-        <a class="btn btn-encre" href="#liste-attente" data-offre="Solo"><span class="btn-texte">Choisir Solo</span> <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn btn-encre" href="https://buy.stripe.com/5kQdR86lr2kL0pW0a8bsc00" data-offre="Solo" data-paiement><span class="btn-texte">Choisir Solo</span> <span class="fleche" aria-hidden="true">→</span></a>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -474,7 +474,7 @@
           </div>
         </div>
         <p class="ajout-conseil" hidden>Avec 3&nbsp;boîtes, <a href="#offre-signature">Signature</a> revient moins cher (2&nbsp;390&nbsp;€) et ajoute 4&nbsp;photos d'ambiance.</p>
-        <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme"><span class="btn-texte">Choisir Gamme</span> <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn btn-achat" href="https://buy.stripe.com/8x24gyh053oPfkQ2igbsc01" data-offre="Gamme" data-paiement><span class="btn-texte">Choisir Gamme</span> <span class="fleche" aria-hidden="true">→</span></a>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
           <ul>
@@ -505,7 +505,7 @@
             <button type="button" class="ajout-plus" aria-label="Ajouter un produit">+</button>
           </div>
         </div>
-        <a class="btn btn-signature" href="#liste-attente" data-offre="Signature"><span class="btn-texte">Choisir Signature</span> <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn btn-signature" href="https://buy.stripe.com/28E7sKdNT2kL4Gc2igbsc02" data-offre="Signature" data-paiement><span class="btn-texte">Choisir Signature</span> <span class="fleche" aria-hidden="true">→</span></a>
         <p class="offre-places"><span aria-hidden="true"></span>Seulement 8 places par mois</p>
         <div class="offre-liste">
           <p class="liste-titre">Compris</p>
@@ -884,9 +884,9 @@
       <p class="chapo" style="margin-left: auto; margin-right: auto">Remplissez votre brief en 15&nbsp;minutes, on s'occupe du reste. <span class="promesse">Remboursé si le premier concept ne vous plaît&nbsp;pas.</span></p>
       <!-- Choix direct de l'offre, sans remonter la page. TODO : mêmes liens de paiement Stripe que les cartes d'offres -->
       <div class="final-actions final-offres">
-        <a class="btn btn-clair" href="#liste-attente" data-offre="Solo">Solo · 490&nbsp;€</a>
-        <a class="btn btn-achat" href="#liste-attente" data-offre="Gamme">Gamme · 1&nbsp;290&nbsp;€</a>
-        <a class="btn btn-signature" href="#liste-attente" data-offre="Signature">Signature · 2&nbsp;390&nbsp;€</a>
+        <a class="btn btn-clair" href="https://buy.stripe.com/5kQdR86lr2kL0pW0a8bsc00" data-offre="Solo" data-paiement>Solo · 490&nbsp;€</a>
+        <a class="btn btn-achat" href="https://buy.stripe.com/8x24gyh053oPfkQ2igbsc01" data-offre="Gamme" data-paiement>Gamme · 1&nbsp;290&nbsp;€</a>
+        <a class="btn btn-signature" href="https://buy.stripe.com/28E7sKdNT2kL4Gc2igbsc02" data-offre="Signature" data-paiement>Signature · 2&nbsp;390&nbsp;€</a>
       </div>
 
       <!-- Le visiteur hésitant veut parler à quelqu'un, pas recevoir un PDF -->
@@ -896,18 +896,6 @@
         <a class="btn btn-clair" href="mailto:bonjour@lably.fr?subject=Mon%20projet%20de%20packaging" data-ouvrir-chat>Ouvrir le chat <span class="fleche" aria-hidden="true">→</span></a>
       </div>
 
-      <!-- Liste d'attente : ne s'affiche qu'après un clic sur une offre (tant que le paiement en ligne n'est pas branché) -->
-      <form class="final-email" id="liste-attente" data-brevo novalidate hidden>
-        <p class="final-email-intro">Laissez votre email&nbsp;: vous serez prévenu en premier.</p>
-        <label for="email" class="sr">Votre email</label>
-        <div class="champ">
-          <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
-          <button type="submit">Me prévenir</button>
-        </div>
-        <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
-        <p class="petit">Pas de spam, désinscription en un clic. Voir notre <a href="confidentialite.html" style="color: inherit">politique de confidentialité</a>.</p>
-        <p class="message" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </div>
 </section>
@@ -958,7 +946,7 @@
 
 <script src="assets/js/site.js?v=202612102245"></script>
 <script src="assets/js/precision.js?v=202612102100"></script>
-<script src="assets/js/benefices.js?v=202612102215"></script>
+<script src="assets/js/benefices.js?v=202612102300"></script>
 <script src="assets/js/mesure.js?v=202612091745"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>
 </body>

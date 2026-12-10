@@ -314,7 +314,9 @@ section { position: relative; }
   #brevo-conversations.brevo-conversations--expanded { animation: none; }
 }
 @media (max-width: 560px) {
-  .chat-bulle { right: 16px; bottom: 16px; width: 52px; height: 52px; transition: transform .3s ease, opacity .3s ease, background .2s ease; }
+  /* 48 px (10/12/2026, avant 52) : couvre moins le bord droit du contenu, reste une cible confortable pour le pouce */
+  .chat-bulle { right: 14px; bottom: 14px; width: 48px; height: 48px; transition: transform .3s ease, opacity .3s ease, background .2s ease; }
+  .chat-bulle svg { width: 23px; height: 23px; }
   /* Mobile (07/12/2026) : la bulle se retire pendant qu'on descend (elle cachait le bord droit des textes)
      et revient dès qu'on remonte ou qu'on s'arrête de défiler (site.js). */
   .chat-bulle.cachee { transform: translateY(90px); opacity: 0; pointer-events: none; }
@@ -369,3 +371,6 @@ html.consentement-ouvert, html.consentement-ouvert body { overflow: hidden; }
 /* Lien « Cookies » du pied de page */
 .pied-bas [data-cookies] { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(140,135,126,.5); }
 
+
+/* Groupe de mots qui ne se coupe jamais (pied de page : « TVA non applicable, art. 293 B du CGI ») */
+.insecable { white-space: nowrap; }

@@ -358,3 +358,17 @@ function lablyPoints(bande, points) {
     if (ouverte && Math.abs(window.scrollY - depart) > 80) { ouverte.blur(); ouverte = null; }
   }, { passive: true });
 })();
+
+/* Livret du mini-guide sur téléphone (10/12/2026) : un toucher l'ouvre une seconde, puis il se referme seul
+   (sur ordinateur, c'est le survol de la souris qui l'ouvre, en CSS). */
+(() => {
+  const carte = document.getElementById("checklist");
+  const livret = carte && carte.querySelector(".checklist-apercu");
+  if (!livret || window.matchMedia("(hover: hover)").matches) return;
+  let minuterie;
+  livret.addEventListener("click", () => {
+    carte.classList.add("ouvert-tactile");
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => carte.classList.remove("ouvert-tactile"), 1100);
+  });
+})();

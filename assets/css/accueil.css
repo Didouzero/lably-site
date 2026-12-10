@@ -987,10 +987,16 @@
 .checklist-form.envoye .petit { display: none; }
 @media (max-width: 560px) {
   .checklist { grid-template-columns: 50px 1fr; gap: 6px 20px; align-items: start; margin-top: 24px; padding: 18px 16px; }
-  .checklist-apercu { width: 50px; grid-row: 1; margin-top: 2px; }
+  .checklist-apercu { width: 50px; grid-row: 1; margin-top: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   /* Pages du livret moins écartées sur téléphone : elles ne touchent plus le titre */
   .checklist-apercu::before { transform: rotate(3deg) translate(3px, 1px); }
   .checklist-apercu::after { transform: rotate(6deg) translate(5px, 2px); }
+  /* Toucher sur le livret (10/12/2026) : il s'ouvre une seconde puis se referme (benefices.js).
+     Mouvements réduits pour rester dans la carte et loin du titre. */
+  .checklist.ouvert-tactile .checklist-apercu { transform: rotate(0deg); }
+  .checklist.ouvert-tactile .checklist-apercu img { transform: translate(-5px, -3px) rotate(-5deg); box-shadow: 0 16px 26px -14px rgba(17,17,17,.6); }
+  .checklist.ouvert-tactile .checklist-apercu::before { transform: rotate(3deg) translate(3px, -1px); }
+  .checklist.ouvert-tactile .checklist-apercu::after { transform: rotate(7deg) translate(6px, 1px); }
   .checklist-texte { display: contents; }
   .checklist h3 { grid-column: 2; align-self: center; margin: 0; font-size: 17px; line-height: 1.25; }
   .checklist-texte > p, .checklist-form { grid-column: 1 / -1; }

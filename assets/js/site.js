@@ -210,4 +210,13 @@
       if (e.animationName === "logo-balance") logo.classList.remove("balance");
     });
   });
+  // Logo du pied de page : même balancement, au survol de la souris ou au toucher
+  document.querySelectorAll(".logo-pied").forEach(function (logo) {
+    var lancer = function () { logo.classList.add("balance"); };
+    logo.addEventListener("mouseenter", lancer);
+    logo.addEventListener("click", lancer);
+    logo.addEventListener("animationend", function (e) {
+      if (e.animationName === "logo-balance") logo.classList.remove("balance");
+    });
+  });
 })();

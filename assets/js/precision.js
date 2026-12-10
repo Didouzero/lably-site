@@ -57,6 +57,20 @@
     if (y % 50 === 0) el("text", { x: -29.4, y: y + 3 }, chiffres).textContent = y;
   }
 
+  /* Découpe un texte en une lettre par tspan (sans position propre : la mise en page ne change pas) */
+  function decouper(texte) {
+    var mot = texte.textContent, lettres = [];
+    texte.textContent = "";
+    for (var i = 0; i < mot.length; i++) {
+      var ts = document.createElementNS(svgNS, "tspan");
+      ts.textContent = mot[i];
+      ts.style.strokeOpacity = 0;
+      texte.appendChild(ts);
+      lettres.push(ts);
+    }
+    return lettres;
+  }
+
   /* ---------- Éléments animés ---------- */
   var anims = [].slice.call(section.querySelectorAll(".anim")).map(function (e) {
     return {
@@ -64,7 +78,7 @@
       trace: e.classList.contains("trace") || e.classList.contains("trace-texte"),
       longueur: e.dataset.longueur ? parseFloat(e.dataset.longueur) : 1,
       balayage: e.classList.contains("balayage") ? parseFloat(e.dataset.h) + 6 : 0,
-      balaye: e.classList.contains("balaye") ? parseFloat(e.dataset.w) : 0,
+      lettres: e.classList.contains("lettres") ? decouper(e) : null,
       de: parseFloat(e.dataset.de),
       a: parseFloat(e.dataset.a),
       sortie: e.dataset.sortie ? parseFloat(e.dataset.sortie) : null,
@@ -111,9 +125,11 @@
         A.e.setAttribute("height", A.balayage * borne((p - 0.74) / 0.16));
         continue;
       }
-      if (A.balaye) {
-        // Titres : la zone visible s'élargit de gauche à droite, en suivant l'inclinaison de l'italique
-        A.e.setAttribute("width", A.balaye * t);
+      if (A.lettres) {
+        // Titres : les lettres apparaissent une à une, chacune en fondu, au rythme du défilement.
+        // (Le pointillé sur du texte et les masques animés ne sont pas redessinés correctement par Safari.)
+        var n = A.lettres.length;
+        for (var k = 0; k < n; k++) A.lettres[k].style.strokeOpacity = borne(t * n - k);
         continue;
       }
       if (A.trace) {

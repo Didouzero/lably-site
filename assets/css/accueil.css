@@ -961,10 +961,13 @@
 .checklist-apercu::before { z-index: 1; transform: rotate(4deg) translate(5px, 2px); background-image: repeating-linear-gradient(to bottom, transparent 0 14px, #E9E6E0 14px 15px); background-size: 70% 60%; background-position: 50% 55%; background-repeat: no-repeat; }
 .checklist-apercu::after { z-index: 0; transform: rotate(8deg) translate(9px, 4px); }
 @keyframes livret-flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-.checklist:hover .checklist-apercu { transform: rotate(0deg) scale(1.04); }
-.checklist:hover .checklist-apercu img { transform: translate(-14px, -6px) rotate(-6deg); box-shadow: 0 22px 34px -16px rgba(17,17,17,.6); }
-.checklist:hover .checklist-apercu::before { transform: rotate(4deg) translate(6px, -2px); }
-.checklist:hover .checklist-apercu::after { transform: rotate(9deg) translate(12px, 2px); }
+/* Survol seulement avec une souris : sur téléphone, un toucher laissait le livret ouvert */
+@media (hover: hover) {
+  .checklist:hover .checklist-apercu { transform: rotate(0deg) scale(1.04); }
+  .checklist:hover .checklist-apercu img { transform: translate(-14px, -6px) rotate(-6deg); box-shadow: 0 22px 34px -16px rgba(17,17,17,.6); }
+  .checklist:hover .checklist-apercu::before { transform: rotate(4deg) translate(6px, -2px); }
+  .checklist:hover .checklist-apercu::after { transform: rotate(9deg) translate(12px, 2px); }
+}
 @media (prefers-reduced-motion: reduce) { .checklist-apercu, .checklist-apercu img, .checklist-apercu::before, .checklist-apercu::after { animation: none; transition: none; } }
 .checklist h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.02em; }
 .checklist-texte > p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--encre-2, #2B2A28); text-wrap: pretty; }
@@ -981,8 +984,11 @@
 .checklist .succes a { color: var(--corail-bouton); font-weight: 600; }
 .checklist-form.envoye .petit { display: none; }
 @media (max-width: 560px) {
-  .checklist { grid-template-columns: 64px 1fr; gap: 6px 14px; align-items: start; margin-top: 24px; padding: 18px 16px; }
-  .checklist-apercu { width: 64px; grid-row: 1; margin-top: 2px; }
+  .checklist { grid-template-columns: 50px 1fr; gap: 6px 20px; align-items: start; margin-top: 24px; padding: 18px 16px; }
+  .checklist-apercu { width: 50px; grid-row: 1; margin-top: 2px; }
+  /* Pages du livret moins écartées sur téléphone : elles ne touchent plus le titre */
+  .checklist-apercu::before { transform: rotate(3deg) translate(3px, 1px); }
+  .checklist-apercu::after { transform: rotate(6deg) translate(5px, 2px); }
   .checklist-texte { display: contents; }
   .checklist h3 { grid-column: 2; align-self: center; margin: 0; font-size: 17px; line-height: 1.25; }
   .checklist-texte > p, .checklist-form { grid-column: 1 / -1; }

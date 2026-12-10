@@ -64,6 +64,7 @@
       trace: e.classList.contains("trace") || e.classList.contains("trace-texte"),
       longueur: e.dataset.longueur ? parseFloat(e.dataset.longueur) : 1,
       balayage: e.classList.contains("balayage") ? parseFloat(e.dataset.h) + 6 : 0,
+      balaye: e.classList.contains("balaye") ? parseFloat(e.dataset.w) : 0,
       de: parseFloat(e.dataset.de),
       a: parseFloat(e.dataset.a),
       sortie: e.dataset.sortie ? parseFloat(e.dataset.sortie) : null,
@@ -82,6 +83,17 @@
     { calque: "Export", format: "PDF/X-4", detail: "300 dpi", couleur: "CMJN 0 · 95 · 60 · 5" }
   ];
 
+  /* Barre de l'inspecteur sur une seule ligne : on retire ce qui ne tient pas (légende, puis détail). */
+  var barreInspecteur = section.querySelector(".inspecteur");
+  function deborde() { return barreInspecteur.scrollWidth > barreInspecteur.clientWidth + 1; }
+  function ajusterInspecteur() {
+    if (!barreInspecteur || !barreInspecteur.offsetWidth) return;
+    barreInspecteur.classList.remove("sans-legende", "sans-detail");
+    if (deborde()) barreInspecteur.classList.add("sans-legende");
+    if (deborde()) barreInspecteur.classList.add("sans-detail");
+  }
+  window.addEventListener("resize", ajusterInspecteur);
+
   function borne(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   var etapeCourante = -1;
 
@@ -97,6 +109,11 @@
       if (A.balayage) {
         // Impression : le visuel se révèle de haut en bas entre 74 % et 90 % du défilement
         A.e.setAttribute("height", A.balayage * borne((p - 0.74) / 0.16));
+        continue;
+      }
+      if (A.balaye) {
+        // Titres : la zone visible s'élargit de gauche à droite, en suivant l'inclinaison de l'italique
+        A.e.setAttribute("width", A.balaye * t);
         continue;
       }
       if (A.trace) {
@@ -128,6 +145,7 @@
       etapes.forEach(function (li, k) { li.classList.toggle("actif", k === n); });
       var d = inspecteur[n];
       for (var cle in d) if (champs[cle]) champs[cle].textContent = d[cle];
+      ajusterInspecteur();
     }
   }
 

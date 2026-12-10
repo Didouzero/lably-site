@@ -30,7 +30,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612071800">
   <link rel="stylesheet" href="assets/css/accueil.css?v=202612101900">
-  <link rel="stylesheet" href="assets/css/precision.css?v=202612080400">
+  <link rel="stylesheet" href="assets/css/precision.css?v=202612102010">
   <script type="importmap">
     { "imports": {
       "three": "./assets/js/three/three.module.min.js",
@@ -623,6 +623,10 @@
               <pattern id="pl-grille" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#111" stroke-opacity=".07" stroke-width=".2"/></pattern>
               <pattern id="pl-soudure" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="#2F7DE1" stroke-opacity=".5" stroke-width=".25"/></pattern>
               <clipPath id="pl-impression"><rect class="anim balayage" data-h="230" x="-3" y="-3" width="166" height="0"/></clipPath>
+              <!-- Titres CRÉATINE / GUMMIES : révélés par un balayage incliné comme l'italique (le pointillé sur du texte
+                   ne se comporte pas pareil selon les navigateurs : sous Safari, le tracé « tournait » puis apparaissait d'un coup) -->
+              <clipPath id="pl-titre-1"><rect class="anim balaye" data-de=".36" data-a=".5" data-w="150" x="26" y="38" width="150" height="38" transform="skewX(-12)"/></clipPath>
+              <clipPath id="pl-titre-2"><rect class="anim balaye" data-de=".4" data-a=".54" data-w="120" x="55" y="76" width="120" height="28" transform="skewX(-12)"/></clipPath>
             </defs>
 
             <!-- Plan de travail et règles -->
@@ -665,8 +669,8 @@
               <line x1="-30" y1="209" x2="194" y2="209"/>
             </g>
             <g fill="none" stroke="#111" stroke-width=".4">
-              <circle cx="138.3" cy="156.7" r="21" pathLength="1" class="anim trace" data-de=".32" data-a=".4"/>
-              <circle cx="138.3" cy="156.7" r="18" pathLength="1" class="anim trace" data-de=".34" data-a=".42"/>
+              <ellipse cx="138.4" cy="159.4" rx="21.2" ry="19.2" pathLength="1" class="anim trace" data-de=".32" data-a=".4"/>
+              <ellipse cx="138.4" cy="159.4" rx="18.2" ry="16.2" pathLength="1" class="anim trace" data-de=".34" data-a=".42"/>
               <g transform="translate(80.5 156) rotate(-4) translate(-12.75 -12.75) scale(.085)">
                 <path d="M150 6 L176 40 L218 24 L224 68 L268 78 L252 120 L290 146 L256 174 L274 214 L230 222 L222 266 L180 252 L150 290 L120 252 L78 266 L70 222 L26 214 L44 174 L10 146 L48 120 L32 78 L76 68 L82 24 L124 40 Z" stroke-width="4" pathLength="1" class="anim trace" data-de=".34" data-a=".46"/>
               </g>
@@ -697,8 +701,8 @@
                 <text x="0" y="168" font-size="212" letter-spacing="-10" stroke-width="3" style="font-variation-settings:'wdth' 108" class="anim trace-texte" data-longueur="900" data-de=".3" data-a=".42">creetz</text>
                 <g transform="translate(776 60) rotate(14)"><rect x="-26" y="-26" width="52" height="52" rx="14" stroke-width="3" pathLength="1" class="anim trace" data-de=".38" data-a=".44"/></g>
               </g>
-              <text x="83" y="70" text-anchor="middle" font-size="31.2" letter-spacing="-.31" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".36" data-a=".5">CRÉATINE</text>
-              <text x="93.3" y="99.7" text-anchor="middle" font-size="26.4" letter-spacing="-.2" style="font-variation-settings:'wdth' 72" class="anim trace-texte" data-longueur="140" data-de=".4" data-a=".54">GUMMIES</text>
+              <text x="83" y="70" text-anchor="middle" font-size="31.2" letter-spacing="-.31" style="font-variation-settings:'wdth' 72" clip-path="url(#pl-titre-1)">CRÉATINE</text>
+              <text x="93.3" y="99.7" text-anchor="middle" font-size="26.4" letter-spacing="-.2" style="font-variation-settings:'wdth' 72" clip-path="url(#pl-titre-2)">GUMMIES</text>
             </g>
 
             <!-- 3. Typographie : blocs et annotations -->
@@ -956,8 +960,8 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=202612082300"></script>
-<script src="assets/js/precision.js?v=202611302130"></script>
+<script src="assets/js/site.js?v=202612102020"></script>
+<script src="assets/js/precision.js?v=202612102010"></script>
 <script src="assets/js/benefices.js?v=202612080200"></script>
 <script src="assets/js/mesure.js?v=202612091745"></script>
 <script type="module" src="assets/js/sachet-3d.js?v=202611302130"></script>

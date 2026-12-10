@@ -345,3 +345,16 @@ function lablyPoints(bande, points) {
     })
   );
 })();
+
+/* Bulles d'aide « ? » (10/12/2026) : ouvertes au toucher (focus), elles se ferment au toucher en dehors
+   ou dès que la page a défilé d'environ 80 px depuis l'ouverture (la bulle ne traîne plus sur la suite). */
+(() => {
+  let ouverte = null, depart = 0;
+  document.addEventListener("focusin", (e) => {
+    if (e.target.classList && e.target.classList.contains("aide")) { ouverte = e.target; depart = window.scrollY; }
+  });
+  document.addEventListener("focusout", (e) => { if (e.target === ouverte) ouverte = null; });
+  window.addEventListener("scroll", () => {
+    if (ouverte && Math.abs(window.scrollY - depart) > 80) { ouverte.blur(); ouverte = null; }
+  }, { passive: true });
+})();

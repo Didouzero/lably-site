@@ -29,7 +29,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612071800">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=202612082300">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=202612101900">
   <link rel="stylesheet" href="assets/css/precision.css?v=202612080400">
   <script type="importmap">
     { "imports": {
@@ -562,10 +562,10 @@
     <!-- Aimant à emails (08/12/2026) : le visiteur pas encore prêt à commander laisse son email contre la checklist gratuite.
          Brevo (liste « Checklist étiquette lably.fr »), événement Lead pour Meta et « checklist-inscription » pour Umami (mesure.js). -->
     <div class="checklist revele" id="checklist">
-      <img class="checklist-apercu" src="assets/img/checklist-couverture.webp?v=1" width="150" height="212" alt="La checklist de votre étiquette, 4 pages" loading="lazy">
+      <span class="checklist-apercu" aria-hidden="true"><img src="assets/img/checklist-couverture.webp?v=1" width="150" height="212" alt="" loading="lazy"></span>
       <div class="checklist-texte">
         <h3>Pas encore prêt à commander&nbsp;?</h3>
-        <p>Recevez gratuitement <strong>la checklist de votre étiquette</strong>&nbsp;: ce qu'il faut réunir avant de commencer, les 10&nbsp;erreurs qui coûtent cher et les 12&nbsp;points à vérifier avant d'imprimer.</p>
+        <p>Recevez gratuitement <strong>notre mini-guide de l'étiquette</strong>. Cinq minutes de lecture, sans jargon&nbsp;: vous verrez que c'est beaucoup plus simple que vous ne le pensez.</p>
         <form class="checklist-form" data-brevo data-source="checklist" novalidate>
           <label for="checklist-email" class="sr">Votre email</label>
           <div class="champ">
@@ -573,9 +573,9 @@
             <button type="submit">Recevoir</button>
           </div>
           <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
-          <p class="petit">PDF de 4&nbsp;pages, puis quelques conseils packaging par email. Désinscription en un clic. <a href="confidentialite.html#checklist">Confidentialité</a></p>
+          <p class="petit">4&nbsp;pages en PDF, puis quelques conseils packaging par email. Désinscription en un clic. <a href="confidentialite.html#checklist">Confidentialité</a></p>
           <p class="message" role="status" aria-live="polite"></p>
-          <p class="succes" hidden><strong>C'est noté&nbsp;✓</strong> Votre checklist&nbsp;: <a href="assets/docs/lably-checklist-etiquette.pdf" target="_blank" rel="noopener" data-telecharger>la télécharger (PDF)</a>. Vous la recevez aussi par email.</p>
+          <p class="succes" hidden><strong>C'est noté&nbsp;✓</strong> Votre mini-guide&nbsp;: <a href="assets/docs/lably-checklist-etiquette.pdf" target="_blank" rel="noopener" data-telecharger>le télécharger (PDF)</a>. Vous le recevez aussi par email.</p>
         </form>
       </div>
     </div>

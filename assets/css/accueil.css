@@ -901,6 +901,9 @@
   .offres-choix a[aria-current="true"][href="#offre-gamme"] { background: var(--corail-bouton); color: #fff; box-shadow: 0 6px 14px -8px rgba(209,67,42,.8); }
   .offres-choix a[aria-current="true"][href="#offre-signature"] { background: var(--or); color: #1B1610; }
   .offres-choix a:focus-visible { outline: 2px solid var(--corail); outline-offset: 2px; }
+  /* Une fois la carte Signature dépassée, le sélecteur glisse vers le haut et s'efface (benefices.js) */
+  .offres-choix { transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+  .offres-choix.fini { opacity: 0; visibility: hidden; transform: translateY(-12px); pointer-events: none; }
   /* La carte visée s'arrête sous le sélecteur (et la pastille « Recommandé » de Gamme ne passe pas dessous) */
   .offre { scroll-margin-top: 62px; }
   .offre-vedette { scroll-margin-top: 78px; }

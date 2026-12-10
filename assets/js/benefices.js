@@ -234,7 +234,11 @@ function lablyPoints(bande, points) {
 
   const activer = (i) => liens.forEach((a, k) => a.setAttribute("aria-current", k === i ? "true" : "false"));
   const maj = () => {
-    if (Date.now() < verrou || !nav.offsetParent) return;
+    if (!nav.offsetParent) return;
+    // Après la carte Signature, le sélecteur s'efface (il ne concerne plus ce qu'on lit) ; il revient en remontant
+    const derniere = cartes[cartes.length - 1].getBoundingClientRect().bottom;
+    nav.classList.toggle("fini", derniere < nav.getBoundingClientRect().bottom + 24);
+    if (Date.now() < verrou) return;
     const ligne = window.innerHeight * 0.5;
     let i = 0;
     cartes.forEach((c, k) => { if (c.getBoundingClientRect().top <= ligne) i = k; });

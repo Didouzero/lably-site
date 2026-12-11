@@ -153,6 +153,10 @@ function demarrer(boite) {
   controles.target.copy(CIBLE);
   controles.enableZoom = false;        // la molette fait défiler la page, pas le zoom
   controles.enablePan = false;
+  // OrbitControls bloque tout geste (touch-action: none) : sur téléphone, le pouce
+  // ne pouvait plus faire défiler la page sur la vitrine. Glisser en hauteur fait
+  // défiler la page, glisser en largeur fait tourner le sachet.
+  toile.style.touchAction = "pan-y";
   controles.enableDamping = true;
   controles.dampingFactor = 0.08;
   controles.minPolarAngle = 0.15;

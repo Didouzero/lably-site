@@ -262,45 +262,16 @@ function lablyPoints(bande, points) {
   maj();
 })();
 
-/* Liens de paiement Stripe des boutons « Choisir … » (cartes d'offres et appel final).
-   « test » ne sert qu'en local (localhost), pour essayer le parcours sans rien encaisser.
-   « enLigne » : liens réels (compte Stripe vérifié le 29/11/2026), utilisés sur lably.fr.
-   Les clés « Offre+n » sont les liens où les options sont déjà dans le panier :
-   n boîtes assorties (Solo, Gamme) ou n produits en plus (Signature), choisis avec le compteur de la carte.
-   Un lien absent reprend le lien de base de l'offre. Les liens réels de base sont aussi écrits dans le HTML des boutons
-   (10/12/2026) : la page reste juste sans script (robots, script bloqué) ; en local, le script les remplace par les liens test. */
+/* Boutons « Choisir … » (cartes d'offres et appel final) : depuis le 12/12/2026, ils mènent à la page
+   « Votre commande » (commande.html), qui récapitule l'offre, demande l'email puis ouvre Stripe.
+   Les liens de paiement Stripe sont désormais dans assets/js/commande.js.
+   Le compteur de chaque carte (boîtes assorties pour Solo et Gamme, produits en plus pour Signature)
+   affiche le total dans le bouton et le transmet à la page de commande (« options »). */
 (() => {
-  const PAIEMENT = {
-    test: {
-      Solo: "https://buy.stripe.com/test_5kQdR86lr2kL0pW0a8bsc00",
-      Gamme: "https://buy.stripe.com/test_8x24gyh053oPfkQ2igbsc01",
-      Signature: "https://buy.stripe.com/test_28E7sKdNT2kL4Gc2igbsc02",
-    },
-    enLigne: {
-      Solo: "https://buy.stripe.com/5kQdR86lr2kL0pW0a8bsc00",
-      "Solo+1": "https://buy.stripe.com/4gM6oGeRX8J9a0we0Ybsc03",
-      Gamme: "https://buy.stripe.com/8x24gyh053oPfkQ2igbsc01",
-      "Gamme+1": "https://buy.stripe.com/bJe5kCh055wXfkQe0Ybsc04",
-      "Gamme+2": "https://buy.stripe.com/4gM4gycJP3oP5Kgf52bsc05",
-      "Gamme+3": "https://buy.stripe.com/bJe3cubFLbVl3C8f52bsc06",
-      Signature: "https://buy.stripe.com/28E7sKdNT2kL4Gc2igbsc02",
-      "Signature+1": "https://buy.stripe.com/bJe3cudNT0cDdcI4qobsc07",
-      "Signature+2": "https://buy.stripe.com/3cI8wO7pv0cD6OkaOMbsc08",
-      "Signature+3": "https://buy.stripe.com/4gM6oG4dj9Nd4Gc2igbsc09",
-    },
-  };
   // [prix de l'offre, prix d'une option] : pour le total affiché dans le bouton
   const PRIX = { Solo: [490, 390], Gamme: [1290, 390], Signature: [2390, 590] };
-
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  const liens = local ? PAIEMENT.test : PAIEMENT.enLigne;
-  const lien = (offre, n) => (n && liens[`${offre}+${n}`]) || liens[offre];
+  const commande = (offre, n) => `commande.html?offre=${offre}` + (n ? `&options=${n}` : "");
   const euros = (x) => x.toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0€";
-
-  document.querySelectorAll("[data-offre]").forEach((b) => {
-    const url = lien(b.dataset.offre, 0);
-    if (url) { b.href = url; b.dataset.paiement = ""; }
-  });
 
   // Compteurs des cartes d'offres
   document.querySelectorAll(".offre-ajout").forEach((bloc) => {
@@ -322,8 +293,7 @@ function lablyPoints(bande, points) {
       bloc.classList.toggle("actif", n > 0);
       const [base, option] = PRIX[offre];
       texte.textContent = n ? `${libelle} · ${euros(base + n * option)}` : libelle;
-      const url = lien(offre, n);
-      if (url && bouton.dataset.paiement !== undefined) bouton.href = url;
+      bouton.href = commande(offre, n);
       if (conseil) conseil.hidden = n < max;
     };
     moins.addEventListener("click", () => { if (n > 0) { n--; maj(); } });

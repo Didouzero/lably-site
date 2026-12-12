@@ -3,14 +3,16 @@
    - « Refuser » est aussi simple qu'« Accepter » ; le choix est gardé 6 mois, puis redemandé.
    - Le lien « Cookies » du pied de page rouvre le bandeau pour changer d'avis.
    - Événements envoyés : PageView (chaque page), ViewContent (le visiteur arrive aux offres),
-     InitiateCheckout (clic sur « Choisir … », avec le montant), Contact (ouverture du chat), Lead (inscription à la checklist),
+     InitiateCheckout (clic sur « Choisir … », avec le montant), Contact (ouverture du chat), Lead (inscription à la checklist,
+     ou email laissé sur la page « Votre commande », content_name « Commande »),
      Purchase (arrivée sur le brief après un paiement Stripe, avec le montant, une seule fois par paiement).
    - En local (localhost), rien ne part chez Meta : les événements sont seulement écrits dans la console.
 
    Statistiques de visite Umami (sans cookie, sans donnée personnelle, exemptées de consentement par la CNIL
    quand elles servent seulement à mesurer l'audience du site) : elles comptent TOUS les visiteurs, même ceux
    qui refusent le bandeau. Pages vues (avec les utm_* des pubs) + événements : bandeau-affiche, bandeau-accepte,
-   bandeau-refuse, offres-vues, choisir-offre, chat-ouvert, paiement-recu, checklist-vue, checklist-inscription, checklist-telechargee.
+   bandeau-refuse, offres-vues, choisir-offre, chat-ouvert, paiement-recu, checklist-vue, checklist-inscription, checklist-telechargee,
+   commande-vue et commande-email (page « Votre commande », envoyés par commande.js).
    - UMAMI.site vide = rien n'est chargé. Identifiant et adresse du script : tableau de bord Umami → Websites.
    - fbclid, gclid et l'identifiant de paiement Stripe (session) sont retirés des adresses avant envoi.
    - « Ne plus être compté » (page Confidentialité) pose umami.disabled dans le navigateur. */
@@ -57,6 +59,7 @@
     if (w.umami && w.umami.track) w.umami.track(nom, donnees);
     else if (statsAttente) statsAttente.push([nom, donnees]);
   }
+  w.lablyStat = stat; // pour les autres scripts (page « Votre commande »)
   // Retire des adresses ce qui identifie une personne ou un paiement
   function nettoyer(adresse) {
     if (!adresse) return adresse;
@@ -262,7 +265,7 @@
     vu.observe(offres);
   }
 
-  // InitiateCheckout : clic sur un bouton « Choisir … » qui mène à Stripe
+  // InitiateCheckout : clic sur un bouton « Choisir … » (qui mène à la page « Votre commande », puis à Stripe)
   function nombreOptions(bouton) {
     var carte = bouton.closest(".offre");
     var sortie = carte && carte.querySelector(".offre-ajout output");
@@ -278,7 +281,7 @@
       try { localStorage.setItem("lably-panier", JSON.stringify({ offre: offre, valeur: valeur, date: Date.now() })); } catch (err) {}
       stat("choisir-offre", { offre: offre, montant: valeur });
       mesurer("InitiateCheckout", { value: valeur, currency: "EUR", content_name: offre, num_items: 1 + n });
-      // Laisse 0,2 s au pixel pour partir avant de quitter la page pour Stripe
+      // Laisse 0,2 s au pixel pour partir avant de quitter la page
       if (actif && !LOCAL && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
         e.preventDefault();
         setTimeout(function () { location.href = b.href; }, 200);

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votre commande — Lably</title>
+  <meta name="description" content="Votre commande Lably : le récapitulatif de votre offre, avant le paiement sécurisé.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="brand/lably-icone.svg">
+  <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=202612110000">
+  <link rel="stylesheet" href="assets/css/commande.css?v=202612122230">
+</head>
+<body class="page-commande">
+
+<!-- En-tête réduit : sur la page de commande, pas de menu (rien ne doit détourner du récapitulatif),
+     seulement le logo et le chat pour une question. -->
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Lably, accueil"><svg class="logo-svg" viewBox="0 0 372 140" width="372" height="140" role="img" aria-label="Lably"><defs><mask id="logo-trou" maskUnits="userSpaceOnUse" x="0" y="0" width="372" height="140"><rect width="372" height="140" fill="#fff"/><circle class="trou" cx="70" cy="70" r="13" fill="#000"/></mask><clipPath id="logo-cadre"><rect width="372" height="140" rx="70"/></clipPath></defs><g class="etiquette"><g mask="url(#logo-trou)" fill="#111111"><circle class="pilule-g" cx="70" cy="70" r="70"/><rect class="pilule-m" x="70" y="0" width="231.23" height="140"/><circle class="pilule-d" cx="301.23" cy="70" r="70"/></g><circle class="point" cx="70" cy="70" r="7" fill="#E2533A"/><g class="lettres" fill="#F6F5F2" clip-path="url(#logo-cadre)"><path class="lettre" style="--i:0" fill-rule="evenodd" d="M139.0625 27.078125H127.25V96.921875H139.0625Z"/><path class="lettre" style="--i:1" fill-rule="evenodd" d="M161.77625 97.71875C169.83875 97.71875 174.010625 94.34375 176.354375 89.9375H176.541875V96.921875H188.166875V63.171875C188.166875 52.859375 180.52625 46.4375 167.635625 46.4375C154.698125 46.4375 146.635625 52.953125 146.073125 62.796875H157.46375C157.791875 58.625 161.635625 55.625 167.40125 55.625C173.073125 55.625 176.448125 58.625 176.448125 62.84375V63.21875C176.448125 66.59375 173.3075 66.734375 164.12 67.765625C153.90125 68.84375 144.666875 71.609375 144.666875 82.859375C144.666875 92.75 151.9325 97.71875 161.77625 97.71875ZM164.6825 88.953125C159.52625 88.953125 156.198125 86.65625 156.198125 82.765625C156.198125 78.265625 160.510625 76.4375 165.573125 75.6875C170.448125 74.9375 175.041875 74.1875 176.495 73.25V78.59375C176.495 84.359375 172.416875 88.953125 164.6825 88.953125Z"/><path class="lettre" style="--i:2" fill-rule="evenodd" d="M222.45875 97.90625C235.39625 97.90625 243.880625 87.546875 243.880625 72.125C243.880625 56.890625 235.255625 46.4375 222.505625 46.4375C216.08375 46.4375 210.83375 49.015625 207.64625 54.453125H207.5525V27.078125H195.74V96.921875H207.365V89.375H207.45875C210.5525 95.09375 215.99 97.90625 222.45875 97.90625ZM219.693125 88.015625C211.95875 88.015625 206.89625 81.78125 206.89625 72.125C206.89625 62.515625 211.95875 56.234375 219.693125 56.234375C227.005625 56.234375 231.9275 61.90625 231.9275 72.125C231.9275 82.390625 227.005625 88.015625 219.693125 88.015625Z"/><path class="lettre" style="--i:3" fill-rule="evenodd" d="M261.01625 27.078125H249.20374999999999V96.921875H261.01625Z"/><path class="lettre" style="--i:4" fill-rule="evenodd" d="M269.526875 116.515625H277.26125C284.433125 116.515625 289.308125 112.8125 292.26125 105.078125L314.38625 47.421875H302.01125L292.964375 73.203125C291.69875 76.859375 290.526875 80.515625 289.401875 84.171875C288.276875 80.515625 287.058125 76.859375 285.839375 73.203125L276.745625 47.421875H264.23L283.308125 96.640625L281.48 101.421875C280.07375 105.3125 278.57375 106.90625 275.38625 106.90625H269.526875Z"/></g></g></svg></a>
+    <div class="entete-actions">
+      <a class="btn btn-contour btn-s" href="mailto:bonjour@lably.fr" data-ouvrir-chat>Une question&nbsp;?</a>
+    </div>
+  </div>
+</header>
+
+<!-- Page « Votre commande » (12/12/2026, décision du bilan pub) : entre le clic sur « Choisir » et Stripe.
+     Adresse : commande.html?offre=Solo|Gamme|Signature&options=0…3 (boîtes assorties, ou produits en plus pour Signature).
+     Le visiteur revoit son offre, peut ajuster ses options, laisse son email (liste Brevo « Commandes commencées »,
+     pour que Yanis puisse le relancer s'il ne paie pas), puis part sur Stripe avec son email déjà rempli.
+     Tout le contenu de l'offre est écrit par assets/js/commande.js. -->
+<main class="commande">
+  <div class="wrap">
+    <a class="commande-retour" href="index.html#offres"><span aria-hidden="true">←</span> Revoir les offres</a>
+
+    <ol class="commande-etapes" aria-label="Les étapes de votre commande">
+      <li aria-current="step"><span>1</span> Votre commande</li>
+      <li><span>2</span> Paiement</li>
+      <li><span>3</span> Votre brief</li>
+    </ol>
+
+    <div class="commande-grille">
+      <h1 class="commande-titre">Votre <span class="accent en-ligne">commande<span class="point-final">.</span></span></h1>
+
+      <!-- Récapitulatif : offre, options, total -->
+      <section class="recap" aria-label="Récapitulatif">
+        <div class="recap-tete">
+          <div>
+            <h2 class="recap-nom" data-nom>Solo</h2>
+            <p class="recap-pour" data-pour>Vous avez un produit à lancer ou à refaire.</p>
+          </div>
+          <p class="recap-total"><strong data-total>490</strong><span>€</span></p>
+        </div>
+        <div class="recap-option" data-option hidden>
+          <p class="ajout-texte"><span class="ajout-nom" data-option-nom>Boîte assortie</span><span class="ajout-prix" data-option-prix>+&nbsp;390&nbsp;€</span></p>
+          <div class="ajout-compteur" role="group" data-option-groupe aria-label="Boîte assortie">
+            <button type="button" class="ajout-moins" aria-label="Retirer" disabled>−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" class="ajout-plus" aria-label="Ajouter">+</button>
+          </div>
+        </div>
+        <p class="recap-conseil" data-conseil hidden>Avec 3&nbsp;boîtes, <a href="commande.html?offre=Signature">Signature</a> revient moins cher (2&nbsp;390&nbsp;€) et ajoute 4&nbsp;photos d'ambiance.</p>
+        <p class="recap-unique">Paiement unique, sans abonnement. Le prix affiché est le prix payé.</p>
+      </section>
+
+      <!-- L'email, puis Stripe -->
+      <form class="commande-form" novalidate>
+        <label for="commande-email"><strong>Où devons-nous envoyer votre projet&nbsp;?</strong></label>
+        <p class="commande-aide">Votre premier concept, vos versions corrigées et vos fichiers arriveront à cette adresse.</p>
+        <input id="commande-email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
+        <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-achat" type="submit"><span class="btn-texte">Continuer vers le paiement</span> <span class="fleche" aria-hidden="true">→</span></button>
+        <p class="message" role="status" aria-live="polite"></p>
+        <p class="commande-petit"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 7V5.2a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="2" fill="currentColor"/></svg><span>Rien à payer à cette étape. Le paiement se fait ensuite sur la page sécurisée de Stripe. <a href="confidentialite.html#commande">Confidentialité</a></span></p>
+        <noscript><p class="commande-petit">Le formulaire a besoin de JavaScript. Écrivez-nous à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>, on vous envoie votre lien de paiement.</p></noscript>
+      </form>
+
+      <!-- Ce que comprend l'offre (rempli selon l'offre et les options) -->
+      <section class="recap-compris" aria-labelledby="compris-titre">
+        <h2 id="compris-titre">Ce que vous recevez</h2>
+        <ul data-compris></ul>
+      </section>
+
+      <!-- Ce qui se passe après -->
+      <section class="commande-suite" aria-labelledby="suite-titre">
+        <h2 id="suite-titre">Et ensuite&nbsp;?</h2>
+        <ol>
+          <li><strong>Vous payez en toute sécurité</strong>Carte, Apple&nbsp;Pay, Google&nbsp;Pay ou PayPal, sur la page de Stripe.</li>
+          <li><strong>Vous remplissez votre brief</strong>15&nbsp;minutes&nbsp;: vos textes, votre logo si vous en avez un, votre contenant.</li>
+          <li><strong>Vous recevez votre premier concept</strong>Sous 72&nbsp;heures ouvrées. Puis 2&nbsp;séries de corrections, jusqu'aux fichiers pour l'imprimeur.</li>
+        </ol>
+      </section>
+
+      <div class="commande-confiance">
+        <p class="garantie"><strong>Satisfait ou remboursé.</strong> Le premier concept ne vous plaît pas&nbsp;? On vous rembourse intégralement. <a href="cgv.html#garantie">Voir les conditions</a></p>
+        <div class="commande-humain">
+          <img src="assets/img/equipe/yanis.webp" width="56" height="56" alt="" loading="lazy">
+          <p>Une question avant de payer&nbsp;? Yanis, de l'équipe Lably, vous répond <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="commande-pied">
+  <div class="wrap">
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="cgv.html">CGV</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <span>TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=202612102245"></script>
+<script src="assets/js/mesure.js?v=202612122230"></script>
+<script src="assets/js/commande.js?v=202612122230"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <!-- Polices hébergées sur lably.fr (aucune requête vers Google) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=202612132110">
-  <link rel="stylesheet" href="assets/css/commande.css?v=202612122230">
+  <link rel="stylesheet" href="assets/css/commande.css?v=202612132130">
 </head>
 <body class="page-commande">
 
@@ -71,6 +71,7 @@
         <input id="commande-email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required>
         <div class="hp" aria-hidden="true"><input type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-achat" type="submit"><span class="btn-texte">Continuer vers le paiement</span> <span class="fleche" aria-hidden="true">→</span></button>
+        <p class="garantie"><strong>Satisfait ou remboursé.</strong> Le premier concept ne vous plaît pas&nbsp;? On vous rembourse intégralement. <a href="cgv.html#garantie">Voir les conditions</a></p>
         <p class="message" role="status" aria-live="polite"></p>
         <p class="commande-petit"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 7V5.2a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="2" fill="currentColor"/></svg><span>Rien à payer à cette étape. Le paiement se fait ensuite sur la page sécurisée de Stripe. <a href="confidentialite.html#commande">Confidentialité</a></span></p>
         <noscript><p class="commande-petit">Le formulaire a besoin de JavaScript. Écrivez-nous à <a href="mailto:bonjour@lably.fr">bonjour@lably.fr</a>, on vous envoie votre lien de paiement.</p></noscript>
@@ -93,7 +94,6 @@
       </section>
 
       <div class="commande-confiance">
-        <p class="garantie"><strong>Satisfait ou remboursé.</strong> Le premier concept ne vous plaît pas&nbsp;? On vous rembourse intégralement. <a href="cgv.html#garantie">Voir les conditions</a></p>
         <div class="commande-humain">
           <img src="assets/img/equipe/yanis.webp" width="56" height="56" alt="" loading="lazy">
           <p>Une question avant de payer&nbsp;? Yanis, de l'équipe Lably, vous répond <a href="mailto:bonjour@lably.fr" data-ouvrir-chat>dans le chat</a>.</p>

@@ -119,6 +119,8 @@ h1 .accent.en-ligne, h2 .accent.en-ligne { display: inline; }
 /* Bouton de l'en-tête avec sa pastille flèche, comme les autres boutons d'action */
 .entete-actions .btn-s { padding: 6px 6px 6px 18px; gap: 10px; }
 .entete-actions .btn-s .fleche { width: 26px; height: 26px; margin-right: 0; font-size: 13px; }
+/* Bouton de l'en-tête sans flèche (« Une question ? ») : marges égales, même hauteur que « Commencer » */
+.entete-actions .btn-s:not(:has(.fleche)) { padding: 0 18px; min-height: 38px; }
 
 /* ---------- En-tête ---------- */
 .entete {
@@ -238,6 +240,7 @@ section { position: relative; }
   .entete .logo img, .entete .logo-svg { height: 32px; }
   .entete-actions .btn-s { padding: 5px 5px 5px 14px; gap: 8px; }
   .entete-actions .btn-s .fleche { width: 24px; height: 24px; }
+  .entete-actions .btn-s:not(:has(.fleche)) { padding: 0 14px; min-height: 34px; }
   .carte { padding: 24px; }
   /* Pied de page : Offres et Le studio côte à côte */
   .pied { padding-top: 56px; padding-bottom: 88px; } /* bulle de chat : 52 px à 16 px du bord */
